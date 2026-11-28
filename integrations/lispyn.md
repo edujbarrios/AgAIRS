@@ -1,62 +1,84 @@
 # Lispyn integration guidance
 
-**Source:** README of [edujbarrios/lispyn](https://github.com/edujbarrios/lispyn), read on 2026-11-28. No revision has been pinned and the macro catalog has not been cross-checked line by line. Re-verify against the installed version before use.
+**Status:** optional. AgAIRS never requires Lispyn. Every abstraction below has a conventional Python alternative.
 
-**Status:** optional. AgAIRS never requires Lispyn. Conventional Python alternatives are always available ([research-macros](../curation/skills/research-macros/SKILL.md)).
+## Verification record
 
-## What Lispyn is (as documented)
+| Item | Value |
+|---|---|
+| Repository | [edujbarrios/lispyn](https://github.com/edujbarrios/lispyn) |
+| Reviewed revision | `5d19e7a16fa7fda91ef9fe406e7104996c4b9b99` (2026-11-23) |
+| Reviewed on | 2026-11-28 |
+| Package version at that revision | `0.42.0a1` (classifier: Development Status 3 — Alpha) |
+| Licence | Apache-2.0 (`pyproject.toml`, `LICENSE`) |
+| Python | `>=3.10` |
+| What was read | `README.md`, `supported_macros/README.md` (macro catalog), `pyproject.toml`, `src/lispyn/macros.hy` (macro definitions), parts of `src/lispyn/research_comparison.py` |
+| Cross-check | The 89 macros documented in the catalog are exactly the 89 `defmacro` definitions in `src/lispyn/macros.hy` (name-by-name comparison) |
+| Not done | Installing Lispyn, compiling or executing any macro, running its tests |
 
-- A Lisp-style layer built on [Hy](https://hylang.org) for writing AI experiments as macros, aimed at both humans and agents.
-- It states that it adds no new tensor framework or opaque training runtime: macros produce standard `torch.nn`, `torch.optim` and Matplotlib objects; custom architectures can use ordinary `torch.nn.Module`.
-- Experiments can be run directly, compiled to readable Python, built into unexecuted `.ipynb` notebooks, or executed through Jupyter so cells keep their real outputs.
-- The README lists 89 macros with Hy examples.
+Re-verify when using a different revision: macro interfaces may change in alpha releases.
 
-## Documented capabilities relevant to AgAIRS
+## What Lispyn is (verified)
 
-| AgAIRS concern | Documented Lispyn feature | Notes |
-|---|---|---|
-| Model construction | `defmodel` | builds standard PyTorch modules |
-| Optimizer setup | `defoptimizer` | standard `torch.optim` objects |
-| Training steps | `deftrain-step` | keep LR, loss and other parameters explicit at the call site |
-| Metric collection | `collect-epochs` | check what it records against the project metrics schema |
-| Plot generation | `defplot`, `with-figure` | Matplotlib figures |
-| Training curves | `curve`, `defcurve` | includes PNG/SVG export per README |
-| Data validation | assertion macros for shapes, finiteness, dataset disjointness, probabilities | exact names: consult the installed macro catalog |
-| Dependency declaration | `pip-install` | creates a dependency cell; packages install only when the notebook/script runs, not during build — installing still requires user authorization |
-| Notebook organization | build / execute modes | each code cell compiles independently; repeat `require` in each cell that uses macros |
+- A Hy (Lisp-on-Python) macro layer for AI experiments and Jupyter notebooks. Its API is Hy macros that compose ordinary Python, pandas, PyTorch, Matplotlib and Jupyter.
+- Macros are imported per form: `(require lispyn.macros [with-seed train-until report-run])`.
+- Notebook code cells compile **independently**; each cell that uses a macro repeats its `require`.
+- CLI (not macros): `lispyn new`, `build` (compile to an unexecuted `.ipynb`), `execute` (run and save the notebook), `run` (execute Hy directly), `parameters`, `sweep` (bounded, unexecuted parameter variants), `audit` (execution status and source hash), `export`, `gallery`, `compare`, `leaderboard`, `report`, `doctor`.
+- Dependencies of the base install: `hy>=1.0,<2.0`, `nbformat`, `packaging`, `nbclient`, `ipykernel`, `matplotlib>=3.8`. Optional extras: `data` (pandas), `vision`, `audio`, `text`, `peft`, `notebook`. PyTorch must be installed separately for the platform.
 
-Illustrative syntax (from the README; verify against your version):
+## Verified capabilities mapped to AgAIRS concerns
+
+| AgAIRS concern | Verified Lispyn macros | Documented limits | Conventional Python alternative |
+|---|---|---|---|
+| Notebook organization and parameters | `md`, `markdown`, `cell-tags`, `experiment-params` (compiles a `parameters`-tagged cell; overrides via `lispyn build --set` or `--params`) | top-level notebook macros must occupy their own lines | Markdown cells + one tagged `parameters` cell (papermill convention) |
+| Experiment initialization / seeding | `with-seed`, `with-torch-seed`, `with-rng-fork`, `with-determinism` | `with-determinism` does not seed RNGs, configure DataLoader workers or set CUDA environment variables | a `seed_everything(seed)` utility and a determinism context manager |
+| Model construction | `defmodel` (factory for a fresh `torch.nn.Sequential`), `defoptimizer` | sequential architectures only; optimizer class and LR stay explicit | `build_model(cfg) -> nn.Module`; `torch.optim.X(model.parameters(), lr=...)` |
+| Repeated training procedures | `deftrain-step`, `defeval-step`, `defpredict-step`, `train-for`, `train-until` (early stopping; returns a `Run` with `.history`), `train-accumulating`, `head-tune`, `full-tune` | `deftrain-step` covers only `criterion(model(inputs), labels)`; use native PyTorch for custom batches, accumulation or mixed precision | shared `train_one_epoch` / `evaluate` functions in `src/training/` |
+| PyTorch controls | `with-autocast` (explicit device type and dtype), `clip-gradients`, `freeze-module`, `unfreeze-module`, `with-no-grad`, `move-to-device`, `save-model`, `load-model` | autocast is not `no_grad`; FP16 still needs `GradScaler` | native `torch.autocast`, `clip_grad_norm_`, `requires_grad_` |
+| Diagnostics | `gradient-report`, `assert-gradients`, `model-footprint`, `with-anomaly-detection`, `parameter-count` | `model-footprint` counts parameter/buffer storage only — **not** activations, gradients, optimizer state or peak GPU memory | `torch.cuda.max_memory_allocated()` after one measured step |
+| Data integrity | `assert-finite`, `assert-shape`, `assert-disjoint` (ID overlap between splits), `assert-probabilities`, `array-profile`, `table-profile`, `label-balance`, `class-weights` | `assert-disjoint` needs explicit stable IDs; check all three split pairs | set intersection of split ID lists; `np.isfinite` checks |
+| Splits | `train-val-test` (stratified or grouped, not both), `cross-validation-folds`, `repeated-cross-validation-folds`, `temporal-train-val-test` (optional embargo `:gap`), `temporal-folds`, tabular variants, `cross-validate` | temporal input must already be time-ordered | scikit-learn splitters with explicit groups/time |
+| Metric collection | `collect-epochs`, `collect-batches`; `Run.history` from `train-until` | `collect-epochs` does not validate schedules or stop on its own | append to a metric history following [experiment records](../docs/experiment-records.md) |
+| Scientific plotting | `with-figure`, `defplot` (reusable plot function returning a fresh figure), `curve`, `defcurve` (reusable curve style), `compare-curves`, `learning-rate-curve`, `confusion-matrix`, `plot-label-balance`, `plot-threshold-metrics` | native Matplotlib underneath | shared `plot_*` functions taking data + style ([visualization standard](../docs/visualization-standard.md)) |
+| Experiment comparison and reporting | `compare-runs`, `plot-runs`, `experiment-leaderboard`, `metric-table`, `report-run`, `experiment-check`, `checklist-report`, `narrate` | `compare-runs` needs 2–20 run directories with `history.json`; gains are descriptive, **not** significance tests | comparison utilities + [statistical-analysis](../curation/skills/statistical-analysis/SKILL.md) |
+| Dependencies | `pip-install`, `ensure-package`, `use-package` | installing remains a user decision under the constitution | document dependencies; ask before installing |
+
+Full catalog with syntax: [supported_macros/README.md](https://github.com/edujbarrios/lispyn/blob/5d19e7a16fa7fda91ef9fe406e7104996c4b9b99/supported_macros/README.md).
+
+### Illustrative syntax (copied in form from the catalog at the reviewed revision)
 
 ```hy
-(require lispyn.macros [pip-install])
-(pip-install "matplotlib>=3.8")
+(require lispyn.macros [with-seed defmodel experiment-params])
+(experiment-params
+  (setv seed 42)
+  (setv epochs 10))
+(with-seed seed
+  (setv model (make-mlp 2 8)))
 ```
 
-## Requirements and installation (documented)
+## Possible future applications (not verified as Lispyn features)
 
-- Python 3.10 or later.
-- `pip install lispyn` (base includes Hy, notebook compilation/execution and Matplotlib); `pip install "lispyn[data]"` adds pandas.
-- PyTorch must be installed separately using PyTorch's platform-specific instructions.
-- Licence: Apache-2.0.
+These are ideas for how a project *might* combine verified macros; none is a documented Lispyn feature:
 
-Installation is a dependency decision: ask the user first.
+- Using `experiment-params` together with AgAIRS training-profile values so that profile settings appear in the notebook's parameters cell.
+- Feeding `Run.history` into the AgAIRS metric schema for cross-framework comparison (format compatibility not checked).
 
-## Limitations and safety (documented)
+## Custom abstractions a consuming agent could generate
 
-- Alpha software; macro interfaces may change → pin the version in the project and record it in reproducibility metadata.
-- Macros run Python at compile time → compile (including `build`) only trusted `.hy` files.
-- Not sandboxed; no guarantee of determinism, leak-free evaluation or better accuracy → AgAIRS reproducibility and evaluation rules still apply.
+In the research project (never inside AgAIRS), an agent may write project-specific Hy macros in `macros/`, following Lispyn's [MACRO_AUTHORING.md](https://github.com/edujbarrios/lispyn/blob/5d19e7a16fa7fda91ef9fe406e7104996c4b9b99/MACRO_AUTHORING.md), or plain Python functions. Document each in `MACRO_DESIGN.md`. These are the project's code, not Lispyn capabilities.
 
-## Recommended use in research projects
+## Security and limitations
 
-1. Use when the user already uses Lispyn or opts in, and the repeated patterns map to documented macros.
-2. Keep macros in `macros/` (Hy files) and document each in `MACRO_DESIGN.md`.
-3. Compile to Python and review the generated code; keep result-affecting parameters visible.
-4. Use the project's shared visualization style with Lispyn plots for consistency.
-5. Do not invent macro names, imports or syntax; if a needed macro is not documented, write a conventional Python function instead.
+- **Compile-time execution:** Hy macros run Python while compiling, including during `lispyn build`. Compile only trusted `.hy` sources. Lispyn states that macros are not sandboxed.
+- Lispyn does not guarantee determinism, leak-free evaluation or better accuracy.
+- Comparison macros refuse symlinked `history.json`/`manifest.json` files (observed in `research_comparison.py`), and check run completion only when a manifest exists.
+- Documentation observation: the `curve` entry mentions a `plots` extra, while the install notes say Matplotlib is now part of the base install and the older extras remain only for compatibility.
 
-## Pending verification
+## When to use it
 
-- Pin a reviewed commit and record it in `catalog/repos.tsv`.
-- Cross-check macro names above with the published macro catalog.
-- Confirm exact CLI command names for run/build/execute modes.
+1. The user already uses Lispyn, or opts in after seeing this page (installation requires authorization).
+2. The repeated pattern matches a documented macro.
+3. Generated Python is reviewed and result-affecting parameters stay visible.
+4. The Lispyn version is recorded in reproducibility metadata.
+
+Otherwise use conventional Python ([research-macros](../curation/skills/research-macros/SKILL.md)).

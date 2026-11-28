@@ -30,12 +30,13 @@ An abstraction must make research code **clearer**, not shorter at any cost. Inp
 
 ## Lispyn (optional)
 
-Facts below come from the [Lispyn README](https://github.com/edujbarrios/lispyn) (no revision pinned yet — see [catalog/repos.tsv](../../../catalog/repos.tsv)). Full notes: [integrations/lispyn.md](../../../integrations/lispyn.md).
+Verified against the source and macro catalog at revision `5d19e7a` (version `0.42.0a1`, reviewed 2026-11-28). The full mapping of AgAIRS concerns to verified macros, their documented limits and conventional Python alternatives is in [integrations/lispyn.md](../../../integrations/lispyn.md).
 
-- Lispyn is a Lisp-style layer built on Hy for writing AI experiments as macros; it states it adds no new tensor framework or training runtime and produces standard PyTorch/Matplotlib objects.
-- Experiments can be run directly, compiled to readable Python, or built into notebooks (unexecuted) and executed through Jupyter.
-- Documented macros include `defmodel`, `defoptimizer`, `deftrain-step`, `collect-epochs` (PyTorch), `defplot`, `with-figure`, `curve`, `defcurve` (Matplotlib plots and training curves), `pip-install` (dependency cell), and assertion macros for shapes, finiteness, dataset disjointness and probabilities.
+- Lispyn is a Hy macro layer whose 89 documented macros compose ordinary Python, pandas, PyTorch, Matplotlib and Jupyter rather than replacing them.
+- Experiments can be run directly (`lispyn run`), compiled to an unexecuted notebook (`lispyn build`) or executed and saved (`lispyn execute`); `lispyn audit` reports notebook execution status.
+- Relevant macro groups: notebook structure and parameters (`experiment-params`), seeding (`with-seed`), model/optimizer factories (`defmodel`, `defoptimizer`), training (`deftrain-step`, `train-until`), controls (`with-autocast`, `clip-gradients`), diagnostics (`gradient-report`, `model-footprint`), integrity guards (`assert-disjoint`, `assert-finite`), splits (`train-val-test`, `temporal-train-val-test`), plotting (`defplot`, `defcurve`, `compare-curves`) and run comparison (`compare-runs`, `plot-runs`).
 - Requirements: Python ≥ 3.10; `pip install lispyn`; PyTorch installed separately for the platform.
+- Read each macro's documented limits before use (e.g. `defmodel` is sequential-only; `model-footprint` excludes activations and optimizer state; `compare-runs` gains are descriptive, not significance tests).
 - Caveats stated by the project: alpha software, macro interfaces may change; macros execute Python at compile time — compile only trusted `.hy` files; not sandboxed; no guarantees of determinism or leak-free evaluation.
 - In notebooks, each code cell compiles independently, so each cell using macros repeats its `require` line.
 
