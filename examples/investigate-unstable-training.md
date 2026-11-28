@@ -1,5 +1,19 @@
 # Example: investigate unstable training
 
+> Instructional walkthrough. No real runs or results.
+
+| | |
+|---|---|
+| Profile · mode | deep-learning · review → experiment |
+| Skills | `training-stability-debugging`, `training-curves`, `pytorch-precision-and-backends` |
+| Permissions | read logs (review); short reproduction runs from a checkpoint once authorized |
+
+```text
+Use review mode. My loss goes to NaN after epoch 3. Read the run's metric history
+and logs, separate observations from hypotheses, and propose short diagnostic runs.
+Do not train until I approve.
+```
+
 **User:** "My loss goes to NaN after epoch 3. Why?"
 
 **Agent process**
