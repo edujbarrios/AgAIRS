@@ -1,0 +1,48 @@
+# AgAIRS Cheatsheet
+
+## Prompts
+
+| Goal | Say to your agent |
+|---|---|
+| First-time setup | "Read `<AgAIRS>/SETUP.md` and configure AgAIRS for this project." |
+| Resume | "Read `STATE.md` and continue." |
+| Explore data | "Profile `<path>` read-only; tell me if you sampled." |
+| Hardware tuning | "Find a training profile for this GPU within `<N>` minutes; reuse it afterwards." |
+| Debug | "Training diverges at step `<k>`; investigate systematically." |
+| Compare | "Compare runs `<ids>`; same split and budget; show variability." |
+| Autonomous | "Run up to `<N>` experiments / `<H>` GPU-hours to improve `<metric>`; stop after `<k>` failures." |
+
+## Where things live
+
+| In AgAIRS (read-only methodology) | In your project (generated) |
+|---|---|
+| `AGENTS.md`, `CONSTITUTION.md` | `STATE.md`, `AGENTS.md` pointer |
+| `curation/skills/*/SKILL.md` | `src/`, `macros/`, notebooks |
+| `templates/*.md` | `configs/`, `experiments/`, `reports/` |
+| `protocols/*.md` | `results/`, `figures/`, `checkpoints/` |
+
+## Evidence labels
+
+`MEASURED` (artifact path) · `ESTIMATED` (method) · `HYPOTHESIS` · `UNVALIDATED` (config not profiled) · `NOT DONE`
+
+## Before any training run
+
+1. `STATE.md` read? Existing profile reusable?
+2. Baseline defined? Metric and split fixed? Test set untouched?
+3. Shapes, gradients, loss on a tiny batch checked?
+4. Budget and stopping criteria recorded? Authorization given?
+5. Seeds, versions, effective batch size, precision logged?
+
+## Skill families → skills
+
+| Family | Skills |
+|---|---|
+| research / method | research-orchestration, literature-review, autonomous-research, scientific-reporting |
+| math & stats | mathematical-reasoning, statistical-analysis |
+| data | dataset-discovery, dataset-profiling, dataset-splitting-and-versioning, data-pipelines, dataset-annotation |
+| modeling | classical-ml, neural-architecture-design, computer-vision, llm-research, vlm-multimodal, reinforcement-learning, generative-modeling |
+| training | fine-tuning, post-training-alignment, model-compression, hyperparameter-optimization, training-stability-debugging |
+| PyTorch & hardware | pytorch-precision-and-backends, pytorch-dataloader-optimization, gpu-memory-optimization, training-profiling, distributed-training, hardware-environments |
+| code & notebooks | reusable-research-code, research-macros, research-notebooks |
+| results | scientific-visualization, training-curves, model-evaluation, benchmarking-and-ablation, experiment-comparison, reproducibility |
+| safety | research-security |
