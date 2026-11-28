@@ -12,6 +12,16 @@
 | Compare | "Compare runs `<ids>`; same split and budget; show variability." |
 | Autonomous | "Run up to `<N>` experiments / `<H>` GPU-hours to improve `<metric>`; stop after `<k>` failures." |
 
+## Agent shortcuts
+
+| Agent | Start in your research project | Invoke a registered skill |
+|---|---|---|
+| [Codex CLI / IDE](integrations/codex.md) | `codex` or open project in IDE | `$dataset-discovery` or `/skills` |
+| [Claude Code](integrations/claude-code.md) | `claude` | `/dataset-discovery` |
+| Other agents | Open project with file access | Ask to read the canonical `SKILL.md` |
+
+Use the [setup prompt](README.md#3-paste-this-setup-prompt-into-the-agent) first. If a skill is missing, check registration and the canonical path, or use the Markdown fallback.
+
 ## Where things live
 
 | In AgAIRS (read-only methodology) | In your project (generated) |

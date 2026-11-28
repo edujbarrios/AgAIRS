@@ -31,7 +31,7 @@ Follow [CONSTITUTION.md](CONSTITUTION.md) at all times. In short: never fabricat
 
 1. Consult [catalog/skills.tsv](catalog/skills.tsv): one line per skill with name, family and trigger summary.
 2. Select the smallest set of skills that covers the task. For multi-stage work, start with [research-orchestration](curation/skills/research-orchestration/SKILL.md), which routes to the others.
-3. Read only the selected `SKILL.md` files. Open a skill's `references/` file only when the skill tells you to or the task needs that depth.
+3. Read only the selected `SKILL.md` files. Open a skill's `references/` file only when the skill tells you to or the task needs that depth. If discovered through a project-local link or copy, resolve repository-relative references from the corresponding canonical `AGAIRS_HOME/curation/skills/<name>/SKILL.md`; the discovery folder alone does not contain the full methodology. Use the recorded checkout location/revision in project instructions or state. If inaccessible, report the limitation and request an approved accessible snapshot.
 4. Record activated skills in `STATE.md` under *Selected skills*.
 5. If two skills seem to apply with conflicting advice, the more specific skill wins; if still unclear, follow the constitution and ask the user.
 

@@ -4,6 +4,14 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added
+
+- Copy-and-paste onboarding for local Codex and Claude Code, explicit skill invocation, generic fallback and Codex Cloud guidance.
+
+### Changed
+
+- Clarified project-local registration, canonical skill references, approval boundaries and non-destructive setup/resume. Codex and Claude Code conventions checked against official documentation; no end-to-end integration test.
+
 ## [0.1.0] — 2026-11-28
 
 ### Added

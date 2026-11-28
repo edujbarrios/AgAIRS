@@ -12,7 +12,7 @@ Terminology: `AGAIRS_HOME` is the directory where AgAIRS was cloned. `PROJECT` i
 
 - Do not assume Internet access, GPU access or paid subscriptions.
 - Do not install dependencies. Recommend them later, based on the actual research task.
-- Run only read-only inspection commands. If a command would modify the system, ask first.
+- Run only read-only inspection commands. Obtain approval for project-local configuration writes (links, copies, instructions and templates) as a group; ask separately before system changes or writes outside the project. If approval is not given, report the proposed changes without applying them.
 - Do not scan the filesystem broadly. Inspect only `PROJECT` and locations the user names.
 - If a command is unavailable (no terminal, sandboxed agent), record "unknown" and continue; ask the user to supply the information if it matters.
 - Commands below are illustrative examples for common platforms. Adapt them; do not run commands you do not understand.
@@ -23,7 +23,7 @@ Examples: `uname -a` (Linux/macOS), `sw_vers` (macOS), `ver` or `systeminfo` (Wi
 
 ## 2. Identify your agent environment
 
-Record which agent you are (e.g. Claude Code, Codex, Gemini CLI, Cursor, Copilot, Aider, Continue, OpenCode, local model, custom) and which native conventions apply. See [integrations/README.md](integrations/README.md).
+Record which agent you are (e.g. Claude Code, Codex, Gemini CLI, Cursor, Copilot, Aider, Continue, OpenCode, local model, custom), whether you run locally or in a hosted environment, and which native conventions apply. See [integrations/README.md](integrations/README.md). Resolve and record the canonical, readable `AGAIRS_HOME` path and Git revision if available; do not assume a path on the user's computer exists in a cloud workspace. If unavailable, propose an approved local checkout or complete documentation snapshot; do not bypass sandbox permissions.
 
 ## 3. Identify available permissions
 
@@ -76,28 +76,25 @@ Check for `jupyter`, `ipykernel`, `nbclient` or `papermill`, and available kerne
 1. Ask (or infer from the request) the research focus: e.g. tabular ML, CV, LLM fine-tuning, VLM, RL, new architectures.
 2. From [catalog/skills.tsv](catalog/skills.tsv), choose a **core set** (always): `research-orchestration`, `reproducibility`, `research-security`, `reusable-research-code`, `research-notebooks`, `scientific-visualization`, `dataset-discovery`, `hardware-environments`.
 3. Add **focus skills** for the domain (e.g. `fine-tuning`, `llm-research`, `pytorch-precision-and-backends`).
-4. Make them available using your harness's native mechanism (see [integrations/README.md](integrations/README.md)), preferring links over copies so AgAIRS updates propagate. Examples (illustrative):
-   - Claude Code: link each selected `AGAIRS_HOME/curation/skills/<name>` into `PROJECT/.claude/skills/<name>`.
-   - Agents using `.agents/skills/` (reported for Codex): link into `PROJECT/.agents/skills/<name>`.
-   - Generic agents: add a pointer in the project's `AGENTS.md` to `AGAIRS_HOME/AGENTS.md` and the selected skill paths.
-5. Ask before creating links or files outside `PROJECT`. On Windows, symlinks may need developer mode; fall back to a pointer file.
-6. Do **not** link all skills. Remaining skills stay discoverable through the catalog.
+4. Propose registration of the selected folders using the native mechanism (see [Codex](integrations/codex.md) and [Claude Code](integrations/claude-code.md)). With approval, place each complete skill folder under `PROJECT/.agents/skills/<name>/` for Codex or `PROJECT/.claude/skills/<name>/` for Claude Code. Prefer readable directory links when supported and permitted; otherwise copy the whole folder, or use the generic fallback. Never overwrite an unrelated same-named skill. On Windows a directory junction or copy may be more practical than a symbolic link.
+5. Preserve access to the canonical checkout. Resolve cross-skill, protocol, rule and template references relative to the original `AGAIRS_HOME/curation/skills/<name>/SKILL.md`, not a copied or linked discovery location. Record the canonical path, revision and registration method in project state. If using copies, document that updates do not propagate automatically.
+6. Do **not** link all skills. Remaining skills stay discoverable through the catalog. Confirm the registered `SKILL.md` files are readable; explain how to invoke them and restart the session if discovery is stale. When native registration is unavailable, use the project instruction pointer and read the selected canonical files directly.
 
 ## 12. Initialize the research project
 
 Propose (and create only with approval) a minimal layout scaled to the task, from [templates/PROJECT_LAYOUT.md](templates/PROJECT_LAYOUT.md). A small project may need only `notebooks/`, `src/` and `STATE.md`.
 
-If `PROJECT` has no `AGENTS.md`, create a short one that points to `AGAIRS_HOME/AGENTS.md` and to the project's `STATE.md`. If it already has one, append a short AgAIRS section rather than overwriting.
+With approval, create or update a short AgAIRS section in `PROJECT/AGENTS.md` with the actual readable canonical checkout path, its `AGENTS.md`, its skill catalog and the project's `STATE.md`. Preserve all existing instructions. For Claude Code also create or update `PROJECT/CLAUDE.md` to import the project instructions (e.g. `@AGENTS.md`), unless an equivalent entry point already exists. Do not overwrite either file. The pointer must remain usable in the environment where the agent runs.
 
 ## 13. Initialize persistent research state
 
-Copy [templates/STATE.md](templates/STATE.md) to `PROJECT/STATE.md` and fill in what is known. Copy [templates/HARDWARE_PROFILE.md](templates/HARDWARE_PROFILE.md) to `PROJECT/configs/hardware/HARDWARE_PROFILE.md` (or the project root for small projects) and record step 6 results.
+With approval, initialize missing project files from [templates/STATE.md](templates/STATE.md) and [templates/HARDWARE_PROFILE.md](templates/HARDWARE_PROFILE.md). Place the hardware profile in `PROJECT/configs/hardware/` or the project root for small projects. If files already exist, merge relevant findings without replacing previous research records or validated profiles. Record the canonical AgAIRS location and revision, selected skills and registration method.
 
 ## 14. Establish conventions
 
 - Training: record that training profiles live in `PROJECT/configs/training/` (template: [templates/TRAINING_PROFILE.md](templates/TRAINING_PROFILE.md)); none are validated yet.
-- Visualization: copy [templates/VISUALIZATION_STYLE.md](templates/VISUALIZATION_STYLE.md) and adapt it.
-- Metrics: copy [templates/METRICS_SCHEMA.md](templates/METRICS_SCHEMA.md).
+- Visualization: reuse existing conventions, or initialize from [templates/VISUALIZATION_STYLE.md](templates/VISUALIZATION_STYLE.md) if missing and approved.
+- Metrics: reuse existing compatible definitions, or initialize from [templates/METRICS_SCHEMA.md](templates/METRICS_SCHEMA.md) if missing and approved.
 
 ## 15. Report capabilities
 
@@ -112,7 +109,9 @@ AgAIRS setup report
 - Notebook execution: available / author-only
 - Network: available+permitted / unavailable / not permitted
 - Authorized data locations: … (read-only)
-- Skills linked: …
+- AgAIRS canonical path / revision: …
+- Skills registered (links, copies or Markdown fallback): …
+- How to invoke a skill in this agent: …
 - Files created: …
 - Unavailable or unknown: …
 - Recommended next step: …

@@ -21,7 +21,7 @@ Initial content drafted. Awaiting maintainer review.
 | Templates | Drafted |
 | Catalogs | Drafted; most external entries `pending` verification |
 | Lispyn guidance | Based on Lispyn README only; no revision pinned |
-| Agent integrations | Methodological; native conventions partially verified (see integrations/README.md) |
+| Agent integrations | Codex and Claude Code discovery/invocation conventions checked against official docs; no end-to-end tests |
 | Audits | None performed |
 
 ## Decisions
@@ -37,10 +37,12 @@ Initial content drafted. Awaiting maintainer review.
 ## Pending work
 
 - Pin reviewed revisions for catalog entries and record verification dates.
-- Verify native skill locations for each agent listed in integrations/README.md.
+- Verify native skill locations for the remaining agents in integrations/README.md; test Codex and Claude Code setup end-to-end when authorized.
 - Pin a reviewed Lispyn revision and check its macro catalog against the guidance.
 - Second-person review of all skills (see audits/README.md).
 
 ## Journal (append-only)
 
 - 2026-11-28 — Initial content created.
+
+- 2026-11-28 — Clarified agent onboarding, native skill registration, invocation, hosted/local boundaries and canonical reference resolution; documentation-only change. No agent session or experiment executed.

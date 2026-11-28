@@ -2,12 +2,12 @@
 
 AgAIRS works with any agent that can read Markdown files. `AGENTS.md` is the single source of truth; native conventions below are conveniences.
 
-**Status legend:** `reported` = convention described in the agent's or a third party's public documentation as of 2026-11-28, not tested with AgAIRS · `generic` = use the Markdown fallback · `pending` = not yet verified. No integration has been tested end-to-end.
+**Status legend:** `docs-checked` = official agent documentation checked on 2026-11-28; `reported` = convention reported but not confirmed from official documentation; `generic` = use the Markdown fallback; `pending` = not yet verified. No integration has been tested end-to-end with AgAIRS.
 
 | Agent | Instruction file | Skills location (in the research project) | Status |
 |---|---|---|---|
-| OpenAI Codex | `AGENTS.md` | `.agents/skills/<name>/` (reported in third-party documentation) | reported |
-| Claude Code | `CLAUDE.md` (can import `@AGENTS.md`) | `.claude/skills/<name>/` | reported |
+| [OpenAI Codex](codex.md) | `AGENTS.md` | `.agents/skills/<name>/` | docs-checked |
+| [Claude Code](claude-code.md) | `CLAUDE.md` (can import `@AGENTS.md`) | `.claude/skills/<name>/` | docs-checked |
 | Gemini CLI | `GEMINI.md` (context file name configurable) | native skills/extensions: pending | pending |
 | Cursor | project rules; `AGENTS.md` | point a rule at selected `SKILL.md` paths | pending |
 | GitHub Copilot | repository custom instructions; `AGENTS.md` | `.github/skills/` reported by a community list | pending |
@@ -21,7 +21,8 @@ AgAIRS works with any agent that can read Markdown files. `AGENTS.md` is the sin
 1. Give the agent `AGENTS.md` (paste, attach or point to it).
 2. Ask it to read `catalog/skills.tsv` and choose relevant skills.
 3. Have it read only the chosen `SKILL.md` files from `curation/skills/`.
-4. Keep shared state in the research project's `STATE.md`.
+4. Keep shared state in the research project's `STATE.md`. Record the actual canonical AgAIRS path and revision. Resolve skill links against the canonical directory tree, not an isolated copied skill.
+5. When a skill is not registered natively, ask the agent explicitly: `Read <AgAIRS>/curation/skills/dataset-discovery/SKILL.md and follow it for this authorized dataset.`
 
 ## Principles
 

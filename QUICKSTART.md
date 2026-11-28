@@ -1,39 +1,52 @@
 # Quickstart
 
-## 1. Clone
+Start with the [copy-and-paste commands in the README](README.md#quick-start-use-agairs-with-your-agent).
 
-Clone AgAIRS anywhere outside your research project, for example `~/tools/AgAIRS`. Keep it separate: AgAIRS holds methodology; your project holds code, data and results.
+## 1. Prepare two separate locations
 
-## 2. Configure with your agent
+Clone AgAIRS to a stable, readable location such as `~/tools/AgAIRS`. Open your existing research directory (or create one). The AgAIRS checkout contains instructions; the research project contains generated code, notebooks, configs and results. Your datasets can remain anywhere you authorize.
 
-Open your research project in your agent and say:
+## 2. Start your agent in the research project
 
-> Read `~/tools/AgAIRS/SETUP.md`, configure AgAIRS for my environment and follow its research methodology. My datasets are in `/data/projects/xray` (read-only). Do not use the network.
+- **Codex CLI / IDE:** [Codex guide](integrations/codex.md). Launch `codex` from the project root or open it in your IDE.
+- **Claude Code:** [Claude Code guide](integrations/claude-code.md). Launch `claude` from the project root.
+- **Hosted agent:** the AgAIRS files must be accessible in its own environment, not just on your computer. See [Codex Cloud](integrations/codex.md#codex-cloud).
+- **Any other agent:** [generic Markdown fallback](integrations/README.md#generic-fallback-any-agent).
 
-The agent will inspect your system, ask what it may access, link a small set of skills, create `STATE.md` and `HARDWARE_PROFILE.md`, and report what is and is not available.
+## 3. Configure once
 
-## 3. Ask research questions
+Paste this into the agent, adjusting the paths:
+
+> Read `~/tools/AgAIRS/SETUP.md` and `AGENTS.md` from the AgAIRS checkout. Configure AgAIRS for this research project. My dataset is in `/data/projects/xray` (read-only). Do not use the network, install packages or run training. Propose the relevant skills and ask before modifying existing project files. Report capabilities and stop.
+
+The agent inspects the environment, proposes project-local skill registration and initializes persistent project state with approval. Preserve existing instructions. The setup report should identify the canonical AgAIRS path and revision, registered skills, hardware, limitations and files created. Restart the session if native skills are not discovered.
+
+## 4. Use skills
+
+Ask in natural language, or explicitly select an installed skill: `$dataset-discovery` in Codex CLI/IDE (or `/skills`), `/dataset-discovery` in Claude Code. For other agents, name the skill and ask it to read its canonical `SKILL.md`.
 
 ```text
 What is in /data/projects/xray? Give me a data card.
-Propose a baseline and two candidate architectures; validate shapes on a tiny batch.
-Find a training configuration for this GPU (budget: 20 minutes of profiling) and save it as a profile.
-Train the baseline with 3 seeds and plot training curves.
-Compare the baseline with the candidate; report confidence intervals.
+Propose a baseline and two candidate architectures.
+Check whether a validated training profile already matches this GPU.
+If not, propose up to 20 minutes of profiling for approval.
+Prepare a clean Jupyter notebook with reusable plotting utilities.
 ```
 
-## 4. Come back later
+For training or other resource-consuming work, provide explicit scope and a budget. Ask for actual metrics and training curves, not illustrative outputs. Add focus skills on demand via [catalog/skills.tsv](catalog/skills.tsv).
 
-Start a new session with:
+## 5. Resume later
 
-> Read `STATE.md` and continue.
+> Read the project AGENTS.md and STATE.md, then continue using AgAIRS.
 
-The agent resumes from recorded state, reuses validated profiles and utilities, and does not repeat finished work.
+Reuse validated profiles, shared modules and visualizations. If the checkout moved, update the project pointer and re-register affected skills. Review updates before changing the pinned revision.
 
-## 5. What to expect
+## 6. Troubleshooting
 
-- The agent asks before training, downloading, installing or using the network.
-- Every number it reports points to a real artifact; anything else is labelled estimated or hypothesized.
-- Shared code goes in `src/` (or similar); notebooks import it instead of copying it.
+- **Skill missing:** confirm `<project>/.agents/skills/<name>/SKILL.md` or `<project>/.claude/skills/<name>/SKILL.md` is readable; restart the agent if needed.
+- **Sandbox blocks the checkout:** use an approved directory or a complete, pinned documentation snapshot inside the workspace; never bypass permissions.
+- **References missing:** use the canonical checkout and its original directory structure, not just a copied `SKILL.md`.
+- **No GPU / data:** plan or author notebooks only, and report what cannot run. Hosted agents cannot automatically see local files or GPUs.
+- **No terminal:** use the Markdown fallback and perform setup manually.
 
-See [CHEATSHEET.md](CHEATSHEET.md) for a one-page reference.
+See [CHEATSHEET.md](CHEATSHEET.md) and [SETUP.md](SETUP.md).

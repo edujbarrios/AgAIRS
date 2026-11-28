@@ -43,29 +43,93 @@ General-purpose coding agents can write a training loop, but they routinely:
 
 AgAIRS addresses these with explicit methodology, persistent state and reusable, validated configuration records.
 
-## Getting started
+## Quick start: use AgAIRS with your agent
 
-1. Clone AgAIRS somewhere on your machine.
-2. Open your research project in your preferred agent and say:
+**Prerequisites:** Git, an existing AI agent with access to files, and a research project directory. AgAIRS itself has no package to install, no API key and no runtime.
 
-   > Read `<path-to-AgAIRS>/SETUP.md`, configure AgAIRS for my environment and follow its research methodology.
+### 1. Clone AgAIRS outside your research project
 
-3. The agent inspects your environment (OS, Python, CPU, RAM, GPU, frameworks, authorized data locations), links the relevant skills into your project, creates a `STATE.md` and reports which capabilities are available and which are not.
+On Linux/macOS (example paths):
 
-After setup you can make ordinary research requests:
-
-```text
-Analyze the datasets in /data/microscopy (read-only).
-Investigate this unknown .h5 format and tell me what it contains.
-Pre-annotate my unlabeled images with a local model; I will review low-confidence ones.
-Design a custom CNN for 1-channel 512x512 inputs and validate shapes before training.
-Find a good PyTorch configuration for my GPU, then reuse it for all CNN experiments.
-Fine-tune the VLM in ~/models/my-vlm with QLoRA within 4 GPU-hours.
-My loss goes to NaN after epoch 3 — investigate.
-Compare these three architectures with 3 seeds each and give confidence intervals.
+```bash
+mkdir -p ~/tools
+git clone https://github.com/edujbarrios/AgAIRS.git ~/tools/AgAIRS
+mkdir -p ~/research/my-experiment
+cd ~/research/my-experiment
 ```
 
-See [QUICKSTART.md](QUICKSTART.md) for a short walkthrough and [CHEATSHEET.md](CHEATSHEET.md) for a one-page reference.
+On Windows, use PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/tools" | Out-Null
+git clone https://github.com/edujbarrios/AgAIRS.git "$HOME/tools/AgAIRS"
+New-Item -ItemType Directory -Force "$HOME/research/my-experiment" | Out-Null
+Set-Location "$HOME/research/my-experiment"
+```
+
+If you already have a research project, open that directory instead. If AgAIRS is already cloned, reuse it. Keep your data where it is.
+
+### 2. Choose your agent
+
+| Agent | Open your research project | Skills discovered in the project | Invoke a configured skill |
+|---|---|---|---|
+| [Codex CLI / IDE](integrations/codex.md) | Run `codex` in the project, or open it in the IDE | `.agents/skills/<name>/SKILL.md` | `$dataset-discovery` or `/skills` |
+| [Claude Code](integrations/claude-code.md) | Run `claude` in the project | `.claude/skills/<name>/SKILL.md` | `/dataset-discovery` |
+| [Codex Cloud](integrations/codex.md#codex-cloud) | Select your research repository and environment | Make AgAIRS available inside that environment first | Ask for a skill by name or path |
+| [Other agents](integrations/README.md#generic-fallback-any-agent) | Open the project with file access | Read `AGENTS.md` and selected skill files | Natural-language request or explicit file path |
+
+Use the agent's existing installation and authentication. The table describes documented discovery conventions, not an end-to-end AgAIRS integration test.
+
+### 3. Paste this setup prompt into the agent
+
+```text
+My current working directory is my research project, not AgAIRS.
+Read ~/tools/AgAIRS/SETUP.md and its AGENTS.md.
+Configure AgAIRS for this project and this agent. Inspect my
+environment, propose the relevant skills, and preserve existing
+project files. Ask before installs, network access, training or
+writes outside the project. Show me the setup report and stop.
+```
+
+Replace `~/tools/AgAIRS` with the actual readable checkout path (use an absolute path if needed). Tell the agent the dataset/model paths you authorize, if known. Approve the proposed project-local configuration if you agree. If the agent cannot access the checkout, see the [agent guides](integrations/README.md); never disable sandbox controls just to make setup work.
+
+Setup registers a small core of skills plus task-specific skills, writes or updates project instructions, and initializes `STATE.md` and hardware information. It does not train anything. Start a fresh agent session if newly configured native skills are not visible.
+
+### 4. Start researching
+
+You can ask in natural language (the agent selects the relevant skills) or invoke a specific configured skill:
+
+| Task | Skill |
+|---|---|
+| Inspect an unknown local dataset | [dataset-discovery](curation/skills/dataset-discovery/SKILL.md) |
+| Profile data quality | [dataset-profiling](curation/skills/dataset-profiling/SKILL.md) |
+| Optimize PyTorch for your GPU | [training-profiling](curation/skills/training-profiling/SKILL.md) |
+| Design a CNN or novel network | [neural-architecture-design](curation/skills/neural-architecture-design/SKILL.md) |
+| Fine-tune a local LLM or VLM | [fine-tuning](curation/skills/fine-tuning/SKILL.md) |
+| Create clean Jupyter notebooks | [research-notebooks](curation/skills/research-notebooks/SKILL.md) |
+| Plot actual training and validation curves | [training-curves](curation/skills/training-curves/SKILL.md) |
+
+For example, in Codex CLI type `$dataset-discovery` (select the skill if prompted); in Claude Code type `/dataset-discovery`. Then specify your dataset path and read-only scope. If the skill is not registered, ask the agent to read its canonical `SKILL.md` from the AgAIRS checkout instead.
+
+A complete research request might be:
+
+```text
+Use AgAIRS to investigate /data/images (read-only). Profile the
+dataset, propose a CNN baseline, and prepare a Jupyter notebook.
+Reuse existing training profiles, utilities and plotting functions.
+If no validated PyTorch profile matches, propose a bounded profiling
+plan. Do not run training or download anything until I approve.
+```
+
+### 5. Resume or update
+
+In later sessions, ask: `Read the project AGENTS.md and STATE.md, then continue using AgAIRS.` For new research tasks, ask the agent to register or read additional skills from the [catalog](catalog/skills.tsv).
+
+Keep the canonical AgAIRS checkout readable: installed skill folders may refer to other skills, protocols and templates there. Record the checkout revision (e.g. `git -C ~/tools/AgAIRS rev-parse HEAD`). When updating deliberately, review changes, preserve local modifications and refresh any copied skills; do not silently change the methodology used by an existing experiment.
+
+**Local vs. cloud:** a hosted agent cannot automatically see your laptop's GPU, external drives or private datasets. For local data and GPU experiments use a local agent with authorized filesystem access, or an explicitly configured remote environment. Do not upload private data just to use AgAIRS.
+
+See [QUICKSTART.md](QUICKSTART.md) for the detailed walkthrough, [CHEATSHEET.md](CHEATSHEET.md) for prompts, and [SETUP.md](SETUP.md) for the agent's setup procedure.
 
 ## How it works
 
