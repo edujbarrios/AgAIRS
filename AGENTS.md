@@ -35,7 +35,23 @@ Follow [CONSTITUTION.md](CONSTITUTION.md) at all times. In short: never fabricat
 4. Record activated skills in `STATE.md` under *Selected skills*.
 5. If two skills seem to apply with conflicting advice, the more specific skill wins; if still unclear, follow the constitution and ask the user.
 
-Do not load every skill "to be safe". Context is a finite resource.
+Do not load every skill "to be safe". Context is a finite resource. Follow the [context policy](docs/context-policy.md): choose the minimal, standard or deep loading level, read skill metadata before full content, and resume from `STATE.md` instead of reloading prior work.
+
+## 5a. Profiles, modes, context levels and permissions
+
+| Concept | Defines | Where |
+|---|---|---|
+| Research profile | which expertise (starting skill set) is useful | [profiles/](profiles/README.md), [index](profiles/index.yaml) |
+| Research mode | how you approach the work: plan, experiment, optimization, autonomous, review | [modes/](modes/README.md) |
+| Context level | how much knowledge you load: minimal, standard, deep | [docs/context-policy.md](docs/context-policy.md) |
+| Permissions | what you are authorized to do | set by the user; recorded in `STATE.md` |
+
+Rules:
+
+1. Profiles, modes and context levels **never** override permissions or the constitution. A mode can only restrict behavior further.
+2. When the user names a profile or mode, use it; otherwise infer conservatively (questions → plan mode; audits → review mode) and never infer autonomous mode.
+3. Treat a profile as a starting point: add or drop skills according to the actual task.
+4. Record the active profile, mode and context level in `STATE.md`; record switches in the journal and confirm switches that need new authorization.
 
 ## 6. Matching task size to procedure
 

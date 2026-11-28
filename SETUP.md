@@ -73,9 +73,10 @@ Check for `jupyter`, `ipykernel`, `nbclient` or `papermill`, and available kerne
 
 ## 11. Configure relevant skills
 
-1. Ask (or infer from the request) the research focus: e.g. tabular ML, CV, LLM fine-tuning, VLM, RL, new architectures.
-2. From [catalog/skills.tsv](catalog/skills.tsv), choose a **core set** (always): `research-orchestration`, `reproducibility`, `research-security`, `reusable-research-code`, `research-notebooks`, `scientific-visualization`, `dataset-discovery`, `hardware-environments`.
-3. Add **focus skills** for the domain (e.g. `fine-tuning`, `llm-research`, `pytorch-precision-and-backends`).
+1. Ask (or infer from the request) the research focus and propose a matching **research profile** from [profiles/](profiles/README.md) (e.g. `computer-vision`, `llm-research`, `pytorch-performance`); use `custom-research` if none fits. The user may name a profile directly ("Configure AgAIRS with the computer-vision research profile").
+2. Start from the profile's baseline and core skills ([profiles/index.yaml](profiles/index.yaml)). The baseline (`research-orchestration`, `reproducibility`, `research-security`) applies to every profile.
+3. Add optional skills the task clearly needs, from the profile or [catalog/skills.tsv](catalog/skills.tsv). Keep the set small: register what the next research stage needs, not every skill the project might use.
+3a. Set the initial **research mode** (default: [plan](modes/plan.md)) and **context level** (default: standard; minimal for small local models — see [docs/context-policy.md](docs/context-policy.md)). Neither grants permissions.
 4. Propose registration of the selected folders using the native mechanism (see [Codex](integrations/codex.md) and [Claude Code](integrations/claude-code.md)). With approval, place each complete skill folder under `PROJECT/.agents/skills/<name>/` for Codex or `PROJECT/.claude/skills/<name>/` for Claude Code, or `PROJECT/.qwen/skills/<name>/` for Qwen Code (see [Qwen guide](integrations/qwen-code.md)). Prefer readable directory links when supported and permitted; otherwise copy the whole folder, or use the generic fallback. Never overwrite an unrelated same-named skill. On Windows a directory junction or copy may be more practical than a symbolic link.
 5. Preserve access to the canonical checkout. Resolve cross-skill, protocol, rule and template references relative to the original `AGAIRS_HOME/curation/skills/<name>/SKILL.md`, not a copied or linked discovery location. Record the canonical path, revision and registration method in project state. If using copies, document that updates do not propagate automatically.
 6. Do **not** link all skills. Remaining skills stay discoverable through the catalog. Confirm the registered `SKILL.md` files are readable; explain how to invoke them and restart the session if discovery is stale. When native registration is unavailable, use the project instruction pointer and read the selected canonical files directly.
@@ -88,7 +89,7 @@ With approval, create or update a short AgAIRS section in `PROJECT/AGENTS.md` wi
 
 ## 13. Initialize persistent research state
 
-With approval, initialize missing project files from [templates/STATE.md](templates/STATE.md) and [templates/HARDWARE_PROFILE.md](templates/HARDWARE_PROFILE.md). Place the hardware profile in `PROJECT/configs/hardware/` or the project root for small projects. If files already exist, merge relevant findings without replacing previous research records or validated profiles. Record the canonical AgAIRS location and revision, selected skills and registration method.
+With approval, initialize missing project files from [templates/STATE.md](templates/STATE.md) and [templates/HARDWARE_PROFILE.md](templates/HARDWARE_PROFILE.md). Place the hardware profile in `PROJECT/configs/hardware/` or the project root for small projects. If files already exist, merge relevant findings without replacing previous research records or validated profiles. Record the canonical AgAIRS location and revision, selected skills and registration method, active profile, mode and context level, the consuming agent, the model and inference environment where known, and concurrent GPU users (e.g. a local inference server).
 
 ## 14. Establish conventions
 

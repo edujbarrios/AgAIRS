@@ -25,7 +25,7 @@ User request; project `STATE.md` (if any); authorization and budget; data and ha
 
 ## Method
 
-1. **Read state.** Load `STATE.md`. Note stage, validated profiles, utilities, open hypotheses, pending work.
+1. **Read state.** Load `STATE.md`. Note stage, active research profile, mode and context level, validated training profiles, utilities, open hypotheses, pending work. If no research profile is active, propose one from [profiles/](../../../profiles/README.md) (or `custom-research`) and use its core skills as the starting set; follow the [context policy](../../../docs/context-policy.md) for how much to load.
 2. **Clarify the objective.** One sentence: *what decision does this research inform?* Define success (target metric, or "characterize behavior").
 3. **Classify task size** (small / medium / large, see [AGENTS.md §6](../../../AGENTS.md)) and choose the level of formality.
 4. **Write hypotheses** that are specific and falsifiable: "Replacing BatchNorm with GroupNorm improves validation macro-F1 by ≥1 point at batch size 8 on split v2", not "GroupNorm is better".
