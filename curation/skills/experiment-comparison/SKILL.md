@@ -15,9 +15,7 @@ Two or more runs; architecture, optimizer, LR, batch size, preprocessing, fine-t
 
 ## Experiment record (one per run)
 
-Store as `experiments/<experiment_id>/meta.json` (or YAML) plus raw histories (`metrics.jsonl`/CSV/Parquet). Fields:
-
-`experiment_id`, `parent_id` (if derived), `hypothesis_id`, `model_architecture`, `parameter_count`, `dataset_version` + fingerprint, `split_id`, `random_seed`, `training_profile`, `hyperparameters` (optimizer, LR, schedule, batch size, effective batch, epochs/steps, regularization), `code_revision`, `start/end time`, `training_duration`, `hardware`, `peak_memory`, `validation_metrics` (best and final), `final_evaluation_metrics` (+ split), `checkpoint_location`, `status` (completed / failed / stopped / running), `notes`.
+Identifiers, run metadata and the metric history schema are defined once in [docs/experiment-records.md](../../../docs/experiment-records.md); [experiment-tracking](../experiment-tracking/SKILL.md) creates the records, this skill reads them. For comparison, also make sure each run's metadata contains `parameter_count`, `peak_memory`, best and final validation metrics, and (once) the final evaluation metrics with their split.
 
 Schema: [METRICS_SCHEMA.md](../../../templates/METRICS_SCHEMA.md); [declarative example](../../../templates/declarative/metrics-schema.example.json). Tools like MLflow or DVC can store these if the project uses them.
 

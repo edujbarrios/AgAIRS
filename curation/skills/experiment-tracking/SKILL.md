@@ -19,6 +19,8 @@ State, metric definitions, storage and privacy policy. Read project state and in
 
 ## Method
 
+Use the identifier, run-metadata and metric-history conventions in [docs/experiment-records.md](../../../docs/experiment-records.md); do not invent a new format.
+
 1. Define immutable run IDs, config snapshots, dataset/split fingerprints, seeds, revision and parent run.
 2. Define phase, step/epoch, unit, counts, timestamp and reduction; preserve missing values.
 3. Append raw logs locally and write artifacts atomically; optional local tracker only with approval and no external upload by default.

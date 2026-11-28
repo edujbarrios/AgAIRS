@@ -1,18 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "AgAIRS metric history record (illustrative)",
+  "description": "One row of a long-format metric history. See docs/experiment-records.md.",
   "type": "object",
-  "required": ["experiment_id", "step", "split", "metric", "value"],
+  "required": ["run_id", "phase", "metric", "value", "step"],
   "properties": {
-    "experiment_id": {"type": "string"},
-    "step": {"type": "integer", "minimum": 0, "description": "Global optimizer step after accumulation"},
-    "epoch": {"type": "number", "minimum": 0},
-    "split": {"type": "string", "enum": ["train", "val", "test"]},
+    "run_id": {"type": "string"},
+    "phase": {"type": "string", "enum": ["train", "val", "test"]},
     "metric": {"type": "string", "description": "Key defined in METRICS_SCHEMA.md"},
     "value": {"type": "number", "description": "Measured value; never imputed"},
-    "wall_time": {"type": "number", "minimum": 0, "description": "Seconds since run start"},
-    "seed": {"type": "integer"},
-    "smoothed": {"type": "boolean", "default": false}
+    "unit": {"type": "string"},
+    "step": {"type": "integer", "minimum": 0, "description": "Global step at logging time (convention stated in METRICS_SCHEMA.md)"},
+    "optimizer_step": {"type": "integer", "minimum": 0},
+    "epoch": {"type": "number", "minimum": 0},
+    "samples_seen": {"type": "integer", "minimum": 0},
+    "tokens_seen": {"type": "integer", "minimum": 0},
+    "aggregation": {"type": "string", "description": "e.g. last, mean_over_interval, mean_over_dataset, ema_0.9"},
+    "timestamp": {"type": ["string", "number"], "description": "ISO 8601 string or seconds since run start"}
   },
   "additionalProperties": false
 }
