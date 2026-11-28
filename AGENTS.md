@@ -105,7 +105,7 @@ Before writing any utility, notebook helper, plotting function, training loop, c
 
 - Follow the structure in [research-notebooks](curation/skills/research-notebooks/SKILL.md).
 - Notebooks must run top-to-bottom from a clean kernel when the environment allows.
-- Mark notebooks as *executed* (with real outputs) or *not executed*. Never write outputs by hand.
+- Mark every notebook with one execution status from the [notebook standard](docs/notebook-standard.md#execution-status): authored but not executed, partially executed, executed from a clean kernel, or execution failed. Never write outputs by hand.
 
 ## 11. Permissions and budgets
 

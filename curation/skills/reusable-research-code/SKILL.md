@@ -15,10 +15,18 @@ Writing any training loop, evaluation, metric, plotting, device selection, check
 
 ## Inspect before creating
 
-1. Read `REUSABLE_UTILITIES.md` and `STATE.md` (*Reusable utilities*).
-2. Search `src/`, `macros/`, `utils/` and existing notebooks for equivalent functionality (by name and by behavior).
-3. Decide: **reuse** as-is → **extend** with a parameter (backward compatible) → **create** a new shared function. Never paste a near-copy.
-4. Register new or changed utilities in `REUSABLE_UTILITIES.md` ([template](../../../templates/REUSABLE_UTILITIES.md)) with signature, purpose, validation status.
+1. **Inspect research state:** `STATE.md` (*Reusable utilities*, *Existing macros*) and `REUSABLE_UTILITIES.md`.
+2. **Inspect existing modules and macros:** search `src/`, `macros/`, `utils/` and notebooks for equivalent functionality, by name *and* by behavior.
+3. **Identify suitable abstractions** among what exists.
+4. **Reuse or extend:** reuse as-is, or extend with a backward-compatible parameter.
+5. **Create only when justified:** a new shared component needs at least two real consumers or a clear imminent second use. Never paste a near-copy.
+6. **Register** new or changed components in `REUSABLE_UTILITIES.md` ([template](../../../templates/REUSABLE_UTILITIES.md)).
+7. **Document** behavior, inputs, outputs, side effects and shapes/units.
+8. **Validate equivalence when refactoring:** same inputs → same outputs (or documented, intended differences) on a small fixture before replacing the old copies; see [research-code-refactoring](../research-code-refactoring/SKILL.md).
+
+Components that should normally be shared rather than duplicated: dataset readers, DataLoader builders, preprocessing, device configuration and training-profile application, model construction, training loops or steps, evaluation functions, metric collectors, logging, checkpointing, visualization, experiment comparison, configuration readers, reproducibility helpers.
+
+**Proportionality.** A project with three small experiments needs a `utils.py` and a few functions, not a package with layers. Grow structure only when real consumers appear.
 
 ## Organization (scale to need)
 

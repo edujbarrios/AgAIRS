@@ -49,9 +49,10 @@ Template plan: [templates/NOTEBOOK_PLAN.md](../../../templates/NOTEBOOK_PLAN.md)
 
 ## Executed vs. unexecuted
 
-- A notebook is **executed** only if its outputs were produced by running it. Record execution date, kernel and environment in the reproducibility section.
-- An authored-but-unrun notebook is marked at the top: `> Status: NOT EXECUTED — outputs absent`.
-- Never write, edit or paste outputs by hand. Never fabricate figures or numbers.
+Use exactly one of the four statuses from the [notebook standard](../../../docs/notebook-standard.md#execution-status) at the top of every notebook: `AUTHORED — NOT EXECUTED`, `PARTIALLY EXECUTED` (say which cells and why), `EXECUTED FROM CLEAN KERNEL` (date, kernel, environment), or `EXECUTION FAILED` (failing cell and error).
+
+- Outputs exist only because cells ran. Never write, edit or paste outputs by hand. Never fabricate figures or numbers.
+- Never upgrade a status without an actual run.
 
 ## Visual design
 

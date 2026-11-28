@@ -19,4 +19,4 @@
 <figures, metric files, checkpoints and where they go>
 
 ## Status
-NOT EXECUTED | EXECUTED on <date> with <kernel/env>
+AUTHORED — NOT EXECUTED | PARTIALLY EXECUTED (<which cells, why>) | EXECUTED FROM CLEAN KERNEL on <date> with <kernel/env> | EXECUTION FAILED (<cell, error>)
