@@ -1,0 +1,47 @@
+# Research profile index (declarative; read by agents for quick discovery).
+# Skill names refer to curation/skills/<name>/SKILL.md. Baseline skills apply to every profile.
+version: 1
+baseline: [research-orchestration, reproducibility, research-security]
+profiles:
+  classical-machine-learning:
+    file: classical-machine-learning.md
+    core: [classical-ml, dataset-profiling, dataset-splitting-and-versioning, model-evaluation, statistical-analysis]
+  computer-vision:
+    file: computer-vision.md
+    core: [computer-vision, dataset-discovery, dataset-profiling, dataset-splitting-and-versioning, data-pipelines, training-profiling, training-curves, model-evaluation]
+  deep-learning:
+    file: deep-learning.md
+    core: [neural-architecture-design, training-from-scratch, training-stability-debugging, training-profiling, training-curves, model-evaluation, reusable-research-code]
+  llm-research:
+    file: llm-research.md
+    core: [llm-research, model-inspection, fine-tuning, gpu-memory-optimization, training-profiling, model-evaluation, training-curves]
+  vlm-research:
+    file: vlm-research.md
+    core: [vlm-multimodal, model-inspection, dataset-discovery, data-pipelines, fine-tuning, gpu-memory-optimization, model-evaluation]
+  multimodal-research:
+    file: multimodal-research.md
+    core: [vlm-multimodal, data-pipelines, dataset-profiling, neural-architecture-design, model-evaluation, training-curves]
+  dataset-intelligence:
+    file: dataset-intelligence.md
+    core: [dataset-discovery, dataset-profiling, dataset-splitting-and-versioning, scientific-visualization]
+  notebook-engineering:
+    file: notebook-engineering.md
+    core: [research-notebooks, reusable-research-code, scientific-visualization, training-curves]
+  pytorch-performance:
+    file: pytorch-performance.md
+    core: [hardware-environments, training-profiling, pytorch-precision-and-backends, pytorch-dataloader-optimization, gpu-memory-optimization]
+  autonomous-research:
+    file: autonomous-research.md
+    core: [autonomous-research, experiment-tracking, experiment-comparison, statistical-analysis, training-curves, checkpoint-and-resume]
+  scientific-ml:
+    file: scientific-ml.md
+    core: [scientific-machine-learning, physics-informed-networks, mathematical-reasoning, dataset-discovery, model-evaluation]
+  reinforcement-learning:
+    file: reinforcement-learning.md
+    core: [reinforcement-learning, statistical-analysis, training-curves, experiment-tracking, experiment-comparison]
+  time-series-research:
+    file: time-series-research.md
+    core: [time-series-research, dataset-splitting-and-versioning, classical-ml, model-evaluation, statistical-analysis]
+  custom-research:
+    file: custom-research.md
+    core: [literature-review, mathematical-reasoning, neural-architecture-design, model-evaluation]
