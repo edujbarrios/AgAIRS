@@ -1,0 +1,9 @@
+name	kind	url	access_notes	security_notes	verification_status
+Local checkpoints	source	n/a	preferred; record path and content hash; do not re-download models the user already has	trust only own or verified pickled files	n/a
+Hugging Face Hub	source	https://huggingface.co/models	download only with authorization; pin revision; check licence and gated terms	trust_remote_code off by default; prefer safetensors	pending
+PyTorch Hub / torchvision weights	source	https://pytorch.org/hub	check weights enum/version; licence per model	pickled weights from trusted publishers only	pending
+Kaggle Models	source	https://www.kaggle.com/models	requires user credentials; licence per model	same as above	pending
+safetensors	format	https://github.com/huggingface/safetensors	preferred weight format	no code execution on load	pending
+PyTorch .pt/.pth/.bin (pickle)	format	n/a	common legacy format	use torch.load(weights_only=True) where supported; untrusted pickles can execute code	n/a
+GGUF	format	n/a	quantized inference formats for local runtimes	verify source	n/a
+ONNX	format	https://onnx.ai	interchange/inference	verify source	pending

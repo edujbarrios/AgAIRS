@@ -1,0 +1,19 @@
+name	url	category	use_when	notes	verification_status
+Optuna	https://github.com/optuna/optuna	hyperparameter-optimization	Bayesian/TPE search with pruning	store studies in project storage	pending
+Ray Tune	https://github.com/ray-project/ray	hyperparameter-optimization	distributed search; PBT; ASHA	no cloud clusters without authorization	pending
+MLflow	https://github.com/mlflow/mlflow	experiment-tracking	run tracking and artifacts	local tracking by default	pending
+DVC	https://github.com/iterative/dvc	data-versioning	versioning large data and artifacts	remotes require authorization	pending
+nbclient	https://github.com/jupyter/nbclient	notebooks	execute notebooks programmatically	trusted notebooks only	pending
+papermill	https://github.com/nteract/papermill	notebooks	parameterized notebook runs	parameters cell tag convention	pending
+Matplotlib	https://github.com/matplotlib/matplotlib	visualization	static figures	default for reports	pending
+Seaborn	https://github.com/mwaskom/seaborn	visualization	statistical plots	built on Matplotlib	pending
+Plotly	https://github.com/plotly/plotly.py	visualization	interactive exploration	larger notebooks	pending
+pandas	https://pandas.pydata.org	data	tabular analysis and quick plots	use explicit dtypes on read	pending
+PyTorch Profiler	https://pytorch.org/docs/stable/profiler.html	profiling	operator-level CPU/GPU profiling	short bounded windows	pending
+torch.utils.benchmark	https://pytorch.org/docs/stable/benchmark_utils.html	profiling	micro-benchmarks with warm-up and synchronization		pending
+DeepSpeed	https://github.com/deepspeedai/DeepSpeed	distributed	ZeRO sharding, offloading	platform-specific builds	pending
+Flash-Attention	https://github.com/Dao-AILab/flash-attention	kernels	attention kernels beyond SDPA	check build compatibility	pending
+lm-evaluation-harness	https://github.com/EleutherAI/lm-evaluation-harness	evaluation	standardized LLM benchmarks	record task versions	pending
+LLaMA-Factory	https://github.com/hiyouga/LLaMA-Factory	fine-tuning	config-driven LLM/VLM fine-tuning		pending
+Axolotl	https://github.com/axolotl-ai-cloud/axolotl	fine-tuning	config-driven LLM fine-tuning		pending
+Lispyn	https://github.com/edujbarrios/lispyn	macros	optional macro layer for experiments in Hy	see integrations/lispyn.md	readme-reviewed

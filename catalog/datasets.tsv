@@ -1,0 +1,10 @@
+name	kind	url	access_notes	privacy_and_licence_notes	verification_status
+Local files and directories	source	n/a	first-class; analyze in place, read-only	only authorized roots	n/a
+External drives / NAS / mounted filesystems	source	n/a	slow random access; sample first; avoid many-small-file scans	only authorized roots; beware symlink escapes	n/a
+Local and remote databases	source	n/a	read-only connections; LIMIT samples; no DDL/DML	credentials from user environment only	n/a
+Object storage (S3, GCS, Azure Blob)	source	n/a	list and sample with existing credentials	egress costs; authorization required	n/a
+Hugging Face Datasets Hub	source	https://huggingface.co/datasets	read dataset card first; streaming where possible	check licence, gating; dataset loading code may execute	pending
+Kaggle Datasets	source	https://www.kaggle.com/datasets	requires user credentials	licence per dataset; competition rules	pending
+OpenML	source	https://www.openml.org	tabular benchmarks with metadata	licence per dataset	pending
+Zenodo	source	https://zenodo.org	scientific records with DOIs and checksums	licence per record	pending
+UCI Machine Learning Repository	source	https://archive.ics.uci.edu	classic tabular datasets	licence per dataset	pending

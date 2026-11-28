@@ -1,0 +1,12 @@
+key	citation	url	used_in	verification_status
+dietterich1998	Dietterich, T. G. (1998). Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms. Neural Computation 10(7).	https://doi.org/10.1162/089976698300017197	statistical-analysis	pending (cited from domain knowledge; confirm DOI)
+nadeau2003	Nadeau, C., & Bengio, Y. (2003). Inference for the Generalization Error. Machine Learning 52.	https://doi.org/10.1023/A:1024068626366	statistical-analysis	pending (cited from domain knowledge; confirm DOI)
+demsar2006	Demšar, J. (2006). Statistical Comparisons of Classifiers over Multiple Data Sets. JMLR 7.	https://www.jmlr.org/papers/v7/demsar06a.html	statistical-analysis	pending (cited from domain knowledge; confirm URL)
+agarwal2021	Agarwal, R., et al. (2021). Deep Reinforcement Learning at the Edge of the Statistical Precipice. NeurIPS.	https://arxiv.org/abs/2108.13264	reinforcement-learning	pending (cited from domain knowledge; confirm URL)
+pytorch-reproducibility	PyTorch documentation: Reproducibility.	https://pytorch.org/docs/stable/notes/randomness.html	pytorch-precision-and-backends;reproducibility	pending
+pytorch-amp	PyTorch documentation: Automatic Mixed Precision (torch.amp).	https://pytorch.org/docs/stable/amp.html	pytorch-precision-and-backends	pending
+pytorch-cuda-memory	PyTorch documentation: CUDA semantics and memory management.	https://pytorch.org/docs/stable/notes/cuda.html	gpu-memory-optimization	pending
+pytorch-compile	PyTorch documentation: torch.compile.	https://pytorch.org/docs/stable/generated/torch.compile.html	pytorch-precision-and-backends	pending
+pytorch-data	PyTorch documentation: torch.utils.data.	https://pytorch.org/docs/stable/data.html	pytorch-dataloader-optimization;data-pipelines	pending
+agent-skills-spec	Agent Skills specification.	https://agentskills.io/specification	ARCHITECTURE;curation methodology	readme-reviewed (2026-11-28)
+citation-file-format	Citation File Format 1.2.0.	https://citation-file-format.github.io	CITATION.cff	pending

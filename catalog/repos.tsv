@@ -1,0 +1,32 @@
+name	url	category	purpose	activation_policy	license	reviewed_revision	verified_on	verification_status	security_considerations	attribution_requirements	notes
+skills-unified	https://github.com/MoradDev/skills-unified	skills-workspace	Structural inspiration: AGENTS.md, SETUP.md, STATE.md, curated catalog with pinning	reference-only	MIT	none	2026-11-28	readme-reviewed	Contains scripts and a scheduled workflow; AgAIRS uses none of them	Credited in ATTRIBUTION.md and NOTICE (ideas only, no text)	Repository page read; full file tree not inspected
+lispyn	https://github.com/edujbarrios/lispyn	macros	Optional Hy-based macro layer for AI experiments (PyTorch models, training steps, plots, notebooks)	optional-tool	Apache-2.0	none	2026-11-28	readme-reviewed	Alpha; macros execute Python at compile time; compile only trusted .hy files; not sandboxed	Cite and link when used	Facts from README only; macro catalog not cross-checked; see integrations/lispyn.md
+agent-skills-spec	https://agentskills.io/specification	standard	SKILL.md format specification	reference-only	pending	n/a	2026-11-28	readme-reviewed	n/a	Link to specification	Overview and specification pages read
+huggingface-skills	https://github.com/huggingface/skills	skills	Agent skills for Hugging Face Hub workflows (datasets, training, evaluation)	candidate-skill-source	Apache-2.0 (per secondary index)	none	2026-11-28	metadata-only	Contains helper scripts; read all files before use	Upstream licence applies	Not read first-hand
+autoresearch	https://github.com/karpathy/autoresearch	autonomous-research	Reference design for agent-driven training loops with a fixed wall-clock budget	reference-only	MIT	none	2026-11-28	readme-reviewed	Executes training code; single NVIDIA GPU oriented	Credited in ATTRIBUTION.md (design idea)	Ideas used in autonomous-research skill
+scientific-agent-skills	https://github.com/K-Dense-AI/scientific-agent-skills	skills	Large collection of scientific Agent Skills	candidate-skill-source	MIT (per K-Dense site and secondary indexes)	none	2026-11-28	metadata-only	Large collection with scripts; do not import wholesale; review per skill	Upstream licence applies	Not read first-hand; avoid trigger overlap with AgAIRS skills
+pytorch	https://github.com/pytorch/pytorch	framework	Deep learning framework	optional-tool	pending	none		pending	Install builds matching platform; torch.load of untrusted pickles is unsafe	n/a	See frameworks.tsv
+transformers	https://github.com/huggingface/transformers	framework	Pretrained model library	optional-tool	pending	none		pending	trust_remote_code off by default; prefer safetensors	n/a	
+datasets	https://github.com/huggingface/datasets	data	Dataset loading, streaming, processing	optional-tool	pending	none		pending	Remote dataset scripts/code may execute; review	n/a	
+accelerate	https://github.com/huggingface/accelerate	training	Device placement and distributed launch	optional-tool	pending	none		pending		n/a	
+peft	https://github.com/huggingface/peft	fine-tuning	LoRA, adapters, prompt tuning	optional-tool	pending	none		pending		n/a	
+trl	https://github.com/huggingface/trl	post-training	SFT, preference optimization and RL trainers	optional-tool	pending	none		pending		n/a	Verify trainer names per installed version
+unsloth	https://github.com/unslothai/unsloth	fine-tuning	Memory-efficient fine-tuning	optional-tool	pending	none		pending	Platform/GPU support varies	n/a	
+scikit-learn	https://github.com/scikit-learn/scikit-learn	framework	Classical ML	optional-tool	pending	none		pending		n/a	
+optuna	https://github.com/optuna/optuna	optimization	Hyperparameter optimization	optional-tool	pending	none		pending		n/a	
+mlflow	https://github.com/mlflow/mlflow	tracking	Experiment tracking and model registry	optional-tool	pending	none		pending	Do not configure remote tracking servers without authorization	n/a	
+dvc	https://github.com/iterative/dvc	versioning	Data and pipeline versioning	optional-tool	pending	none		pending	Remote storage configuration requires authorization	n/a	
+jax	https://github.com/jax-ml/jax	framework	Composable transformations and accelerated arrays	optional-tool	pending	none		pending		n/a	
+tensorflow	https://github.com/tensorflow/tensorflow	framework	Deep learning framework (includes Keras integration)	optional-tool	pending	none		pending		n/a	
+nbclient	https://github.com/jupyter/nbclient	notebooks	Programmatic notebook execution	optional-tool	pending	none		pending	Executes notebook code; trusted notebooks only	n/a	
+papermill	https://github.com/nteract/papermill	notebooks	Parameterized notebook execution	optional-tool	pending	none		pending	Executes notebook code; trusted notebooks only	n/a	
+matplotlib	https://github.com/matplotlib/matplotlib	visualization	Static scientific plotting	optional-tool	pending	none		pending		n/a	
+seaborn	https://github.com/mwaskom/seaborn	visualization	Statistical plotting on Matplotlib	optional-tool	pending	none		pending		n/a	
+plotly	https://github.com/plotly/plotly.py	visualization	Interactive plotting	optional-tool	pending	none		pending		n/a	
+pytorch-lightning	https://github.com/Lightning-AI/pytorch-lightning	training	Structured training loops and callbacks	optional-tool	pending	none		pending		n/a	
+ray	https://github.com/ray-project/ray	distributed	Distributed computing; Ray Tune for HPO	optional-tool	pending	none		pending	Must not launch cloud clusters without authorization	n/a	
+deepspeed	https://github.com/deepspeedai/DeepSpeed	distributed	ZeRO sharding and large-scale training	optional-tool	pending	none		pending	Compiled extensions; platform-specific	n/a	
+flash-attention	https://github.com/Dao-AILab/flash-attention	kernels	Fused attention kernels	optional-tool	pending	none		pending	Build must match CUDA/PyTorch; installation requires authorization	n/a	PyTorch SDPA may already provide Flash kernels
+lm-evaluation-harness	https://github.com/EleutherAI/lm-evaluation-harness	evaluation	Standardized LLM benchmark evaluation	optional-tool	pending	none		pending	Some tasks download data; check contamination	n/a	
+llama-factory	https://github.com/hiyouga/LLaMA-Factory	fine-tuning	Configurable LLM/VLM fine-tuning framework	optional-tool	pending	none		pending		n/a	
+axolotl	https://github.com/axolotl-ai-cloud/axolotl	fine-tuning	Config-driven LLM fine-tuning	optional-tool	pending	none		pending		n/a	

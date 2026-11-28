@@ -1,0 +1,13 @@
+name	url	category	use_when	notes	verification_status
+PyTorch	https://pytorch.org	deep-learning	default for custom deep learning research in AgAIRS skills	install the build matching CUDA/ROCm/MPS/CPU per pytorch.org instructions	pending
+TensorFlow	https://www.tensorflow.org	deep-learning	project already uses TensorFlow or needs its ecosystem	AgAIRS PyTorch-specific skills do not apply directly	pending
+Keras	https://keras.io	deep-learning	high-level models; multi-backend use	check backend in use	pending
+JAX	https://github.com/jax-ml/jax	deep-learning	functional transformations, TPU/GPU research	different randomness and compilation model	pending
+MLX	https://github.com/ml-explore/mlx	deep-learning	Apple Silicon-native research	separate API from PyTorch	pending
+Hugging Face Transformers	https://github.com/huggingface/transformers	pretrained-models	loading/fine-tuning pretrained models	trust_remote_code off by default	pending
+PEFT	https://github.com/huggingface/peft	fine-tuning	LoRA, adapters, prompt tuning	verify target module names per model	pending
+TRL	https://github.com/huggingface/trl	post-training	SFT, DPO/ORPO, PPO, GRPO trainers	trainer names and args change between versions	pending
+Unsloth	https://github.com/unslothai/unsloth	fine-tuning	memory-efficient LLM fine-tuning where supported	check hardware support	pending
+Accelerate	https://github.com/huggingface/accelerate	training	device placement, mixed precision, distributed launch	config file stays in project	pending
+PyTorch Lightning	https://github.com/Lightning-AI/pytorch-lightning	training	structured loops with callbacks	use callbacks instead of copying loops	pending
+scikit-learn	https://scikit-learn.org	classical-ml	tabular ML, preprocessing pipelines, metrics	use Pipeline to avoid leakage	pending

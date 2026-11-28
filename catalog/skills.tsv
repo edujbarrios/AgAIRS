@@ -1,0 +1,40 @@
+name	family	path	activate_when	related
+research-orchestration	scientific-research	curation/skills/research-orchestration	multi-stage research; start/resume project; hypotheses; choosing skills	autonomous-research;scientific-reporting
+autonomous-research	scientific-research	curation/skills/autonomous-research	user explicitly authorizes bounded self-directed experiment loops	hyperparameter-optimization;experiment-comparison
+literature-review	literature-review	curation/skills/literature-review	prior work; unfamiliar architecture or method; baseline selection	neural-architecture-design
+mathematical-reasoning	mathematics	curation/skills/mathematical-reasoning	derive/check losses, gradients, layers; numerical stability; complexity	neural-architecture-design;statistical-analysis
+statistical-analysis	statistics	curation/skills/statistical-analysis	is A better than B; confidence intervals; seeds/folds; multiple comparisons	model-evaluation;experiment-comparison
+dataset-discovery	datasets	curation/skills/dataset-discovery	what is in this location; unknown formats; local or remote data sources	dataset-profiling;research-security
+dataset-profiling	datasets	curation/skills/dataset-profiling	EDA; data quality; duplicates; leakage indicators; imbalance	dataset-discovery;dataset-splitting-and-versioning
+dataset-splitting-and-versioning	datasets	curation/skills/dataset-splitting-and-versioning	create/audit splits; group/temporal splits; fingerprints; data cards	dataset-profiling;reproducibility
+data-pipelines	data-engineering	curation/skills/data-pipelines	preprocessing; augmentation; custom Dataset/collate; streaming; multimodal alignment	pytorch-dataloader-optimization
+dataset-annotation	dataset-annotation	curation/skills/dataset-annotation	unlabeled or noisy labels; model-assisted labeling; active learning; agreement	dataset-profiling;vlm-multimodal
+classical-ml	machine-learning	curation/skills/classical-ml	tabular/small data; baselines; clustering; anomaly detection	model-evaluation;hyperparameter-optimization
+neural-architecture-design	neural-architecture-design	curation/skills/neural-architecture-design	choose/design/implement networks; custom layers/losses/optimizers; validate before training	mathematical-reasoning;training-stability-debugging
+training-stability-debugging	deep-learning	curation/skills/training-stability-debugging	NaN/divergence/spikes/flat loss/overfitting	gpu-memory-optimization;training-curves
+computer-vision	computer-vision	curation/skills/computer-vision	image/video classification, detection, segmentation, keypoints, OCR	data-pipelines;model-evaluation
+llm-research	llm	curation/skills/llm-research	language model pretraining/continued pretraining, evaluation, decoding	fine-tuning;post-training-alignment
+vlm-multimodal	vlm;multimodal-learning	curation/skills/vlm-multimodal	vision-language or multimodal models and data; VLM fine-tuning	fine-tuning;dataset-annotation
+reinforcement-learning	reinforcement-learning	curation/skills/reinforcement-learning	environments, RL algorithms, offline RL, RL evaluation	statistical-analysis;post-training-alignment
+generative-modeling	generative-modeling	curation/skills/generative-modeling	VAE, GAN, flows, diffusion, flow matching; generative metrics	neural-architecture-design
+fine-tuning	fine-tuning	curation/skills/fine-tuning	adapt pretrained weights: full FT, freezing, LoRA, QLoRA, adapters, SFT	post-training-alignment;gpu-memory-optimization
+post-training-alignment	post-training	curation/skills/post-training-alignment	DPO, ORPO, PPO, GRPO, reward models, distillation	fine-tuning;llm-research
+model-compression	post-training	curation/skills/model-compression	quantization, QAT, pruning, sparsity for size/latency	benchmarking-and-ablation
+hyperparameter-optimization	optimization	curation/skills/hyperparameter-optimization	tuning learning-outcome hyperparameters; NAS; Pareto; bounded search	experiment-comparison;autonomous-research
+pytorch-precision-and-backends	pytorch-performance	curation/skills/pytorch-precision-and-backends	device, AMP/BF16/TF32, torch.compile, cuDNN, determinism, SDPA, fused optimizers	training-profiling
+pytorch-dataloader-optimization	pytorch-performance	curation/skills/pytorch-dataloader-optimization	slow input pipeline; num_workers/pin_memory/prefetch; OS limits	data-pipelines;training-profiling
+gpu-memory-optimization	pytorch-performance	curation/skills/gpu-memory-optimization	CUDA OOM; fitting models in VRAM; allocated vs reserved	distributed-training;fine-tuning
+training-profiling	pytorch-performance	curation/skills/training-profiling	find/validate/reuse training configuration profiles; smoke tests; profiling	pytorch-precision-and-backends;hardware-environments
+distributed-training	pytorch-performance	curation/skills/distributed-training	multi-GPU/multi-node: DDP, FSDP, ZeRO; distributed checkpoints	gpu-memory-optimization
+hardware-environments	hardware	curation/skills/hardware-environments	inspect hardware; CUDA/ROCm/MPS/MLX/XPU; SLURM/Colab/Kaggle/SSH/cloud; checkpoint recovery	training-profiling
+reusable-research-code	reusable-research-code	curation/skills/reusable-research-code	writing any shared code; inspect-before-create; module organization	research-macros;research-notebooks
+research-macros	macros	curation/skills/research-macros	recurring patterns; decorators/context managers/callbacks; Lispyn	reusable-research-code
+research-notebooks	notebooks	curation/skills/research-notebooks	create/execute/clean/review Jupyter notebooks	reusable-research-code;scientific-visualization
+scientific-visualization	scientific-visualization	curation/skills/scientific-visualization	any figure; style system; reusable plotting utilities	training-curves;experiment-comparison
+training-curves	scientific-visualization	curation/skills/training-curves	plot metrics from training logs with correct alignment	scientific-visualization;training-stability-debugging
+model-evaluation	evaluation	curation/skills/model-evaluation	define/compute metrics; calibration; robustness; split discipline; error analysis	statistical-analysis;benchmarking-and-ablation
+benchmarking-and-ablation	benchmarking	curation/skills/benchmarking-and-ablation	ablations; sensitivity; benchmark suites; latency/throughput/memory	model-evaluation;experiment-comparison
+experiment-comparison	reproducibility	curation/skills/experiment-comparison	organize runs; fair comparison tables/figures	statistical-analysis;training-curves
+reproducibility	reproducibility	curation/skills/reproducibility	always for experiments; reproducing results; nondeterminism	experiment-comparison;dataset-splitting-and-versioning
+scientific-reporting	scientific-reporting	curation/skills/scientific-reporting	reports, model cards, findings summaries	statistical-analysis;reproducibility
+research-security	security	curation/skills/research-security	setup; downloads; external code; model loading; data transfer; sensitive data	dataset-discovery
