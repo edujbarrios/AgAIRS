@@ -1,6 +1,6 @@
 # Quickstart
 
-Start with the [copy-and-paste commands in the README](README.md#quick-start-use-agairs-with-your-agent).
+Start with the [README quick start](README.md#quick-start-use-agairs-with-your-agent). Agents should first follow the [agent entry point](README.md#for-ai-agents), then use this guide for practical onboarding details.
 
 ## 1. Prepare two separate locations
 
@@ -29,7 +29,9 @@ Open your existing research directory instead if you already have one. Reuse an 
 
 Paste this into the agent, adjusting the paths:
 
-> Read `~/tools/AgAIRS/SETUP.md` and `AGENTS.md` from the AgAIRS checkout. Configure AgAIRS for this research project. My dataset is in `/data/projects/xray` (read-only). Do not use the network, install packages or run training. Propose the relevant skills and ask before modifying existing project files. Report capabilities and stop.
+> Read `AGENTS.md` and `SETUP.md` in `~/tools/AgAIRS`. Configure AgAIRS for my current research project. Select a suitable profile and only the relevant skills. Preserve existing files and ask before changes or execution. Report the setup and stop.
+
+Optionally add your task and explicit boundaries, e.g. `My dataset is in /data/projects/xray (read-only). Do not use the network, install packages or run training.`
 
 The agent inspects the environment, proposes project-local skill registration and initializes persistent project state with approval. Preserve existing instructions. The setup report should identify the canonical AgAIRS path and revision, registered skills, hardware, limitations and files created. Restart the session if native skills are not discovered.
 

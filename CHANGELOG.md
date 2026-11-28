@@ -4,6 +4,11 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed (human and agent onboarding)
+
+- Made the README a compact dual-purpose entry point: plain-text project definition, explicit agent routing, a copyable setup prompt, agent-specific skill invocation and links to the authoritative documentation. Kept visual assets available without placing a large banner before the project definition.
+- Aligned the Quickstart setup prompt with the README; retained permission boundaries and detailed platform-specific guidance.
+
 ### Added (research intelligence upgrade)
 
 - Research profiles (`profiles/`, 14 profiles plus a declarative index) giving starting skill selections per research objective.

@@ -50,7 +50,7 @@ Hosted agents need access to the AgAIRS files in their own environment. For loca
 ### 3. Paste this setup prompt into the agent
 
 ```text
-Read ~/tools/AgAIRS/AGENTS.md and SETUP.md.
+Read AGENTS.md and SETUP.md in ~/tools/AgAIRS.
 Configure AgAIRS for my current research project.
 Select a suitable profile and only the relevant skills.
 Preserve existing files and ask before changes or execution.
@@ -95,7 +95,7 @@ within 4 GPU-hours. Ask before running.
 
 ## Skill discovery
 
-Browse [60 skills](curation/skills/) or search [catalog/skills.tsv](catalog/skills.tsv). Use [research protocols](protocols/README.md), [templates](templates/README.md) and [technical standards](docs/context-policy.md) only as needed.
+Browse [60 skills](curation/skills/) or search [catalog/skills.tsv](catalog/skills.tsv). Use [research protocols](protocols/README.md) and [templates](templates/README.md) only as needed.
 
 ## Documentation
 
