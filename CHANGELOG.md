@@ -4,6 +4,11 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added (research coverage)
+
+- 21 specialist research skills: advanced training, lifecycle, interpretability, specialist domains and learning methods.
+- Qwen Code and local-model guidance based on official skill and provider documentation.
+
 ### Added
 
 - Copy-and-paste onboarding for local Codex and Claude Code, explicit skill invocation, generic fallback and Codex Cloud guidance.

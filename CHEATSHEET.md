@@ -18,6 +18,7 @@
 |---|---|---|
 | [Codex CLI / IDE](integrations/codex.md) | `codex` or open project in IDE | `$dataset-discovery` or `/skills` |
 | [Claude Code](integrations/claude-code.md) | `claude` | `/dataset-discovery` |
+| [Qwen Code](integrations/qwen-code.md) | `qwen` with configured provider | `/dataset-discovery` when registered |
 | Other agents | Open project with file access | Ask to read the canonical `SKILL.md` |
 
 Use the [setup prompt](README.md#3-paste-this-setup-prompt-into-the-agent) first. If a skill is missing, check registration and the canonical path, or use the Markdown fallback.
@@ -55,4 +56,8 @@ Use the [setup prompt](README.md#3-paste-this-setup-prompt-into-the-agent) first
 | PyTorch & hardware | pytorch-precision-and-backends, pytorch-dataloader-optimization, gpu-memory-optimization, training-profiling, distributed-training, hardware-environments |
 | code & notebooks | reusable-research-code, research-macros, research-notebooks |
 | results | scientific-visualization, training-curves, model-evaluation, benchmarking-and-ablation, experiment-comparison, reproducibility |
+| advanced training | training-from-scratch, deep-fine-tuning, neural-architecture-search, custom-loss-functions, custom-optimizers, model-inspection |
+| lifecycle | experiment-tracking, checkpoint-and-resume, notebook-quality-audit, research-code-refactoring, model-export-and-inference |
+| specialist methods | mechanistic-interpretability, continual-learning, self-supervised-learning, knowledge-distillation |
+| domains | time-series-research, graph-neural-networks, scientific-machine-learning, physics-informed-networks, audio-and-speech, video-understanding |
 | safety | research-security |

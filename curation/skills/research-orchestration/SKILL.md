@@ -46,6 +46,17 @@ User request; project `STATE.md` (if any); authorization and budget; data and ha
 | Domain-specific models | computer-vision, llm-research, vlm-multimodal, reinforcement-learning, generative-modeling |
 | Adapting pretrained models | fine-tuning, post-training-alignment, model-compression |
 | First training on new hardware | hardware-environments → training-profiling (+ PyTorch family) |
+| Randomly initialized model | training-from-scratch |
+| Full/selective tuning, unfreezing | deep-fine-tuning (+ fine-tuning) |
+| Unknown checkpoint | model-inspection |
+| Network topology search | neural-architecture-search |
+| New loss or update rule | custom-loss-functions or custom-optimizers |
+| Run logging or recovery | experiment-tracking or checkpoint-and-resume |
+| Existing notebook/code audit | notebook-quality-audit or research-code-refactoring |
+| Export and verify inference | model-export-and-inference |
+| Internal mechanisms | mechanistic-interpretability |
+| Sequential, unlabeled or teacher-student training | continual-learning, self-supervised-learning or knowledge-distillation |
+| Temporal, graph, scientific, physics, audio or video tasks | time-series-research, graph-neural-networks, scientific-machine-learning, physics-informed-networks, audio-and-speech or video-understanding, respectively |
 | Training misbehaves | training-stability-debugging, gpu-memory-optimization |
 | Many runs / search | hyperparameter-optimization, autonomous-research |
 | Results | training-curves, model-evaluation, statistical-analysis, experiment-comparison |

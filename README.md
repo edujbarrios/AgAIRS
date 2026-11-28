@@ -3,12 +3,12 @@
 **Turn your AI coding agent into an AI research partner.**
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-39-blueviolet)](catalog/skills.tsv)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-60-blueviolet)](catalog/skills.tsv)
 [![Local-first](https://img.shields.io/badge/Local--first-yes-2e8b57)](SETUP.md)
 
 **Research. Experiment. Discover.**
 
-AgAIRS gives Codex, Claude Code and other AI agents the skills to take a machine learning idea from **local data to reproducible experiments**: design neural networks, optimize training, fine-tune models, write clean Jupyter notebooks and compare real results.
+AgAIRS gives **Claude Code, Codex and local AI agents such as Qwen Code** the skills to take a machine learning idea from **local data to reproducible experiments**: design neural networks, optimize training, fine-tune models, write clean Jupyter notebooks and compare real results.
 
 No new framework to learn. No AgAIRS package to install. Bring your agent, your datasets and your hardware.
 
@@ -44,6 +44,7 @@ Replace the example project path with your own. Using Windows? See the [PowerShe
 | [Codex CLI / IDE](integrations/codex.md) | `codex` or open the project in your IDE | `$dataset-discovery` |
 | [Claude Code](integrations/claude-code.md) | `claude` | `/dataset-discovery` |
 | [Codex Cloud](integrations/codex.md#codex-cloud) | Open the research repo with AgAIRS accessible | Ask for the skill by name |
+| [Qwen Code / local Qwen](integrations/qwen-code.md) | Run `qwen` with a configured local model | `/dataset-discovery` or explicit skill path |
 | [Other agents](integrations/README.md#generic-fallback-any-agent) | Open the project with file access | Ask to read the relevant `SKILL.md` |
 
 ### 3. Paste this setup prompt into the agent
@@ -58,7 +59,7 @@ the project. Report the setup and stop.
 
 Use the actual checkout path. Approve the proposed configuration; restart the agent if registered skills are not visible. Setup does not run training.
 
-**That's it.** Ask a research question in natural language or invoke a registered skill directly. Add more skills on demand. Use a local agent for local GPUs and private datasets; hosted agents need their own authorized access.
+**That's it.** Ask a research question in natural language or invoke a registered skill directly. Add more skills on demand. Use a local agent for local GPUs and private datasets; hosted agents need their own authorized access. Qwen Code can use a compatible local inference provider; a local CLI alone does not guarantee local inference.
 
 [Detailed setup and troubleshooting](QUICKSTART.md) · [Agent setup protocol](SETUP.md)
 
@@ -87,7 +88,7 @@ validation curves with shared plotting utilities; explain overfitting.
 
 ## Research skills
 
-39 curated [Agent Skills](https://agentskills.io/), loaded only when relevant.
+60 curated [Agent Skills](https://agentskills.io/), loaded only when relevant.
 
 | Area | Selected skills |
 |---|---|
@@ -96,9 +97,11 @@ validation curves with shared plotting utilities; explain overfitting.
 | Models | [Neural architectures](curation/skills/neural-architecture-design/SKILL.md), [LLMs](curation/skills/llm-research/SKILL.md), [VLMs](curation/skills/vlm-multimodal/SKILL.md), [fine-tuning](curation/skills/fine-tuning/SKILL.md) |
 | Performance | [PyTorch backends](curation/skills/pytorch-precision-and-backends/SKILL.md), [profiling](curation/skills/training-profiling/SKILL.md), [GPU memory](curation/skills/gpu-memory-optimization/SKILL.md), [hyperparameters](curation/skills/hyperparameter-optimization/SKILL.md) |
 | Notebooks | [Research notebooks](curation/skills/research-notebooks/SKILL.md), [reusable code](curation/skills/reusable-research-code/SKILL.md), [macros](curation/skills/research-macros/SKILL.md) |
+| Advanced research | [Architecture search](curation/skills/neural-architecture-search/SKILL.md), [deep fine-tuning](curation/skills/deep-fine-tuning/SKILL.md), [custom losses](curation/skills/custom-loss-functions/SKILL.md), [interpretability](curation/skills/mechanistic-interpretability/SKILL.md) |
+| Specialist domains | [Time series](curation/skills/time-series-research/SKILL.md), [GNNs](curation/skills/graph-neural-networks/SKILL.md), [scientific ML](curation/skills/scientific-machine-learning/SKILL.md), [audio](curation/skills/audio-and-speech/SKILL.md), [video](curation/skills/video-understanding/SKILL.md) |
 | Results | [Training curves](curation/skills/training-curves/SKILL.md), [evaluation](curation/skills/model-evaluation/SKILL.md), [experiment comparison](curation/skills/experiment-comparison/SKILL.md), [reproducibility](curation/skills/reproducibility/SKILL.md) |
 
-[Browse all 39 skills](curation/skills/) · [Machine-readable skill index](catalog/skills.tsv) · [Research protocols](protocols/)
+[Browse all 60 skills](curation/skills/) · [Machine-readable skill index](catalog/skills.tsv) · [Research protocols](protocols/)
 
 ## Why AgAIRS?
 
@@ -113,7 +116,7 @@ validation curves with shared plotting utilities; explain overfitting.
 ```text
 Your research request
         ↓
-Codex / Claude Code / another agent
+Claude Code / Codex / local Qwen / another agent
         ↓
 AgAIRS: select skills → follow research protocols
         ↓

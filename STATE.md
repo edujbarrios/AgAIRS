@@ -16,12 +16,12 @@ Initial content drafted. Awaiting maintainer review.
 |---|---|
 | Root documents | Drafted |
 | Constitution | Drafted |
-| Skills (39) | Drafted; not yet reviewed by a second person |
+| Skills (60) | Drafted; not yet reviewed by a second person |
 | Protocols | Drafted |
 | Templates | Drafted |
 | Catalogs | Drafted; most external entries `pending` verification |
 | Lispyn guidance | Based on Lispyn README only; no revision pinned |
-| Agent integrations | Codex and Claude Code discovery/invocation conventions checked against official docs; no end-to-end tests |
+| Agent integrations | Codex, Claude Code and Qwen Code discovery/invocation conventions checked against official docs; no end-to-end tests |
 | Audits | None performed |
 
 ## Decisions
@@ -48,3 +48,4 @@ Initial content drafted. Awaiting maintainer review.
 - 2026-11-28 — Clarified agent onboarding, native skill registration, invocation, hosted/local boundaries and canonical reference resolution; documentation-only change. No agent session or experiment executed.
 
 - 2026-11-28 — Streamlined the public README around research use cases and quick onboarding; retained detailed setup in the guides. Documentation only.
+- 2026-11-28 — Added 21 specialist skills (60 total), catalog and router updates; documented Qwen Code and local model use. No execution or end-to-end validation performed.
