@@ -13,6 +13,8 @@ metadata:
 
 Any figure in a notebook or report; creating plotting utilities; making figures consistent across experiments.
 
+The project-wide conventions (sizes, fonts, palettes, captions, multi-panel layout, uncertainty, export formats, naming) are defined once in the [visualization standard](../../../docs/visualization-standard.md); this skill applies them.
+
 ## Library choice
 
 Matplotlib (default for static, publication-quality figures), Seaborn (statistical plots on top of Matplotlib), Plotly (interactive exploration), pandas plotting (quick looks). Use what is installed; do not require all of them.
