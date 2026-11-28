@@ -5,7 +5,7 @@
 AgAIRS is a curated, documentation-only knowledge and skills workspace that equips AI agents to conduct artificial intelligence research: investigating literature, analyzing local and remote datasets, designing neural architectures, training and fine-tuning models, optimizing PyTorch for real hardware, producing clean research notebooks and scientific visualizations, comparing experiments, and keeping the whole process reproducible.
 
 - Repository: <https://github.com/edujbarrios/AgAIRS>
-- Maintainer: [edujbarrios](https://github.com/edujbarrios)
+- Author and maintainer: [Eduardo J. Barrios (edujbarrios)](https://github.com/edujbarrios)
 - License: [Apache License 2.0](LICENSE)
 
 ---
@@ -216,7 +216,7 @@ If AgAIRS supports your work, please cite it using [CITATION.cff](CITATION.cff) 
 ```bibtex
 @software{agairs,
   title   = {{AgAIRS: Agentic AI Research Stack}},
-  author  = {{edujbarrios}},
+  author  = {Barrios, Eduardo J.},
   url     = {https://github.com/edujbarrios/AgAIRS},
   license = {Apache-2.0}
 }

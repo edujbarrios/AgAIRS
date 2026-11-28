@@ -10,6 +10,7 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ### Changed
 
+- Include Markdown in GitHub Linguist language statistics and use Eduardo J. Barrios as the author in citation metadata and documentation.
 - Clarified project-local registration, canonical skill references, approval boundaries and non-destructive setup/resume. Codex and Claude Code conventions checked against official documentation; no end-to-end integration test.
 
 ## [0.1.0] — 2026-11-28

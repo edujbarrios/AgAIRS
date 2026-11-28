@@ -1,0 +1,3 @@
+# AgAIRS is a documentation-first Agent Skills repository.
+# Include Markdown prose and documentation in GitHub Linguist statistics.
+*.md linguist-language=Markdown linguist-detectable=true -linguist-documentation

@@ -2,7 +2,7 @@
 
 ## Founder and maintainer
 
-- **edujbarrios** — <https://github.com/edujbarrios>
+- **Eduardo J. Barrios** (edujbarrios) — <https://github.com/edujbarrios>
 
 ## Contributors
 

@@ -7,7 +7,9 @@ abstract: >-
   AI agents to conduct artificial intelligence research with scientific rigor,
   reproducibility, hardware-aware training and reusable research code.
 authors:
-  - alias: edujbarrios
+  - given-names: "Eduardo J."
+    family-names: "Barrios"
+    alias: edujbarrios
 repository-code: "https://github.com/edujbarrios/AgAIRS"
 url: "https://github.com/edujbarrios/AgAIRS"
 license: Apache-2.0
