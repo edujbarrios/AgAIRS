@@ -25,18 +25,39 @@ No text was copied from Skills Unified. See [ATTRIBUTION.md](ATTRIBUTION.md).
 
 ## Layers
 
+AgAIRS is a **knowledge architecture**, not an executable application architecture. The consuming agent implements and executes research in the user's project.
+
 ```text
-Entry points      AGENTS.md (canonical) · CLAUDE.md · GEMINI.md · SETUP.md
-Rules             CONSTITUTION.md · curation/rules/
-Method            METHODOLOGY.md · protocols/
-Skills            curation/skills/<name>/SKILL.md (+ references/)
-Records           templates/ (copied into research projects)
-Discovery         catalog/*.tsv
-Integration       integrations/
-Roles             agents/
+AgAIRS
+├── Agent interoperability            AGENTS.md (canonical) · CLAUDE.md · GEMINI.md · SETUP.md · integrations/
+├── Scientific constitution           CONSTITUTION.md · curation/rules/
+├── Research methodology              METHODOLOGY.md
+├── Research profiles                 profiles/ (+ index.yaml) · profiles/training/ (optimization strategies)
+├── Research modes                    modes/
+├── Context-efficient skill selection docs/context-policy.md · catalog/skills.tsv
+├── Curated specialist skills         curation/skills/<name>/SKILL.md (+ references/)
+├── Human-readable protocols          protocols/
+├── Research templates                templates/ (copied into research projects)
+├── External resource catalogs        catalog/*.tsv
+├── Persistent state conventions      templates/STATE.md · docs/experiment-records.md
+├── Notebook & visualization standards docs/notebook-standard.md · docs/visualization-standard.md
+└── Practical research examples       examples/
 ```
 
-Load order for an agent: `AGENTS.md` → project `STATE.md` → `catalog/skills.tsv` → selected `SKILL.md` → referenced protocol/template → skill `references/` only if needed.
+Optional role definitions live in `agents/`; review records in `audits/`; static visual identity in `assets/`.
+
+### How the control concepts interact
+
+| Concept | Answers | Can grant permissions? |
+|---|---|---|
+| Research profile | which expertise is useful | no |
+| Research mode | how the agent approaches the work | no (can only restrict) |
+| Context level | how much knowledge is loaded | no (never drops safety or authorization rules) |
+| Permissions | what the agent may do | set only by the user |
+
+The constitution sits above all four.
+
+Load order for an agent: `AGENTS.md` → project `STATE.md` → profile/mode → skill metadata (`catalog/skills.tsv`) → selected `SKILL.md` → referenced protocol/template → skill `references/` only if needed.
 
 ## Skill design
 
@@ -48,7 +69,7 @@ Load order for an agent: `AGENTS.md` → project `STATE.md` → `catalog/skills.
 
 ## Skill families → skills
 
-The requested families map to 39 skills. Several families are covered by a single skill where splitting would create overlapping triggers:
+The original 39 skills are mapped below. Several families are covered by a single skill where splitting would create overlapping triggers. The 21 specialist skills added later (60 in total) and their boundaries are listed in [catalog/skills.tsv](catalog/skills.tsv) and [curation/methodology/skill-curation.md](curation/methodology/skill-curation.md); starting selections per research objective are in [profiles/](profiles/README.md).
 
 | Family | Skill(s) |
 |---|---|

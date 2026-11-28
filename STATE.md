@@ -4,11 +4,11 @@ This file tracks the state of **AgAIRS itself** (the documentation repository). 
 
 ## Current objective
 
-Establish the initial documentation, skill library, protocols, templates and catalogs (version 0.1.0).
+Turn the skill collection into a coherent research knowledge stack: profiles, modes, context policy, standards and verified integrations.
 
 ## Current stage
 
-Initial content drafted. Awaiting maintainer review.
+Research intelligence upgrade committed (unreleased). Awaiting maintainer review and first runtime tests.
 
 ## Status of components
 
@@ -20,9 +20,12 @@ Initial content drafted. Awaiting maintainer review.
 | Protocols | Drafted |
 | Templates | Drafted |
 | Catalogs | Drafted; most external entries `pending` verification |
-| Lispyn guidance | Based on Lispyn README only; no revision pinned |
-| Agent integrations | Codex, Claude Code and Qwen Code discovery/invocation conventions checked against official docs; no end-to-end tests |
-| Audits | None performed |
+| Profiles (14) and training strategies (7) | Drafted |
+| Modes (5) | Drafted |
+| Standards (context, notebook, visualization, experiment records) | Drafted |
+| Lispyn guidance | Source and macro catalog reviewed at `5d19e7a`; not installed or executed |
+| Agent integrations | Claude Code, Codex and Qwen Code conventions checked against official docs (Codex URL now redirects; re-check pending); no end-to-end tests |
+| Audits | Static documentation review 2026-11-28 (`audits/2026-11-28-static-review.md`); no runtime, security or independent review |
 
 ## Decisions
 
@@ -33,13 +36,18 @@ Initial content drafted. Awaiting maintainer review.
 | 2026-11-28 | 39 skills; several requested families merged | Avoid shallow, overlapping skills |
 | 2026-11-28 | `docs/` and `assets/` directories not created | No content yet that warrants them |
 | 2026-11-28 | Protocols grouped into topic files | 28 requested protocol topics share stages; grouping reduces duplication |
+| 2026-11-28 | `docs/` and `assets/` now created (supersedes the earlier decision) | Standards and visual identity now warrant them |
+| 2026-11-28 | Profiles reference skills; they contain no methodology | Single source of truth; avoids duplication |
+| 2026-11-28 | No plugin/extension manifests | Enabled plugins keep every skill description in context; conflicts with the context policy |
+| 2026-11-28 | Skill count unchanged at 60 | Improvements were routing and standards, not new skills |
 
 ## Pending work
 
 - Pin reviewed revisions for catalog entries and record verification dates.
 - Verify native skill locations for the remaining agents in integrations/README.md; test Codex and Claude Code setup end-to-end when authorized.
-- Pin a reviewed Lispyn revision and check its macro catalog against the guidance.
+- Re-check Codex skill documentation after its URL redirect; verify Ollama and vLLM memory options for the shared-GPU strategy.
 - Second-person review of all skills (see audits/README.md).
+- First runtime setup tests in Claude Code, Codex and Qwen Code.
 
 ## Journal (append-only)
 
@@ -49,3 +57,4 @@ Initial content drafted. Awaiting maintainer review.
 
 - 2026-11-28 — Streamlined the public README around research use cases and quick onboarding; retained detailed setup in the guides. Documentation only.
 - 2026-11-28 — Added 21 specialist skills (60 total), catalog and router updates; documented Qwen Code and local model use. No execution or end-to-end validation performed.
+- 2026-11-28 — Research intelligence upgrade (Claude, at maintainer's request): static review, profiles, modes, context policy, integrations, training strategies, notebook/visualization/record standards, Lispyn re-verification at `5d19e7a`, examples, skill routing fixes, visual identity, README. Documentation only; nothing installed, downloaded or executed.

@@ -37,6 +37,8 @@ The agent inspects the environment, proposes project-local skill registration an
 
 Ask in natural language, or explicitly select an installed skill: `$dataset-discovery` in Codex CLI/IDE (or `/skills`), `/dataset-discovery` in Claude Code or Qwen Code when registered. For other agents, name the skill and ask it to read its canonical `SKILL.md`.
 
+Choose a starting skill set and an approach in plain language — "Use the computer-vision profile in plan mode." — see [profiles/](profiles/README.md) and [modes/](modes/README.md). With a small local model, add "Use minimal context" ([context policy](docs/context-policy.md)). Copyable walkthroughs: [examples/](examples/README.md).
+
 ```text
 What is in /data/projects/xray? Give me a data card.
 Propose a baseline and two candidate architectures.

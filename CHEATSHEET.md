@@ -6,6 +6,10 @@
 |---|---|
 | First-time setup | "Read `<AgAIRS>/SETUP.md` and configure AgAIRS for this project." |
 | Resume | "Read `STATE.md` and continue." |
+| Pick expertise | "Use the `<profile>` research profile." ([profiles](profiles/README.md)) |
+| Pick approach | "Use plan / experiment / optimization / review mode." ([modes](modes/README.md)) — autonomous only when you set limits |
+| Small local model | "Use minimal context; name the skill explicitly." ([context policy](docs/context-policy.md)) |
+| Audit | "Review my notebooks in review mode; change nothing." |
 | Explore data | "Profile `<path>` read-only; tell me if you sampled." |
 | Hardware tuning | "Find a training profile for this GPU within `<N>` minutes; reuse it afterwards." |
 | Debug | "Training diverges at step `<k>`; investigate systematically." |

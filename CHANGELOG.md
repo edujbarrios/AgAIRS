@@ -4,6 +4,26 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added (research intelligence upgrade)
+
+- Research profiles (`profiles/`, 14 profiles plus a declarative index) giving starting skill selections per research objective.
+- Research modes (`modes/`: plan, experiment, optimization, autonomous, review) with explicit permission boundaries.
+- Context policy (`docs/context-policy.md`) with minimal, standard and deep loading levels and fallbacks for small local models.
+- Training optimization strategies (`profiles/training/`), including a profile compatibility checklist and guidance for a local inference server sharing the GPU with training.
+- Notebook standard with four execution statuses; scientific visualization standard; experiment-record conventions with a unified metric history schema.
+- Packaging assessment (`integrations/packaging.md`): no plugin manifests, for context-efficiency reasons.
+- 13 instructional walkthroughs in `examples/` with copyable prompts (three existing examples renamed and rewritten).
+- Static visual identity (`assets/logo.svg`, `assets/banner.svg`).
+- Static review record `audits/2026-11-28-static-review.md`.
+
+### Changed (research intelligence upgrade)
+
+- Lispyn guidance re-verified against its source and macro catalog at a pinned revision (`5d19e7a`).
+- Specialist skill descriptions now state when to activate and where their boundary lies; distillation is owned solely by `knowledge-distillation`.
+- `templates/STATE.md` records AgAIRS revision, profile, mode, context level and per-agent environment for cross-agent continuation.
+- Integration guide distinguishes harness, model, inference provider, execution environment and hardware; Qwen Code skill discovery facts added.
+- README rewritten around value proposition, compatibility, profiles and modes.
+
 ### Added (research coverage)
 
 - 21 specialist research skills: advanced training, lifecycle, interpretability, specialist domains and learning methods.
