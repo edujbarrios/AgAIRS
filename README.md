@@ -1,31 +1,27 @@
-<p align="center">
-  <img src="assets/banner.svg" alt="AgAIRS — Agentic AI Research Stack. Research. Experiment. Discover." width="100%">
-</p>
-
 # AgAIRS — Agentic AI Research Stack
 
-**Your agent. Your data. Your research.**
+**Turn your AI coding agent into an AI research partner.**
 
-AgAIRS turns the coding agent you already use into a rigorous AI research partner. It is a documentation-only stack of curated [Agent Skills](https://agentskills.io/), research profiles, modes and protocols that guide an agent from **local data** to **reproducible experiments**: custom neural architectures, training from scratch, fine-tuning, hardware-aware PyTorch optimization, clean Jupyter notebooks, reusable macros, scientific visualization and honest reporting.
+AgAIRS is an open-source, local-first collection of Agent Skills and research protocols for machine learning and deep learning. Use it with **Claude Code, Codex, Qwen Code (including local Qwen models)** or any agent that can read Markdown and use tools.
 
-**Works with** Claude Code · Codex · Qwen Code with a local or hosted model · any agent that reads Markdown and uses tools. No commercial agent or paid service is required.
+Analyze your own datasets, design CNNs and novel architectures, train or fine-tune LLMs and VLMs, optimize PyTorch, and produce reproducible Jupyter experiments with reusable code and real training curves.
+
+AgAIRS provides the knowledge; your agent writes and runs the research code in your project. No AgAIRS package, runtime, API key or mandatory paid service.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Agent%20Skills-60-blueviolet)](catalog/skills.tsv)
 [![Research profiles](https://img.shields.io/badge/Research%20profiles-14-0f766e)](profiles/README.md)
-[![Documentation only](https://img.shields.io/badge/Executable%20code-none-lightgrey)](ARCHITECTURE.md)
 
-**Research. Experiment. Discover.**
+[Quick start](#quick-start-use-agairs-with-your-agent) · [Skills](#skill-discovery) · [Examples](#example-prompts) · [Agent guides](integrations/README.md) · [Citation](#citation)
 
-[Quick start](#quick-start-use-agairs-with-your-agent) · [Profiles & modes](#research-profiles-and-modes) · [Examples](examples/README.md) · [Agent guides](integrations/README.md) · [Citation](#citation)
+## For AI agents
 
-## Why AgAIRS
+- **Start:** read [AGENTS.md](AGENTS.md) for canonical instructions; for first-time setup, follow [SETUP.md](SETUP.md).
+- **Resume:** read the research project's `STATE.md` (not the AgAIRS repository state).
+- **Route:** select relevant skills from [catalog/skills.tsv](catalog/skills.tsv) or [profiles/index.yaml](profiles/index.yaml); read only the required `curation/skills/<name>/SKILL.md` files. Follow the [context policy](docs/context-policy.md).
+- **Boundaries:** follow [CONSTITUTION.md](CONSTITUTION.md) and the user's permissions. Do not install, train, download, upload or spend resources without authorization. Never fabricate results.
 
-General-purpose agents can write a training loop. Research needs more: leakage-free splits, baselines, real metrics, validated hardware settings, reusable code and records another agent can continue from. AgAIRS supplies that methodology, and **you bring your own agent, datasets, models and hardware**.
-
-- **Not another framework.** Nothing to install or import. Your agent writes and runs the code in *your* project, within the permissions you grant.
-- **Context-efficient.** 60 skills, but agents load only what a step needs, with a [context policy](docs/context-policy.md) that also suits small local models.
-- **Evidence over claims.** A [scientific constitution](CONSTITUTION.md): no fabricated metrics, outputs or references; every number traceable to an artifact.
+Reading this README does not authorize setup or execution. Keep research artifacts outside the AgAIRS checkout.
 
 ## Quick start: use AgAIRS with your agent
 
@@ -37,106 +33,84 @@ git clone https://github.com/edujbarrios/AgAIRS.git ~/tools/AgAIRS
 cd /path/to/your/research-project
 ```
 
-Windows: see the [PowerShell instructions](QUICKSTART.md#windows-powershell).
+Use your actual project path. Reuse an existing checkout if available. [Windows instructions](QUICKSTART.md#windows-powershell).
 
 ### 2. Start your agent in the research project
 
-| Agent | Start | Invoke a registered skill |
+| Agent | Start | Use a registered skill |
 |---|---|---|
 | [Claude Code](integrations/claude-code.md) | `claude` | `/dataset-discovery` |
 | [Codex CLI / IDE](integrations/codex.md) | `codex` or your IDE | `$dataset-discovery` |
-| [Codex Cloud](integrations/codex.md#codex-cloud) | the research repo with AgAIRS accessible | by name |
 | [Qwen Code](integrations/qwen-code.md) | `qwen` with a configured provider | `/dataset-discovery` |
-| [Any other agent](integrations/README.md#generic-fallback-any-agent) | open the project with file access | "Read the skill's `SKILL.md`" |
+| [Codex Cloud](integrations/codex.md#codex-cloud) | Open research repository | Skill name or path |
+| [Other agents](integrations/README.md#generic-fallback-any-agent) | Open project with file access | Read the relevant `SKILL.md` |
 
-A local CLI does not guarantee local inference, and a model without file or terminal tools can plan but not run experiments — see [what is local and what is not](integrations/README.md#five-things-that-are-not-the-same).
+Hosted agents need access to the AgAIRS files in their own environment. For local inference, configure a compatible local provider; running a CLI locally is not sufficient.
 
 ### 3. Paste this setup prompt into the agent
 
 ```text
-Read ~/tools/AgAIRS/SETUP.md and AGENTS.md from the AgAIRS checkout.
-Configure AgAIRS for my current research project with a suitable research
-profile. Inspect my environment, propose relevant skills and preserve existing
-files. Ask before installing, using the network, training or writing outside
-the project. Report the setup and stop.
+Read ~/tools/AgAIRS/AGENTS.md and SETUP.md.
+Configure AgAIRS for my current research project.
+Select a suitable profile and only the relevant skills.
+Preserve existing files and ask before changes or execution.
+Report the setup and stop.
 ```
 
-Use your actual checkout path. Setup never trains anything. Details: [QUICKSTART.md](QUICKSTART.md) · [SETUP.md](SETUP.md).
+Replace the checkout path as needed. Approve the proposed project configuration; restart the agent if new skills are not visible. Setup does not train models. [Full quickstart](QUICKSTART.md).
 
 ## What your agent can do with AgAIRS
 
-| Capability | Guidance |
+| Research task | Capability |
 |---|---|
-| **Local dataset intelligence** | Discover, profile, split, version and label data where it lives — read-only, authorized locations only |
-| **Model research** | Custom architectures validated on tiny batches, training from scratch, LoRA/QLoRA/full fine-tuning, LLMs, VLMs, multimodal, RL, time series, scientific ML |
-| **Hardware-aware PyTorch** | Precision, `torch.compile`, attention backends, DataLoaders and memory — measured, recorded as reusable [training profiles](profiles/training/README.md), revalidated when conditions change, including a GPU shared with a local model |
-| **Clean notebooks and reusable code** | A [notebook standard](docs/notebook-standard.md) with honest execution status; shared utilities instead of copy-paste; optional [Lispyn macros](integrations/lispyn.md) |
-| **Scientific visualization** | A [visualization standard](docs/visualization-standard.md) and training curves that separate observations from explanations |
-| **Reproducible, resumable research** | Standard [experiment records](docs/experiment-records.md) and a shared `STATE.md` any agent can continue from |
-
-## Research profiles and modes
-
-A **profile** picks the expertise; a **mode** sets the approach; a **context level** sets how much is loaded; **permissions** — always yours — set what may happen. None overrides the others.
-
-- **Profiles:** classical ML, computer vision, deep learning, LLM, VLM, multimodal, dataset intelligence, notebook engineering, PyTorch performance, autonomous research, scientific ML, RL, time series, custom → [profiles/](profiles/README.md)
-- **Modes:** plan · experiment · optimization · autonomous · review → [modes/](modes/README.md)
-
-```text
-Use the computer-vision profile in plan mode.
-Use the VLM research profile with my local image-text dataset.
-Use the PyTorch performance profile in optimization mode.
-Use the notebook-engineering profile in review mode.
-```
+| [Dataset intelligence](profiles/dataset-intelligence.md) | Discover, profile, split and annotate authorized local or remote datasets. |
+| [Model research](profiles/deep-learning.md) | Design architectures, train from scratch, fine-tune with LoRA/QLoRA or full weight updates, evaluate models. |
+| [PyTorch optimization](profiles/pytorch-performance.md) | Profile precision, batch size, VRAM, backends and DataLoaders; reuse compatible validated training settings. |
+| [Notebook engineering](profiles/notebook-engineering.md) | Clean Jupyter notebooks, shared functions, optional [Lispyn macros](integrations/lispyn.md), reusable plots. |
+| [Experiment analysis](docs/experiment-records.md) | Real metrics, training curves, ablations, checkpoint recovery and reproducible comparisons. |
 
 ## Example prompts
 
 ```text
-Analyze /data/images read-only. Profile the dataset and identify quality
-issues and potential leakage. Tell me what was sampled.
+Use AgAIRS to analyze /data/images read-only. Report quality,
+label balance, leakage risks and whether the analysis was sampled.
 ```
 
 ```text
-Design a custom CNN and validate it on a tiny batch. Reuse my training
-profile if it is compatible; otherwise propose bounded profiling. Do not
-train until I approve the budget.
+Use the computer-vision profile in plan mode. Design a custom CNN,
+reuse my PyTorch profile and prepare a clean Jupyter notebook with
+shared training and plotting utilities. Do not train yet.
 ```
 
 ```text
-Compare my runs using their logged metrics. Plot training and validation
-curves with the shared plotting utilities and report confidence intervals.
+Use the vlm-research profile. Plan QLoRA fine-tuning of my local VLM
+within 4 GPU-hours. Ask before running.
 ```
 
-More, with expected stages and artifacts: [examples/](examples/README.md) — instructional walkthroughs, never fabricated results.
+[More research examples](examples/README.md) · [Prompt cheatsheet](CHEATSHEET.md)
+
+## Research profiles and modes
+
+[14 profiles](profiles/README.md) select expertise; [5 modes](modes/README.md) define the approach (plan, experiment, optimization, autonomous, review); [context levels](docs/context-policy.md) control how much is loaded (minimal, standard, deep). User permissions always govern execution.
 
 ## Skill discovery
 
-Agents read skill metadata in [catalog/skills.tsv](catalog/skills.tsv) (or a profile's list), then load full skills only when needed. Browse all [60 skills](curation/skills/) or the [research protocols](protocols/README.md).
+Browse [60 skills](curation/skills/) or search [catalog/skills.tsv](catalog/skills.tsv). Use [research protocols](protocols/README.md), [templates](templates/README.md) and [technical standards](docs/context-policy.md) only as needed.
 
 ## Documentation
 
-[Quickstart](QUICKSTART.md) · [Cheatsheet](CHEATSHEET.md) · [Agent instructions](AGENTS.md) · [Constitution](CONSTITUTION.md) · [Methodology](METHODOLOGY.md) · [Architecture](ARCHITECTURE.md) · [Context policy](docs/context-policy.md) · [Templates](templates/README.md) · [External resources](catalog/README.md) · [Audits](audits/) · [Security](SECURITY.md)
+[Architecture](ARCHITECTURE.md) · [Methodology](METHODOLOGY.md) · [Notebook standard](docs/notebook-standard.md) · [Visualization standard](docs/visualization-standard.md) · [Training strategies](profiles/training/README.md) · [Security](SECURITY.md) · [Audits](audits/)
 
-Status: agent conventions are checked against official documentation where noted; no end-to-end runtime tests or experimental validation of AgAIRS have been performed ([audits](audits/)).
+Documentation-only; no executable runtime, sandbox or GitHub Actions. Agent conventions are documented, but end-to-end integration and experimental effectiveness remain untested.
 
-## Contributing
+## Contributing and license
 
-Corrections, references and carefully scoped improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md), [ROADMAP.md](ROADMAP.md) and the [skill curation guidelines](curation/methodology/skill-curation.md).
-
-## License
-
-[Apache License 2.0](LICENSE). Third-party material retains its own license; see [ATTRIBUTION.md](ATTRIBUTION.md). Inspired by [Skills Unified](https://github.com/MoradDev/skills-unified).
+[Contributions](CONTRIBUTING.md) welcome. [Roadmap](ROADMAP.md) · [Apache License 2.0](LICENSE) · [Third-party attribution](ATTRIBUTION.md). Inspired by [Skills Unified](https://github.com/MoradDev/skills-unified).
 
 ## Citation
 
-Created and maintained by [Eduardo J. Barrios (edujbarrios)](https://github.com/edujbarrios). If you use AgAIRS, cite it via [CITATION.cff](CITATION.cff) or:
+Created and maintained by [Eduardo J. Barrios (edujbarrios)](https://github.com/edujbarrios). Cite AgAIRS using [CITATION.cff](CITATION.cff); include the version or commit used.
 
-```bibtex
-@software{agairs,
-  title   = {{AgAIRS: Agentic AI Research Stack}},
-  author  = {Barrios, Eduardo J.},
-  url     = {https://github.com/edujbarrios/AgAIRS},
-  license = {Apache-2.0}
-}
-```
+**Your agent. Your data. Your research.** — Research. Experiment. Discover.
 
-Include the version or commit you used for reproducibility.
+[AgAIRS visual identity](assets/banner.svg)
