@@ -27,6 +27,13 @@ Inspected: <date> by <agent> · Method: <commands/APIs used> · Unknown items ma
 - Other frameworks: <TensorFlow, JAX, MLX, …>
 - Key libraries: <transformers, peft, trl, accelerate, lightning, scikit-learn, optuna, matplotlib, …>
 
+## Concurrent resource usage
+| Process / service | Device | Memory observed (idle / peak if known) | Owner | May be stopped? |
+|---|---|---|---|---|
+| <e.g. local inference server> | <GPU 0> | <…> | user | no (ask first) |
+- Safety margin applied to training: <value and how it was derived>
+- Last checked: <date>
+
 ## Capabilities summary
 - Available: <…>
 - Unavailable / unknown: <…>

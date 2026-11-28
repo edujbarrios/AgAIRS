@@ -10,8 +10,9 @@
 
 ## Stages
 
-1. **Reuse check** — search `configs/training/` for a validated profile matching hardware, software and workload class; check revalidation triggers. Match → reuse; done.
-2. **Inspect** — CPU architecture/cores, RAM, GPU architecture/compute capability/VRAM, CUDA/ROCm/driver, PyTorch, cuDNN, MPS; storage throughput of the data location; dataset loading characteristics; model architecture; input dimensions; precision requirements.
+1. **Reuse check** — search `configs/training/` for a validated profile and apply the [compatibility check](../profiles/training/README.md#reuse-first-compatibility-check); check revalidation triggers. Match → reuse; done.
+2. **Inspect** — CPU architecture/cores, RAM, GPU architecture/compute capability/VRAM, CUDA/ROCm/driver, PyTorch, cuDNN, MPS; accelerator capabilities; storage throughput of the data location; dataset loading characteristics; model architecture; input dimensions; precision requirements; **concurrent processes using the GPU or CPU** (e.g. a local inference server — see [local-agent-shared-gpu](../profiles/training/local-agent-shared-gpu.md)).
+2a. **Choose the optimization objective** ([strategies](../profiles/training/README.md)) and write it in the report.
 3. **Baseline** — conservative configuration (see training-profiling skill); measure.
 4. **Bottleneck classification** — data-bound (synthetic batch much faster), compute-bound (high GPU utilization), memory-bound (batch limited / OOM), overhead-bound (many small kernels, low utilization with small models).
 5. **Memory estimate** — analytic, then measured peak for one step.

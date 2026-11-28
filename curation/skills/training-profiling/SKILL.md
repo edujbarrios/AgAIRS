@@ -15,7 +15,9 @@ New workload class or machine; changed PyTorch/driver/hardware; slow or unstable
 
 ## Reuse check (always first)
 
-A profile is reusable when **all** hold: same hardware identity (GPU model/count, CPU class, storage type), compatible software (PyTorch major.minor, CUDA/ROCm, driver class), same workload class (model family and size range, input shape range, precision requirement), and none of its revalidation conditions is triggered. If reusable: load it, cite it in the experiment config, skip profiling.
+A profile is reusable when **all** hold: same hardware identity (GPU model/count, CPU class, storage type), compatible software (PyTorch major.minor, CUDA/ROCm, driver class), same workload class (model family and size range, input shape range, precision requirement), comparable available memory and **concurrent resource usage** (e.g. a local inference server on the same GPU), and none of its revalidation conditions is triggered. Full checklist: [compatibility check](../../../profiles/training/README.md#reuse-first-compatibility-check). If reusable: load it, cite it in the experiment config, skip profiling.
+
+Choose the optimization objective first — [balanced, maximum-throughput, minimum-vram, reproducible, low-resource, local-agent-shared-gpu or distributed-training](../../../profiles/training/README.md) — and derive candidates from it. Never apply generic settings blindly.
 
 ## Protocol (when no profile applies)
 
@@ -38,6 +40,8 @@ samples/s, tokens/s, iterations/s, time per step, time per epoch (estimated from
 
 ## Measurement hygiene
 
+- Start every candidate from the **same initial model and optimizer state** (save once, restore before each candidate), the same data subset and order, and the same step count.
+- Record concurrent GPU processes during measurement; numbers taken under contention are labelled as such.
 - Warm up before timing (cuDNN autotuning, compile, caches).
 - Synchronize (`torch.cuda.synchronize()`) or use CUDA events for GPU timing; `torch.utils.benchmark.Timer` handles warm-up/sync for micro-benchmarks.
 - Repeat and report median and spread.
