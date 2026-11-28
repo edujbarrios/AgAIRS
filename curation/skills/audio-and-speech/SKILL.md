@@ -1,6 +1,6 @@
 ---
 name: audio-and-speech
-description: "Research audio classification, transcription, synthesis and acoustic representations with temporal and speaker-aware evaluation."
+description: "Guides audio and speech research — feature extraction (waveforms, log-mel), speech recognition, speaker and sound classification, audio tagging and speech-specific evaluation (WER, CER, EER) with speaker-aware splits. Use when the primary input is audio; for audio combined with other modalities also use vlm-multimodal."
 license: Apache-2.0
 metadata:
   family: audio

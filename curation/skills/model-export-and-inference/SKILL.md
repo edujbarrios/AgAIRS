@@ -1,6 +1,6 @@
 ---
 name: model-export-and-inference
-description: "Export model artifacts and validate inference preprocessing, numerical equivalence and latency on a target runtime."
+description: "Exports trained models to deployment formats and verifies inference — serialization, format conversion, numerical equivalence against the source model and latency/memory measurement on target hardware. Use when a model must run outside the training code or on another runtime."
 license: Apache-2.0
 metadata:
   family: deployment

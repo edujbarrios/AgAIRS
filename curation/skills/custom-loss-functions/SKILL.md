@@ -1,6 +1,6 @@
 ---
 name: custom-loss-functions
-description: "Derive and validate bespoke loss functions, weighting, reductions and numerical behavior; use when changing the objective."
+description: "Designs and validates new or modified training objectives — mathematical definition, numerical stability, reductions and weighting, gradient checks against reference implementations and behavior on hand-computed cases. Use when a project needs a loss that standard libraries do not provide; for architecture-level design use neural-architecture-design."
 license: Apache-2.0
 metadata:
   family: mathematics

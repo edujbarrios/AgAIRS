@@ -1,6 +1,6 @@
 ---
 name: knowledge-distillation
-description: "Transfer teacher behavior or representations to a student with explicit target alignment and quality/efficiency evaluation."
+description: "Transfers behavior or representations from a teacher to a student model — soft-target, feature and sequence-level distillation, temperature handling, teacher provenance and quality-versus-efficiency evaluation. Use whenever a teacher model's outputs train a student; this is the single owner of distillation in AgAIRS (model-compression and post-training-alignment route here)."
 license: Apache-2.0
 metadata:
   family: post-training

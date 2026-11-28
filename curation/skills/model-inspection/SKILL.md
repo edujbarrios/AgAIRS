@@ -1,6 +1,6 @@
 ---
 name: model-inspection
-description: "Inspect unfamiliar existing model architecture, parameter groups and checkpoint compatibility before adaptation or inference."
+description: "Inspects an unfamiliar checkpoint or pretrained model safely — architecture, module names, parameter counts, tokenizer or processor, configuration, licence and serialization format — before use. Use when receiving or loading a model whose structure or provenance is not yet known."
 license: Apache-2.0
 metadata:
   family: neural-architecture-design

@@ -1,6 +1,6 @@
 ---
 name: self-supervised-learning
-description: "Learn representations from unlabeled data using contrastive or masked/noncontrastive objectives with collapse and downstream checks."
+description: "Guides self-supervised and representation learning — contrastive, masked and predictive objectives, augmentation design, collapse detection and linear-probe or fine-tuning evaluation. Use when learning from unlabeled data before a downstream task."
 license: Apache-2.0
 metadata:
   family: deep-learning

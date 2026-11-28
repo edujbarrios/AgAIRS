@@ -18,8 +18,8 @@ vlm-multimodal	vlm;multimodal-learning	curation/skills/vlm-multimodal	vision-lan
 reinforcement-learning	reinforcement-learning	curation/skills/reinforcement-learning	environments, RL algorithms, offline RL, RL evaluation	statistical-analysis;post-training-alignment
 generative-modeling	generative-modeling	curation/skills/generative-modeling	VAE, GAN, flows, diffusion, flow matching; generative metrics	neural-architecture-design
 fine-tuning	fine-tuning	curation/skills/fine-tuning	adapt pretrained weights: full FT, freezing, LoRA, QLoRA, adapters, SFT	post-training-alignment;gpu-memory-optimization
-post-training-alignment	post-training	curation/skills/post-training-alignment	DPO, ORPO, PPO, GRPO, reward models, distillation	fine-tuning;llm-research
-model-compression	post-training	curation/skills/model-compression	quantization, QAT, pruning, sparsity for size/latency	benchmarking-and-ablation
+post-training-alignment	post-training	curation/skills/post-training-alignment	DPO, ORPO, PPO, GRPO, reward models (distillation → knowledge-distillation)	fine-tuning;llm-research;knowledge-distillation
+model-compression	post-training	curation/skills/model-compression	quantization, QAT, pruning, sparsity for size/latency (distillation → knowledge-distillation)	benchmarking-and-ablation;knowledge-distillation
 hyperparameter-optimization	optimization	curation/skills/hyperparameter-optimization	tuning learning-outcome hyperparameters; NAS; Pareto; bounded search	experiment-comparison;autonomous-research
 pytorch-precision-and-backends	pytorch-performance	curation/skills/pytorch-precision-and-backends	device, AMP/BF16/TF32, torch.compile, cuDNN, determinism, SDPA, fused optimizers	training-profiling
 pytorch-dataloader-optimization	pytorch-performance	curation/skills/pytorch-dataloader-optimization	slow input pipeline; num_workers/pin_memory/prefetch; OS limits	data-pipelines;training-profiling
@@ -58,4 +58,4 @@ audio-and-speech	audio	curation/skills/audio-and-speech	Research audio classific
 video-understanding	computer-vision	curation/skills/video-understanding	Research clip-based video models with temporal sampling, source-level splits and video-specific evaluation.	computer-vision;vlm-multimodal;pytorch-dataloader-optimization
 continual-learning	continual-learning	curation/skills/continual-learning	Study sequential learning, forgetting and transfer under declared task-information and replay budgets.	deep-fine-tuning;experiment-tracking;statistical-analysis
 self-supervised-learning	deep-learning	curation/skills/self-supervised-learning	Learn representations from unlabeled data using contrastive or masked/noncontrastive objectives with collapse and downstream checks.	training-from-scratch;custom-loss-functions;model-evaluation
-knowledge-distillation	post-training	curation/skills/knowledge-distillation	Transfer teacher behavior or representations to a student with explicit target alignment and quality/efficiency evaluation.	custom-loss-functions;model-compression;model-export-and-inference
+knowledge-distillation	post-training	curation/skills/knowledge-distillation	any teacher-to-student training; single owner of distillation	custom-loss-functions;model-compression;model-export-and-inference

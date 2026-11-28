@@ -1,6 +1,6 @@
 ---
 name: mechanistic-interpretability
-description: "Test hypotheses about internal mechanisms using probes, ablations and activation patching with controls."
+description: "Investigates internal mechanisms of trained networks — probing, activation patching, attribution and circuit analysis — with method validation on known behaviors. Use when the question is how a model computes something, not only how well it performs."
 license: Apache-2.0
 metadata:
   family: interpretability

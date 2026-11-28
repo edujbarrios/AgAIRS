@@ -1,6 +1,6 @@
 ---
 name: deep-fine-tuning
-description: "Adapt full or selected pretrained weights using layer-wise learning rates, progressive unfreezing and forgetting analysis; not routine adapter selection."
+description: "Adapts full or selected pretrained weights with layer-wise learning rates, progressive unfreezing, parameter-group audits and forgetting analysis. Use when full-parameter or selective-layer fine-tuning is chosen; for choosing between full fine-tuning and adapters such as LoRA or QLoRA start with fine-tuning."
 license: Apache-2.0
 metadata:
   family: fine-tuning

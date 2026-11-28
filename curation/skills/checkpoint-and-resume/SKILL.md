@@ -1,6 +1,6 @@
 ---
 name: checkpoint-and-resume
-description: "Plan and verify safe checkpointing, interruption recovery and continuation of training state."
+description: "Saves and restores complete training state — model, optimizer, scheduler, scaler, RNG states, data position and step counters — with atomic writes and resume-equivalence checks. Use when runs may be interrupted, must resume after a failure or time limit, or when continuing a run without duplicating or skipping steps. Hardware inspection belongs to hardware-environments."
 license: Apache-2.0
 metadata:
   family: hardware

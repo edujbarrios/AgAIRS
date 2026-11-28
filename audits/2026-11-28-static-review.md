@@ -38,4 +38,39 @@
 | F10 | low | No starting skill sets for common research objectives; users must select from 60 skills. | Introduce research profiles. |
 | F11 | info | Codex documentation URL used in `integrations/codex.md` now redirects. Not re-verified in this review. | Keep reference; mark for re-check. |
 
-Resolutions are recorded in the commits that follow this review and summarized in [CHANGELOG.md](../CHANGELOG.md).
+## Routing boundary review (requested pairs)
+
+| Pair | Finding | Boundary after review |
+|---|---|---|
+| broad vs. specialist skills | broad skills already route to specialists via *Specialist routing* sections; specialists did not point back | specialist descriptions now name the broad skill to use instead |
+| fine-tuning vs. deep-fine-tuning | consistent | fine-tuning selects the method; deep-fine-tuning executes full/selective adaptation |
+| hyperparameter-optimization vs. neural-architecture-search | consistent | HPO = training hyperparameters; NAS = topology |
+| research-notebooks vs. notebook-quality-audit | consistent | create vs. review |
+| reusable-research-code vs. research-code-refactoring | consistent | new shared code vs. consolidation of existing code with equivalence checks |
+| training-profiling vs. hardware optimization skills | consistent | profiling owns the procedure and profiles; precision/DataLoader/memory skills supply candidates |
+| experiment-tracking vs. experiment-comparison | both defined their own record fields | single definition moved to `docs/experiment-records.md`; tracking writes, comparison reads |
+| scientific-visualization vs. training-curves | consistent | style system and all figures vs. curves from training logs |
+| model-compression vs. knowledge-distillation | **overlap (F2)** | knowledge-distillation is the single owner; compression and post-training route to it |
+| research-orchestration vs. autonomous-research | consistent | planning/routing vs. authorized loops; autonomous mode is never inferred |
+
+## Resolutions
+
+| ID | Resolution |
+|---|---|
+| F1 | All 21 specialist descriptions rewritten with explicit activation and boundary phrasing (`docs: audit research skills…`). |
+| F2 | Distillation removed from `post-training-alignment` and `model-compression` descriptions/tables; both route to `knowledge-distillation`; catalog and curation table updated. |
+| F3 | Lispyn re-verified at `5d19e7a`; 89 catalog macros match 89 definitions; guidance rewritten. |
+| F4 | `templates/STATE.md` extended (AgAIRS path/revision, registration, profile, mode, context level, agent environment table, authorized locations, checkpoint locations, cross-agent continuation). |
+| F5 | Metric schema extended and centralized in `docs/experiment-records.md`. |
+| F6 | Four-state notebook execution status in the notebook standard, skill, AGENTS.md and template. |
+| F7 | Observation-versus-explanation table and special cases added to `training-curves`. |
+| F8 | `profiles/training/local-agent-shared-gpu.md` added; hardware profile template records concurrent usage. |
+| F9 | Kept as noted. |
+| F10 | Research profiles introduced. |
+| F11 | Recorded as pending in `integrations/codex.md` and the catalog. |
+
+## Remaining
+
+- Scientific correctness of all 60 skills has not been reviewed by an independent person.
+- No runtime test of any agent integration.
+- Ollama and vLLM options are referenced only generically; not verified.

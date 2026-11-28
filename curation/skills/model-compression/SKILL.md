@@ -1,6 +1,6 @@
 ---
 name: model-compression
-description: Reduces model size, memory and latency through post-training quantization, quantization-aware training, pruning (unstructured and structured), sparsity and knowledge distillation, with accuracy-versus-efficiency evaluation on the target hardware. Use when a model must be smaller or faster, or when studying compression trade-offs.
+description: Reduces model size, memory and latency through post-training quantization, quantization-aware training, pruning (unstructured and structured) and sparsity, with accuracy-versus-efficiency evaluation on the target hardware. Use when a model must be smaller or faster, or when studying compression trade-offs. For training a smaller student from a teacher use knowledge-distillation; for exporting to deployment formats use model-export-and-inference.
 license: Apache-2.0
 metadata:
   family: post-training
@@ -22,7 +22,7 @@ Deployment constraints; latency/memory targets; research on efficiency trade-off
 | Unstructured pruning | parameter count ↓ | rarely speeds up dense hardware without sparse kernels |
 | Structured pruning (channels, heads, layers) | real speedups | larger accuracy impact; fine-tune after pruning |
 | Semi-structured sparsity (e.g. 2:4) | speedups on supporting GPUs | hardware/kernel-specific |
-| Distillation | smaller student | see [post-training-alignment](../post-training-alignment/SKILL.md) for LLM distillation |
+| Distillation | smaller student | see [knowledge-distillation](../knowledge-distillation/SKILL.md) |
 
 ## Method
 

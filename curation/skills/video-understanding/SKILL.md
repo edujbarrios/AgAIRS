@@ -1,6 +1,6 @@
 ---
 name: video-understanding
-description: "Research clip-based video models with temporal sampling, source-level splits and video-specific evaluation."
+description: "Guides video research — frame sampling, temporal modeling, decoding cost, near-duplicate frames and clip- versus video-level evaluation. Use when the primary input is video."
 license: Apache-2.0
 metadata:
   family: computer-vision

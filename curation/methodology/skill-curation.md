@@ -24,7 +24,7 @@ Activation · Objectives · Required inputs · Required capabilities · Recommen
 |---|---|
 | dataset-discovery vs. dataset-profiling | discovery = locate/identify/structure; profiling = quality and statistics |
 | data-pipelines vs. pytorch-dataloader-optimization | pipelines = correctness and design of loading/transforms; dataloader-optimization = throughput |
-| fine-tuning vs. post-training-alignment | fine-tuning = supervised adaptation incl. SFT and PEFT; post-training = preferences, rewards, RL, distillation |
+| fine-tuning vs. post-training-alignment | fine-tuning = supervised adaptation incl. SFT and PEFT; post-training = preferences, rewards, RL (distillation is owned by knowledge-distillation) |
 | training-profiling vs. hyperparameter-optimization | profiling = hardware/throughput settings; HPO = learning-outcome parameters |
 | training-stability-debugging vs. gpu-memory-optimization | stability = numerical/learning issues; memory = OOM and VRAM fitting |
 | scientific-visualization vs. training-curves | visualization = style system and all figure types; training-curves = curves from training logs |

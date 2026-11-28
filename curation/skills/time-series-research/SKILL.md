@@ -1,6 +1,6 @@
 ---
 name: time-series-research
-description: "Design temporal forecasting, classification and anomaly experiments with leakage-aware horizons and splits."
+description: "Guides temporal modeling — forecasting, temporal classification and anomaly detection, temporal splits with gaps, rolling-origin evaluation and scale-free error metrics. Use when time order matters for prediction or leakage."
 license: Apache-2.0
 metadata:
   family: time-series

@@ -1,6 +1,6 @@
 ---
 name: continual-learning
-description: "Study sequential learning, forgetting and transfer under declared task-information and replay budgets."
+description: "Guides continual and lifelong learning — sequential tasks or data streams, replay and regularization methods, task- versus class-incremental protocols and forgetting metrics. Use when a model is trained on a sequence of tasks or distributions and earlier performance must be measured or preserved."
 license: Apache-2.0
 metadata:
   family: continual-learning

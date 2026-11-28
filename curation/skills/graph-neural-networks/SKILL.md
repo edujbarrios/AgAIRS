@@ -1,6 +1,6 @@
 ---
 name: graph-neural-networks
-description: "Design node, edge and graph prediction with explicit inductive/transductive splits and message-passing leakage controls."
+description: "Guides graph learning research — message-passing GNNs, node, edge and graph tasks, transductive versus inductive splits, over-smoothing and graph-specific evaluation. Use when data are graphs or relational structures."
 license: Apache-2.0
 metadata:
   family: graph-learning

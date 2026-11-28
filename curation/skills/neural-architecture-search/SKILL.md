@@ -1,6 +1,6 @@
 ---
 name: neural-architecture-search
-description: "Search over network topology, operators, widths or depths under a fixed budget; distinct from training hyperparameter search."
+description: "Searches network topologies within a bounded space — search spaces, random, evolutionary and weight-sharing strategies, proxy evaluation and rank-correlation checks, matched-budget comparison. Use when the architecture itself is searched; for training hyperparameters use hyperparameter-optimization."
 license: Apache-2.0
 metadata:
   family: optimization

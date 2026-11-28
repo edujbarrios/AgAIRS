@@ -1,6 +1,6 @@
 ---
 name: research-code-refactoring
-description: "Consolidate existing duplicated code while preserving behavior and experiment comparability; not greenfield abstraction."
+description: "Consolidates existing duplicated research code into shared, tested utilities with behavior-preserving equivalence checks and staged replacement. Use when refactoring existing notebooks or scripts; for writing new shared code use reusable-research-code."
 license: Apache-2.0
 metadata:
   family: reusable-research-code

@@ -1,6 +1,6 @@
 ---
 name: notebook-quality-audit
-description: "Audit existing notebooks for hidden state, scientific validity, reproducibility, readability and privacy; distinct from authoring a notebook."
+description: "Reviews existing Jupyter notebooks against the AgAIRS notebook standard — execution status, hidden state, duplicated code, hardcoded paths, unsupported claims and reproducibility. Use when asked to audit, review or check notebooks; for creating notebooks use research-notebooks."
 license: Apache-2.0
 metadata:
   family: notebooks

@@ -1,6 +1,6 @@
 ---
 name: experiment-tracking
-description: "Establish durable run IDs, metric schemas, artifact provenance and optional local tracking; distinct from comparing completed runs."
+description: "Establishes run identifiers, run metadata, metric histories and artifact provenance using the AgAIRS experiment-record conventions, with optional local tracking tools. Use when starting runs that must be logged, resumed or compared later; for analyzing completed runs use experiment-comparison."
 license: Apache-2.0
 metadata:
   family: reproducibility

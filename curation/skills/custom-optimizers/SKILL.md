@@ -1,6 +1,6 @@
 ---
 name: custom-optimizers
-description: "Design and verify novel optimization update rules, state and scheduler interactions; not routine optimizer choice."
+description: "Designs and validates new or modified optimization update rules — state handling, parameter groups, state-dict save/load, equivalence against standard optimizers on toy problems. Use when implementing a non-standard optimizer or update rule; for choosing and tuning standard optimizers use hyperparameter-optimization."
 license: Apache-2.0
 metadata:
   family: optimization

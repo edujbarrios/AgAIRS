@@ -1,6 +1,6 @@
 ---
 name: scientific-machine-learning
-description: "Design scientific data models and simulation surrogates with physical units, uncertainty and extrapolation checks."
+description: "Guides machine learning on scientific data — surrogate models, operator learning, units and coordinate systems, scientific array formats and extrapolation assessment. Use for scientific or engineering datasets; when governing equations are imposed in the loss, also use physics-informed-networks."
 license: Apache-2.0
 metadata:
   family: scientific-ml

@@ -1,6 +1,6 @@
 ---
 name: physics-informed-networks
-description: "Design PINNs and physics-constrained objectives with differential residuals, boundary conditions and collocation."
+description: "Guides physics-informed neural networks — PDE residual and boundary losses, collocation sampling, loss balancing and validation against analytical or numerical solutions. Use when a network must satisfy known differential equations."
 license: Apache-2.0
 metadata:
   family: scientific-ml

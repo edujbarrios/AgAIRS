@@ -1,6 +1,6 @@
 ---
 name: post-training-alignment
-description: Guides post-training of language and vision-language models after or alongside SFT — preference optimization (DPO, ORPO and related), reinforcement learning from human or AI feedback (PPO with reward models, GRPO with verifiable or model rewards), reward modeling, and knowledge distillation into smaller models. Use when optimizing model behavior from preferences, rewards or a teacher model.
+description: Guides post-training of language and vision-language models after or alongside SFT — preference optimization (DPO, ORPO and related), reinforcement learning from human or AI feedback (PPO with reward models, GRPO with verifiable or model rewards), and reward modeling. Use when optimizing model behavior from preferences or rewards. For training a student from a teacher model use knowledge-distillation; for supervised adaptation (SFT, LoRA) use fine-tuning.
 license: Apache-2.0
 metadata:
   family: post-training
@@ -11,7 +11,7 @@ metadata:
 
 ## Activation
 
-Preference data, reward models, RLHF/RLAIF, GRPO-style training with verifiable rewards, distillation from a teacher.
+Preference data, reward models, RLHF/RLAIF, GRPO-style training with verifiable rewards. Teacher–student distillation is owned by [knowledge-distillation](../knowledge-distillation/SKILL.md).
 
 ## Method overview
 
@@ -23,7 +23,7 @@ Preference data, reward models, RLHF/RLAIF, GRPO-style training with verifiable 
 | Reward modeling | preference pairs | evaluate reward-model accuracy on held-out pairs before using it |
 | PPO (RLHF) | policy, reference, reward model, value model | memory-heavy; KL penalty to reference; monitor KL, reward, response length |
 | GRPO | prompts + reward function (verifiable or model-based) | group-relative advantages, no value model; reward design is critical |
-| Distillation | teacher model outputs (logits or samples) | KL on soft targets with temperature, or sequence-level distillation; check teacher licence/terms |
+| Distillation | teacher model outputs | see [knowledge-distillation](../knowledge-distillation/SKILL.md) |
 
 Framework (optional): TRL provides trainers for several of these; verify the installed version's trainer names and arguments.
 

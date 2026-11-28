@@ -1,6 +1,6 @@
 ---
 name: training-from-scratch
-description: "Train randomly initialized networks with controlled initialization, data and compute budgets; use when no pretrained weights are intended."
+description: "Trains randomly initialized models — initialization, recipe selection, learning-rate sanity sweeps, baselines and long-run monitoring. Use when no pretrained weights are used; for adapting pretrained weights use fine-tuning."
 license: Apache-2.0
 metadata:
   family: deep-learning
