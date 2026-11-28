@@ -1,0 +1,125 @@
+# SETUP.md — Configure AgAIRS for a research environment
+
+**Audience:** an AI agent asked by the user to "read SETUP.md, configure AgAIRS for my environment and follow its research methodology".
+
+**Outcome:** the user's research project is initialized with a `STATE.md`, a `HARDWARE_PROFILE.md`, a selected set of linked skills, and a capability report. Nothing is installed, downloaded, uploaded or trained during setup unless the user explicitly asks.
+
+Terminology: `AGAIRS_HOME` is the directory where AgAIRS was cloned. `PROJECT` is the user's research project directory (ask if unclear; never use `AGAIRS_HOME` as `PROJECT`).
+
+---
+
+## Ground rules for setup
+
+- Do not assume Internet access, GPU access or paid subscriptions.
+- Do not install dependencies. Recommend them later, based on the actual research task.
+- Run only read-only inspection commands. If a command would modify the system, ask first.
+- Do not scan the filesystem broadly. Inspect only `PROJECT` and locations the user names.
+- If a command is unavailable (no terminal, sandboxed agent), record "unknown" and continue; ask the user to supply the information if it matters.
+- Commands below are illustrative examples for common platforms. Adapt them; do not run commands you do not understand.
+
+## 1. Identify the operating system
+
+Examples: `uname -a` (Linux/macOS), `sw_vers` (macOS), `ver` or `systeminfo` (Windows). Record OS, version and architecture (x86_64, arm64).
+
+## 2. Identify your agent environment
+
+Record which agent you are (e.g. Claude Code, Codex, Gemini CLI, Cursor, Copilot, Aider, Continue, OpenCode, local model, custom) and which native conventions apply. See [integrations/README.md](integrations/README.md).
+
+## 3. Identify available permissions
+
+Determine and record: can you read files, write files, run shell commands, run long processes, access the network, execute notebooks? Note any approval mode the harness imposes.
+
+## 4. Identify available tools
+
+List the tools your harness exposes (file read/write, shell, notebook editing, web fetch, MCP servers). Do not invoke paid tools.
+
+## 5. Detect terminal access
+
+If you can run commands, confirm with a harmless command (e.g. `pwd`). If not, switch to a "guide the user" mode: give the user commands to run and ask for their output.
+
+## 6. Inspect the computational environment
+
+| Item | Example inspection (illustrative) |
+|---|---|
+| Python environments | `python --version`, `which -a python python3`, `conda env list`, presence of `.venv/`, `uv.lock`, `requirements*.txt`, `pyproject.toml` in `PROJECT` |
+| CPU | `lscpu` (Linux), `sysctl -n machdep.cpu.brand_string hw.ncpu` (macOS), `os.cpu_count()` in Python |
+| RAM | `free -h` (Linux), `sysctl hw.memsize` (macOS) |
+| Storage | `df -h PROJECT` and each authorized data location; note whether storage is local SSD, HDD, network or removable |
+| GPUs (NVIDIA) | `nvidia-smi` (name, memory, driver, CUDA driver version) |
+| GPUs (AMD) | `rocm-smi` or `amd-smi` |
+| Apple Silicon | `torch.backends.mps.is_available()`; chip from `sysctl` |
+| Intel accelerators | `torch.xpu.is_available()` if the installed PyTorch provides `torch.xpu` |
+| GPU architecture / compute capability | `torch.cuda.get_device_capability()` per device |
+| Accelerator backends in PyTorch | `torch.__version__`, `torch.version.cuda`, `torch.version.hip`, `torch.backends.cudnn.is_available()`, `torch.backends.cudnn.version()` |
+| Installed frameworks | `pip list` / `conda list` filtered for torch, tensorflow, jax, mlx, transformers, peft, trl, accelerate, lightning, scikit-learn, optuna, matplotlib, seaborn, plotly, pandas, jupyter, nbclient, papermill |
+
+Record only what you observe. Write "not detected" rather than guessing. Note that the driver's supported CUDA version and the CUDA version PyTorch was built with are different facts; record both.
+
+## 7. Inspect existing research utilities
+
+Search `PROJECT` for existing `src/`, `utils/`, `macros/`, `configs/`, notebooks, training profiles, `STATE.md`, `REUSABLE_UTILITIES.md`. Summarize what exists. These will be reused in preference to new code ([AGENTS.md §8](AGENTS.md)).
+
+## 8. Identify authorized data and model locations
+
+Ask the user which dataset and model locations you may read (local paths, external drives, NAS, mounted filesystems, databases, Hugging Face, Kaggle, object storage). Record each with its access mode (read-only by default) and whether network transfer is permitted. Do not scan anything not listed. Do not resolve symbolic links to targets outside authorized roots without asking.
+
+## 9. Determine network availability
+
+Record whether network access exists and is permitted. If permitted, record restrictions (e.g. "Hugging Face downloads allowed, no uploads").
+
+## 10. Determine notebook execution capability
+
+Check for `jupyter`, `ipykernel`, `nbclient` or `papermill`, and available kernels (`jupyter kernelspec list`). Record whether you can execute notebooks or only author them.
+
+## 11. Configure relevant skills
+
+1. Ask (or infer from the request) the research focus: e.g. tabular ML, CV, LLM fine-tuning, VLM, RL, new architectures.
+2. From [catalog/skills.tsv](catalog/skills.tsv), choose a **core set** (always): `research-orchestration`, `reproducibility`, `research-security`, `reusable-research-code`, `research-notebooks`, `scientific-visualization`, `dataset-discovery`, `hardware-environments`.
+3. Add **focus skills** for the domain (e.g. `fine-tuning`, `llm-research`, `pytorch-precision-and-backends`).
+4. Make them available using your harness's native mechanism (see [integrations/README.md](integrations/README.md)), preferring links over copies so AgAIRS updates propagate. Examples (illustrative):
+   - Claude Code: link each selected `AGAIRS_HOME/curation/skills/<name>` into `PROJECT/.claude/skills/<name>`.
+   - Agents using `.agents/skills/` (reported for Codex): link into `PROJECT/.agents/skills/<name>`.
+   - Generic agents: add a pointer in the project's `AGENTS.md` to `AGAIRS_HOME/AGENTS.md` and the selected skill paths.
+5. Ask before creating links or files outside `PROJECT`. On Windows, symlinks may need developer mode; fall back to a pointer file.
+6. Do **not** link all skills. Remaining skills stay discoverable through the catalog.
+
+## 12. Initialize the research project
+
+Propose (and create only with approval) a minimal layout scaled to the task, from [templates/PROJECT_LAYOUT.md](templates/PROJECT_LAYOUT.md). A small project may need only `notebooks/`, `src/` and `STATE.md`.
+
+If `PROJECT` has no `AGENTS.md`, create a short one that points to `AGAIRS_HOME/AGENTS.md` and to the project's `STATE.md`. If it already has one, append a short AgAIRS section rather than overwriting.
+
+## 13. Initialize persistent research state
+
+Copy [templates/STATE.md](templates/STATE.md) to `PROJECT/STATE.md` and fill in what is known. Copy [templates/HARDWARE_PROFILE.md](templates/HARDWARE_PROFILE.md) to `PROJECT/configs/hardware/HARDWARE_PROFILE.md` (or the project root for small projects) and record step 6 results.
+
+## 14. Establish conventions
+
+- Training: record that training profiles live in `PROJECT/configs/training/` (template: [templates/TRAINING_PROFILE.md](templates/TRAINING_PROFILE.md)); none are validated yet.
+- Visualization: copy [templates/VISUALIZATION_STYLE.md](templates/VISUALIZATION_STYLE.md) and adapt it.
+- Metrics: copy [templates/METRICS_SCHEMA.md](templates/METRICS_SCHEMA.md).
+
+## 15. Report capabilities
+
+Give the user a concise report:
+
+```text
+AgAIRS setup report
+- Agent / harness: …
+- OS / CPU / RAM / storage: …
+- Accelerators: … (or none detected)
+- PyTorch: version …, CUDA build …, cuDNN …, MPS …  (or not installed)
+- Notebook execution: available / author-only
+- Network: available+permitted / unavailable / not permitted
+- Authorized data locations: … (read-only)
+- Skills linked: …
+- Files created: …
+- Unavailable or unknown: …
+- Recommended next step: …
+```
+
+Then update `STATE.md` and wait for the user's research request.
+
+## Re-running setup
+
+If `STATE.md` exists, do not overwrite it. Re-inspect the environment, compare with `HARDWARE_PROFILE.md`, and report changes (new GPU, new PyTorch version, new driver). Changes may invalidate training profiles; mark affected profiles "revalidation required".

@@ -1,0 +1,13 @@
+# CLAUDE.md — Claude Code notes for AgAIRS
+
+@AGENTS.md
+
+The line above imports [AGENTS.md](AGENTS.md), which is the canonical instruction set. This file only adds Claude Code specifics.
+
+- **Skills.** Claude Code discovers Agent Skills placed in a project's `.claude/skills/<name>/SKILL.md` (and user-level `~/.claude/skills/`). During setup, link only the selected skills from `curation/skills/` into the *research project's* `.claude/skills/`. Do not link the whole library.
+- **Project memory.** In the research project, keep `CLAUDE.md` short: a pointer to the project's `AGENTS.md`/`STATE.md` and to this repository's `AGENTS.md`. Shared state belongs in `STATE.md`, not in private memory, so other agents can read it.
+- **Subagents.** Role files in [agents/](agents/) are plain Markdown. They may be adapted into Claude Code subagents in the research project, but AgAIRS never requires subagents; a single session can adopt any role.
+- **Permissions.** Respect the session's permission mode. Training runs, downloads, installs and network access still require the user's authorization under the constitution, even if the harness would allow them.
+- **Plugin packaging.** AgAIRS does not currently ship a Claude Code plugin manifest (see [ROADMAP.md](ROADMAP.md)).
+
+Verify these conventions against current Claude Code documentation if behavior differs; record discrepancies in [integrations/README.md](integrations/README.md).
