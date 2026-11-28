@@ -1,0 +1,53 @@
+# Training profile (illustrative; values are placeholders, not recommendations)
+name: nvidia-cuda-bf16-cnn
+version: 1
+validation:
+  status: unvalidated                  # validated | unvalidated | revalidation-required
+  evidence: "<path to PYTORCH_OPTIMIZATION_REPORT.md or 'none'>"
+  validated_on: null
+hardware:
+  gpu: "<model>"
+  gpu_count: 1
+  vram_gb: null
+  compute_capability: "<x.y>"
+  cpu: "<model>"
+  ram_gb: null
+  data_storage: local-ssd
+software:
+  python: "<x.y>"
+  torch: "<x.y.z>"
+  cuda_build: "<x.y>"
+  driver: "<version>"
+  cudnn: "<version>"
+workload:
+  model_family: cnn
+  parameter_range: "<e.g. 10M-50M>"
+  input_shape: "<e.g. 3x224x224>"
+  precision_requirement: "mixed allowed"
+settings:
+  device: cuda
+  autocast_dtype: bfloat16             # null for FP32
+  grad_scaler: false                   # true for float16
+  float32_matmul_precision: high
+  compile: {enabled: false, mode: default, dynamic: null}
+  cudnn_benchmark: true
+  deterministic: false
+  memory_format: channels_last
+  attention_backend: null
+  optimizer_impl: fused
+  micro_batch_size: 64
+  grad_accumulation_steps: 1
+  gradient_checkpointing: false
+  dataloader:
+    num_workers: 8
+    pin_memory: true
+    persistent_workers: true
+    prefetch_factor: 2
+  distributed: none
+measurements: {}                       # filled only with measured values
+known_limitations: []
+revalidate_if:
+  - gpu model or count changes
+  - torch, CUDA or driver minor version changes
+  - input resolution or model size changes by more than 2x
+  - dataset storage location changes

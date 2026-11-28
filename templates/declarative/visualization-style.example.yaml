@@ -1,0 +1,27 @@
+# Visualization style (illustrative)
+version: 1
+figure:
+  sizes_in: {notebook: [8, 4.5], single_column: [3.5, 2.6], double_column: [7.2, 3.6]}
+  dpi: {screen: 110, export: 300}
+fonts: {family: sans-serif, title: 12, label: 10, tick: 9, legend: 9}
+palette:
+  categorical: ["#0072B2", "#E69F00", "#009E73", "#D55E00", "#CC79A7", "#56B4E9", "#F0E442", "#000000"]  # Okabe–Ito
+  sequential: viridis
+  diverging: "<perceptually uniform diverging map>"
+experiment_styles: {}                    # experiment_id -> {color, linestyle}; assign once, keep stable
+lines:
+  train: solid
+  val: dashed
+  raw_alpha_when_smoothed: 0.25
+  seed_band: std                         # std | ci95
+grid: {visible: true, alpha: 0.3}
+legend: {location: best, frameon: false}
+metrics:
+  train_loss: {label: "Training loss", unit: "nats"}
+  val_loss: {label: "Validation loss", unit: "nats"}
+  lr: {label: "Learning rate", unit: ""}
+  throughput: {label: "Throughput", unit: "samples/s"}
+  peak_mem: {label: "Peak GPU memory", unit: "GiB"}
+export:
+  formats: [png, svg]
+  path_pattern: "figures/{experiment_id}/{figure}.{ext}"

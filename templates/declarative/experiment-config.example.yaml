@@ -1,0 +1,33 @@
+# Experiment configuration (illustrative placeholders)
+experiment_id: E003
+hypothesis_id: H1
+parent_id: E001
+description: "<what changes vs. parent>"
+dataset:
+  manifest: datasets/manifests/example-images.yaml
+  version: v1
+  split: v1
+model:
+  architecture: resnet-style
+  config: {depth: 18, width: 64, norm: groupnorm, num_classes: 10}
+  init: pretrained                      # scratch | pretrained
+  pretrained_ref: "<local path or id@revision>"
+training_profile: configs/training/nvidia-cuda-bf16-cnn.yaml
+optimization:
+  optimizer: sgd
+  lr: 0.1
+  momentum: 0.9
+  weight_decay: 0.0005
+  schedule: {type: cosine, warmup_steps: 500}
+  max_steps: 20000
+  effective_batch_size: 64
+  grad_clip_norm: null
+regularization: {label_smoothing: 0.0, dropout: 0.0}
+augmentation: {policy: "<name>", params: {}}
+evaluation:
+  plan: reports/EVALUATION_PLAN.md
+  every_steps: 1000
+  early_stopping: {metric: val_macro_f1, patience: 5, mode: max}
+seeds: [1, 2, 3]
+budget: {max_wall_clock_hours: 2}
+logging: {dir: experiments/E003, every_steps: 50}

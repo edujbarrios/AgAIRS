@@ -1,0 +1,27 @@
+# Resource budget and authorization (illustrative). A record of what the user
+# authorized; the agent reads it and stops at the limits. It enforces nothing.
+authorized_by: "<user>"
+authorized_on: "<YYYY-MM-DD>"
+scope:
+  data_roots: ["/data/example-images"]
+  write_roots: ["<project path>"]
+  network: false
+  downloads: []                         # e.g. ["model <id>@<revision>"]
+  installs: []
+  paid_services: []
+  autonomous_mode: false
+limits:
+  max_experiments: 20
+  max_training_hours_per_run: 1.0
+  max_wall_clock_hours: 8.0
+  max_gpu_hours: 8.0
+  max_cost: 0                           # currency units; 0 = no spending
+  max_consecutive_failures: 3
+  max_disk_gb: 50
+  profiling_budget_minutes: 20
+stopping:
+  target_metric: {name: val_macro_f1, value: null}
+  insufficient_improvement: {delta: 0.005, window: 5}
+  user_cancellation_file: null          # optional convention agreed with the user
+test_set:
+  allowed_accesses: 1

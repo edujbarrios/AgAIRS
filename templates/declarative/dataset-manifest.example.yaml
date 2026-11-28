@@ -1,0 +1,32 @@
+# Dataset manifest (illustrative placeholders only)
+name: example-images
+version: v1
+description: "<short description>"
+locations:
+  - uri: "/data/example-images"        # original data, never modified
+    access: read-only
+    storage_type: nas                  # local-ssd | hdd | nas | removable | remote
+modality: image
+formats: [jpeg, coco-json]
+labels:
+  source: human                        # human | model | rule | imported | mixed
+  annotation_file: "/data/example-images/annotations.json"
+provenance:
+  origin: "<who/where collected>"
+  license: "<licence or terms>"
+fingerprint:
+  method: "sha256 over sorted (relative_path, size, sha256)"
+  coverage: full                       # full | subset (describe)
+  value: "<hash>"
+  computed_on: "<YYYY-MM-DD>"
+groups:
+  key: patient_id                      # used for group-aware splitting
+splits:
+  strategy: group-stratified
+  seed: 1234
+  files:
+    train: datasets/manifests/example-images/train_ids.csv
+    val: datasets/manifests/example-images/val_ids.csv
+    test: datasets/manifests/example-images/test_ids.csv
+sensitive_content: "<none | describe>"
+notes: ""
