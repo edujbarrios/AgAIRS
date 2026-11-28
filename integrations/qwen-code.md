@@ -1,19 +1,55 @@
 # Use AgAIRS with Qwen Code or a local Qwen model
 
-Qwen Code is an agent harness, while Qwen models provide inference. A local CLI may still use remote inference. For local inference use a compatible model with tool support and an existing configured local provider (such as Ollama or vLLM). A chat model without filesystem/terminal tools can guide research but cannot execute it.
+Qwen Code is an agent **harness**; Qwen models provide **inference**. They are configured separately. A local `qwen` CLI may still send prompts to a remote provider, and a local model may lack reliable tool use. Decide and record all five layers ([harness, model, provider, environment, hardware](README.md#five-things-that-are-not-the-same)) before research starts.
 
-1. Clone AgAIRS separately from your project ([README](../README.md#1-clone-agairs-outside-your-research-project)).
-2. Run `qwen` from the research project using an existing Qwen Code installation. Configure the model provider according to official documentation and verify that requests stay within the approved environment.
-3. Paste the [setup prompt](../README.md#3-paste-this-setup-prompt-into-the-agent). Record canonical AgAIRS path/revision, provider, model, tool permissions, context limits and hardware.
-4. With approval, register selected complete skill folders in `.qwen/skills/<name>/SKILL.md`. Preserve existing skills and instructions, and retain the canonical AgAIRS checkout for cross-references.
-5. Ask in natural language or invoke `/dataset-discovery` when registered. Other local harnesses can explicitly read canonical SKILL.md files using the [generic fallback](README.md#generic-fallback-any-agent).
+## Set up
 
-Example: "Read the canonical AgAIRS dataset-discovery and dataset-profiling skills. Inspect /data/images read-only. Do not upload data or use a remote provider. Report sampled versus complete analysis."
+1. Clone AgAIRS separately from your project ([README](../README.md)).
+2. Run `qwen` from the research project using an existing Qwen Code installation. Configure the model provider according to the official [configuration documentation](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/) and confirm that requests stay within the approved environment.
+3. Paste the setup prompt. Record canonical AgAIRS path/revision, provider, model, tool permissions, context window and hardware in `STATE.md`.
+4. With approval, register selected complete skill folders in `.qwen/skills/<name>/SKILL.md`. Preserve existing skills and instructions; keep the canonical AgAIRS checkout for cross-references.
+5. Ask in natural language or type `/<skill-name>` (for example `/dataset-discovery`); `/skills` opens a panel to browse and toggle skills.
 
-## Resource and privacy notes
+## Skill discovery facts (from official documentation, checked 2026-11-28)
 
-Local inference may share VRAM with research training; account for concurrent model-server memory before profiling. Do not stop the server or move workloads without permission. If tool use is unreliable, narrow the task or use plan-only mode. Local inference does not itself prevent tool network calls: inspect provider and tool permissions. No new models, packages or servers are required by AgAIRS.
+- Project skills live in `.qwen/skills/`; Qwen Code also reads `.agents/skills/`, and `.qwen/skills/` wins on a name conflict. Personal skills live in `~/.qwen/skills/` (also `~/.agents/skills/`).
+- Additional directories can be listed in the `skills.directories` setting; each skill must sit directly at `<directory>/<skill-name>/SKILL.md`. This is a way to expose a curated subset without copying it into each project.
+- Collision order: project, then personal, then extension, then bundled.
+- `name` and `description` are required. Qwen Code reads `allowedTools`; a field named `allowed-tools` (used by other agents) is ignored. AgAIRS skills set neither.
+- Because a skills directory shared between Codex and Qwen Code (`.agents/skills/`) is read by both, one registration can serve both harnesses.
+
+Source: [Qwen Code — Agent Skills](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/).
+
+## Working with local models
+
+Local models vary in context length and tool-call reliability. Use the [context policy](../docs/context-policy.md):
+
+- Start with the **minimal** context level; name skills explicitly instead of relying on automatic selection.
+- Prefer one research stage per session and write stage summaries to `STATE.md`.
+- If tool calls are unreliable, use [plan mode](../modes/plan.md): the model proposes commands; you or another agent run them.
+- Require every number to cite an artifact path.
+
+Example prompt:
+
+```text
+Use minimal context and plan mode. Read the canonical AgAIRS
+dataset-discovery and dataset-profiling skills. Inspect /data/images
+read-only. Do not upload data or use a remote provider. Report sampled
+versus complete analysis.
+```
+
+## Sharing the GPU with training
+
+If the local model runs on the same GPU as your experiments, follow [profiles/training/local-agent-shared-gpu.md](../profiles/training/local-agent-shared-gpu.md). Do not stop the model server or move workloads without permission.
+
+## Privacy
+
+Local inference does not by itself prevent network calls by tools. Inspect provider and tool permissions. No new models, packages or servers are required by AgAIRS.
+
+## Other local harnesses
+
+Any harness that can read files can use the [generic fallback](README.md#generic-fallback-any-agent): load `AGENTS.md` first, then explicitly read the selected `SKILL.md` files from the canonical checkout.
 
 ## Verification
 
-Conventions checked against [official Qwen Code Agent Skills](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/), [configuration](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/) and [Qwen Code repository](https://github.com/QwenLM/qwen-code) on 2026-11-28. No end-to-end AgAIRS execution test has been performed.
+Conventions checked against [Qwen Code Agent Skills](https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/), [configuration](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/) and the [Qwen Code repository](https://github.com/QwenLM/qwen-code) on 2026-11-28. No end-to-end AgAIRS runtime test has been performed.

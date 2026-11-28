@@ -8,6 +8,7 @@ The line above imports [AGENTS.md](AGENTS.md), which is the canonical instructio
 - **Project memory.** In the research project, keep `CLAUDE.md` short: a pointer to the project's `AGENTS.md`/`STATE.md` and to this repository's `AGENTS.md`. Shared state belongs in `STATE.md`, not in private memory, so other agents can read it.
 - **Subagents.** Role files in [agents/](agents/) are plain Markdown. They may be adapted into Claude Code subagents in the research project, but AgAIRS never requires subagents; a single session can adopt any role.
 - **Permissions.** Respect the session's permission mode. Training runs, downloads, installs and network access still require the user's authorization under the constitution, even if the harness would allow them.
-- **Plugin packaging.** AgAIRS does not currently ship a Claude Code plugin manifest (see [ROADMAP.md](ROADMAP.md)).
+- **Plugin packaging.** AgAIRS deliberately ships no Claude Code plugin manifest: an enabled plugin keeps every skill description in context on every turn. See [integrations/packaging.md](integrations/packaging.md).
+- **Profiles and modes.** Ask for them in plain language ("Use the llm-research profile in plan mode"); see [profiles/](profiles/README.md) and [modes/](modes/README.md).
 
 Verify these conventions against current Claude Code documentation if behavior differs; record discrepancies in [integrations/README.md](integrations/README.md).

@@ -28,6 +28,13 @@ Register only selected skills or ask Claude to read the canonical file directly.
 
 A remote session does not automatically read your local skill directory or datasets. Make the complete AgAIRS documentation available in its authorized workspace (an approved checkout or pinned documentation snapshot, retaining attribution). Use project-local registration or the [generic fallback](README.md#generic-fallback-any-agent). Never upload private data just for setup.
 
+## Profiles, modes and continuation
+
+- Select a starting skill set: `Use the computer-vision research profile.` ([profiles/](../profiles/README.md))
+- Choose the approach: `Switch to review mode.` ([modes/](../modes/README.md)) — modes never grant permissions.
+- Continue later, or from another agent: `Read STATE.md and continue.`
+- Plugin packaging is intentionally not used; see [packaging.md](packaging.md).
+
 ## Troubleshooting
 
 - Skill not in the slash menu? Check that the folder and SKILL.md are readable from the project root. Restart the session if necessary.

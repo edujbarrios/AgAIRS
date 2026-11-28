@@ -35,6 +35,12 @@ A hosted Codex task runs in its configured environment. A checkout, GPU or priva
 
 No GitHub Actions, scheduled tasks or paid compute are required by AgAIRS. The agent's own usage limits still apply.
 
+## Profiles, modes and continuation
+
+- Select a starting skill set: `Use the llm-research profile in plan mode.` ([profiles/](../profiles/README.md), [modes/](../modes/README.md))
+- Qwen Code also reads `.agents/skills/`, so one project registration can serve both Codex and Qwen Code (see [qwen-code.md](qwen-code.md)).
+- Continue later, or from another agent: `Read STATE.md and continue.`
+
 ## Troubleshooting
 
 - Skill missing from the selector? Check the project directory, exact folder name and readable SKILL.md; restart Codex if discovery has not refreshed.
@@ -42,4 +48,4 @@ No GitHub Actions, scheduled tasks or paid compute are required by AgAIRS. The a
 - References missing? Resolve them from the canonical AgAIRS checkout, not the installed discovery folder.
 - A skill name collides? Keep existing user skills and explicitly read the intended AgAIRS file.
 
-Official reference: [OpenAI — Build skills](https://developers.openai.com/codex/skills/) and [Codex Cloud](https://developers.openai.com/codex/cloud/).
+Official reference: [OpenAI — Build skills](https://developers.openai.com/codex/skills/) and [Codex Cloud](https://developers.openai.com/codex/cloud/). Note (2026-11-28): the skills URL now redirects to a different documentation host; the conventions above have not been re-checked since the redirect.
