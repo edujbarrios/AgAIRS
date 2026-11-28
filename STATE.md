@@ -46,3 +46,5 @@ Initial content drafted. Awaiting maintainer review.
 - 2026-11-28 — Initial content created.
 
 - 2026-11-28 — Clarified agent onboarding, native skill registration, invocation, hosted/local boundaries and canonical reference resolution; documentation-only change. No agent session or experiment executed.
+
+- 2026-11-28 — Streamlined the public README around research use cases and quick onboarding; retained detailed setup in the guides. Documentation only.

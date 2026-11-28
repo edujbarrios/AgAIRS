@@ -6,6 +6,17 @@ Start with the [copy-and-paste commands in the README](README.md#quick-start-use
 
 Clone AgAIRS to a stable, readable location such as `~/tools/AgAIRS`. Open your existing research directory (or create one). The AgAIRS checkout contains instructions; the research project contains generated code, notebooks, configs and results. Your datasets can remain anywhere you authorize.
 
+### Windows PowerShell
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME/tools" | Out-Null
+git clone https://github.com/edujbarrios/AgAIRS.git "$HOME/tools/AgAIRS"
+New-Item -ItemType Directory -Force "$HOME/research/my-experiment" | Out-Null
+Set-Location "$HOME/research/my-experiment"
+```
+
+Open your existing research directory instead if you already have one. Reuse an existing AgAIRS checkout rather than cloning it again. Replace the example checkout path in the setup prompt with the actual readable Windows path.
+
 ## 2. Start your agent in the research project
 
 - **Codex CLI / IDE:** [Codex guide](integrations/codex.md). Launch `codex` from the project root or open it in your IDE.

@@ -10,6 +10,8 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ### Changed
 
+- Refocused the README on practical research benefits, a short setup, example prompts and curated skill links; moved Windows setup details to the Quickstart.
+
 - Include Markdown in GitHub Linguist language statistics and use Eduardo J. Barrios as the author in citation metadata and documentation.
 - Clarified project-local registration, canonical skill references, approval boundaries and non-destructive setup/resume. Codex and Claude Code conventions checked against official documentation; no end-to-end integration test.
 
