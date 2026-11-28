@@ -1,0 +1,16 @@
+AgAIRS — Agentic AI Research Stack
+Copyright 2026 edujbarrios and AgAIRS contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+AgAIRS is original documentation. Its repository structure and some workflow
+concepts (harness-neutral AGENTS.md, agent-executed SETUP.md, persistent
+STATE.md, curated skills catalog with upstream pinning fields) were inspired by
+Skills Unified (https://github.com/MoradDev/skills-unified, MIT License).
+No Skills Unified text or code is redistributed in AgAIRS.
+
+The skill format follows the open Agent Skills specification
+(https://agentskills.io/).
+
+Third-party projects listed in catalog/ are referenced, not redistributed, and
+remain under their own licenses. See ATTRIBUTION.md.

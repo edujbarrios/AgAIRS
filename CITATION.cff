@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use AgAIRS, please cite it using the metadata below."
+type: software
+title: "AgAIRS: Agentic AI Research Stack"
+abstract: >-
+  AgAIRS is a documentation-driven knowledge and skills workspace that equips
+  AI agents to conduct artificial intelligence research with scientific rigor,
+  reproducibility, hardware-aware training and reusable research code.
+authors:
+  - alias: edujbarrios
+repository-code: "https://github.com/edujbarrios/AgAIRS"
+url: "https://github.com/edujbarrios/AgAIRS"
+license: Apache-2.0
+keywords:
+  - agent skills
+  - AI research
+  - reproducibility
+  - machine learning
+  - PyTorch
+  - research methodology
