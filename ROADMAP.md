@@ -2,18 +2,23 @@
 
 Items are intentions, not commitments. No dates are promised.
 
+## Direction
+
+AgAIRS is a knowledge architecture: agent interoperability, scientific constitution, methodology, research profiles, research modes, context-efficient skill selection, curated skills, protocols, templates, catalogs, persistent state conventions, notebook and visualization standards, and practical examples. Growth should improve routing quality and correctness, not skill count.
+
 ## Near term
 
-- Manual review of every skill for scientific correctness and trigger overlap; record results in `audits/`.
-- Pin reviewed revisions and verification dates for catalog entries (currently mostly `pending`).
-- Pin a reviewed Lispyn revision; cross-check the macro names cited in `integrations/lispyn.md` against its macro catalog.
-- Verify and document native skill installation for each agent in `integrations/README.md`.
+- Second-person review of all skills for scientific correctness and trigger overlap; record in `audits/`.
+- Pin reviewed revisions for remaining catalog entries (most are `pending`).
+- Re-verify Codex documentation (the previously cited URL redirects) and the Gemini CLI, Cursor, Copilot and OpenCode conventions.
+- Verify Ollama and vLLM memory-control options against their official documentation and cite them in the shared-GPU strategy.
+- First end-to-end setup tests in Claude Code, Codex and Qwen Code, recorded as runtime tests (none performed yet).
 
 ## Medium term
 
-- Additional `references/` files where skills currently point to primary documentation only (e.g. segmentation and detection metrics details, RL evaluation).
-- More worked examples in `examples/` (still without fabricated results).
-- Optional plugin/extension manifests for agents that support declarative packaging, once their formats are verified. Manifests must remain declarative.
+- Additional `references/` files: detection/segmentation metric details, RL evaluation, distributed checkpoint formats.
+- More worked examples, always without fabricated results.
+- Declarative packaging only where it helps context efficiency (see [integrations/packaging.md](integrations/packaging.md)).
 - Translations, if contributors volunteer and can maintain them.
 
 ## Explicit non-goals
@@ -22,3 +27,4 @@ Items are intentions, not commitments. No dates are promised.
 - CI/CD, GitHub Actions or scheduled automation.
 - Bundling third-party skill collections wholesale.
 - Claims of benchmark results or performance guarantees.
+- Adding skills to increase the count.
