@@ -21,6 +21,7 @@ Open your existing research directory instead if you already have one. Reuse an 
 
 - **Codex CLI / IDE:** [Codex guide](integrations/codex.md). Launch `codex` from the project root or open it in your IDE.
 - **Claude Code:** [Claude Code guide](integrations/claude-code.md). Launch `claude` from the project root.
+- **Qwen Code / local Qwen:** [Qwen guide](integrations/qwen-code.md). Run `qwen` with an existing configured compatible local provider; a local CLI alone does not guarantee local inference.
 - **Hosted agent:** the AgAIRS files must be accessible in its own environment, not just on your computer. See [Codex Cloud](integrations/codex.md#codex-cloud).
 - **Any other agent:** [generic Markdown fallback](integrations/README.md#generic-fallback-any-agent).
 
@@ -34,7 +35,7 @@ The agent inspects the environment, proposes project-local skill registration an
 
 ## 4. Use skills
 
-Ask in natural language, or explicitly select an installed skill: `$dataset-discovery` in Codex CLI/IDE (or `/skills`), `/dataset-discovery` in Claude Code. For other agents, name the skill and ask it to read its canonical `SKILL.md`.
+Ask in natural language, or explicitly select an installed skill: `$dataset-discovery` in Codex CLI/IDE (or `/skills`), `/dataset-discovery` in Claude Code or Qwen Code when registered. For other agents, name the skill and ask it to read its canonical `SKILL.md`.
 
 ```text
 What is in /data/projects/xray? Give me a data card.
@@ -54,7 +55,7 @@ Reuse validated profiles, shared modules and visualizations. If the checkout mov
 
 ## 6. Troubleshooting
 
-- **Skill missing:** confirm `<project>/.agents/skills/<name>/SKILL.md` or `<project>/.claude/skills/<name>/SKILL.md` is readable; restart the agent if needed.
+- **Skill missing:** confirm `<project>/.agents/skills/<name>/SKILL.md` or `<project>/.claude/skills/<name>/SKILL.md` or `<project>/.qwen/skills/<name>/SKILL.md` is readable; restart the agent if needed.
 - **Sandbox blocks the checkout:** use an approved directory or a complete, pinned documentation snapshot inside the workspace; never bypass permissions.
 - **References missing:** use the canonical checkout and its original directory structure, not just a copied `SKILL.md`.
 - **No GPU / data:** plan or author notebooks only, and report what cannot run. Hosted agents cannot automatically see local files or GPUs.

@@ -58,3 +58,7 @@ When a utility is created or changed, run a quick check in the project (tiny inp
 ## Related skills
 
 research-macros, research-notebooks, scientific-visualization, reproducibility. Protocol: [protocols/reusable-code-and-macros.md](../../../protocols/reusable-code-and-macros.md).
+
+## Specialist routing
+
+- For behavior-preserving consolidation of existing code use the refactoring specialist. See [research-code-refactoring](../research-code-refactoring/SKILL.md).

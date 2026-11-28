@@ -42,3 +42,7 @@ Search space that excludes the baseline's values; over-optimizing a single valid
 ## Related skills
 
 experiment-comparison, statistical-analysis, autonomous-research, neural-architecture-design. Protocol: [protocols/hyperparameter-optimization.md](../../../protocols/hyperparameter-optimization.md).
+
+## Specialist routing
+
+- For topology search use the specialist; keep training hyperparameter search here. See [neural-architecture-search](../neural-architecture-search/SKILL.md).

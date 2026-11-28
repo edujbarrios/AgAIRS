@@ -8,6 +8,7 @@ AgAIRS works with any agent that can read Markdown files. `AGENTS.md` is the sin
 |---|---|---|---|
 | [OpenAI Codex](codex.md) | `AGENTS.md` | `.agents/skills/<name>/` | docs-checked |
 | [Claude Code](claude-code.md) | `CLAUDE.md` (can import `@AGENTS.md`) | `.claude/skills/<name>/` | docs-checked |
+| [Qwen Code](qwen-code.md) | Project instructions / canonical Markdown fallback | `.qwen/skills/<name>/` | docs-checked |
 | Gemini CLI | `GEMINI.md` (context file name configurable) | native skills/extensions: pending | pending |
 | Cursor | project rules; `AGENTS.md` | point a rule at selected `SKILL.md` paths | pending |
 | GitHub Copilot | repository custom instructions; `AGENTS.md` | `.github/skills/` reported by a community list | pending |

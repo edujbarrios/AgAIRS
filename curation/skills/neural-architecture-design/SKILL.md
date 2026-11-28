@@ -90,3 +90,8 @@ Silent broadcasting errors; wrong `dim` in softmax/normalization; forgetting `mo
 ## Related skills
 
 mathematical-reasoning, training-stability-debugging, literature-review, gpu-memory-optimization. Protocol: [protocols/architecture-design-and-search.md](../../../protocols/architecture-design-and-search.md).
+
+## Specialist routing
+
+- For novel objectives use the specialist for mathematical and gradient checks. See [custom-loss-functions](../custom-loss-functions/SKILL.md).
+- For novel update rules use the specialist for step and state equivalence. See [custom-optimizers](../custom-optimizers/SKILL.md).

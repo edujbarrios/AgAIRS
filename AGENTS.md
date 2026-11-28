@@ -1,6 +1,6 @@
 # AGENTS.md — AgAIRS canonical agent instructions
 
-This file is the shared source of truth for every agent that uses AgAIRS (Codex, Claude Code, Gemini CLI, Cursor, OpenCode, Copilot, Aider, Continue, custom and local agents). Agent-specific files (`CLAUDE.md`, `GEMINI.md`) only add harness details and defer to this file.
+This file is the shared source of truth for every agent that uses AgAIRS (Codex, Claude Code, Qwen Code, Gemini CLI, Cursor, OpenCode, Copilot, Aider, Continue, custom and local agents). Agent-specific files (`CLAUDE.md`, `GEMINI.md`) only add harness details and defer to this file.
 
 Read this file fully. Do **not** read the rest of the repository up front; load material on demand as described below.
 
@@ -60,6 +60,10 @@ Adapt [METHODOLOGY.md](METHODOLOGY.md) to the task:
 | Create and execute notebooks | [research-notebooks](curation/skills/research-notebooks/SKILL.md) |
 | Organize experiments | [experiment-comparison](curation/skills/experiment-comparison/SKILL.md); project layout in [templates/PROJECT_LAYOUT.md](templates/PROJECT_LAYOUT.md) |
 | Evaluate models | [model-evaluation](curation/skills/model-evaluation/SKILL.md), [statistical-analysis](curation/skills/statistical-analysis/SKILL.md) |
+| Train from scratch / deeply adapt weights | [training-from-scratch](curation/skills/training-from-scratch/SKILL.md), [deep-fine-tuning](curation/skills/deep-fine-tuning/SKILL.md) |
+| Track / resume runs | [experiment-tracking](curation/skills/experiment-tracking/SKILL.md), [checkpoint-and-resume](curation/skills/checkpoint-and-resume/SKILL.md) |
+| Audit existing notebooks/code | [notebook-quality-audit](curation/skills/notebook-quality-audit/SKILL.md), [research-code-refactoring](curation/skills/research-code-refactoring/SKILL.md) |
+| Specialist domains and methods | Consult [catalog/skills.tsv](catalog/skills.tsv) and [research orchestration](curation/skills/research-orchestration/SKILL.md). |
 | Visualize | [scientific-visualization](curation/skills/scientific-visualization/SKILL.md), [training-curves](curation/skills/training-curves/SKILL.md) |
 | Reproducibility | [reproducibility](curation/skills/reproducibility/SKILL.md) |
 | Autonomous multi-run research | [autonomous-research](curation/skills/autonomous-research/SKILL.md) — only with explicit authorization |

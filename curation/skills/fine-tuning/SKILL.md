@@ -58,3 +58,7 @@ Wrong target module names (LoRA silently applies to nothing — check trainable 
 ## Related skills
 
 post-training-alignment, gpu-memory-optimization, training-profiling, model-evaluation, vlm-multimodal. Protocol: [protocols/fine-tuning.md](../../../protocols/fine-tuning.md).
+
+## Specialist routing
+
+- For full/selective weight adaptation or progressive unfreezing, use the specialist; this skill remains the broad method selector. See [deep-fine-tuning](../deep-fine-tuning/SKILL.md).

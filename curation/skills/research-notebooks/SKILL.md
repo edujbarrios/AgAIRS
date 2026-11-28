@@ -78,3 +78,7 @@ Do not execute notebooks obtained from untrusted sources without review and auth
 ## Related skills
 
 reusable-research-code, scientific-visualization, training-curves, reproducibility, research-macros. Protocol: [protocols/notebooks.md](../../../protocols/notebooks.md).
+
+## Specialist routing
+
+- For an explicit review of an existing notebook use the audit specialist. See [notebook-quality-audit](../notebook-quality-audit/SKILL.md).

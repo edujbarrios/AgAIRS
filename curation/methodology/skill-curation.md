@@ -32,7 +32,18 @@ Activation · Objectives · Required inputs · Required capabilities · Recommen
 | reusable-research-code vs. research-macros | code = organization and reuse policy; macros = abstraction mechanisms incl. Lispyn |
 | research-orchestration vs. autonomous-research | orchestration = planning/routing; autonomous = authorized self-directed loops |
 
-When a new skill is proposed, add its boundary to this table or extend an existing skill.
+New specialist boundaries (load only when the specific decision or check is required):
+
+- `fine-tuning` / `deep-fine-tuning`: For full/selective weight adaptation or progressive unfreezing, use the specialist; this skill remains the broad method selector.
+- `neural-architecture-design` / `custom-loss-functions`: For novel objectives use the specialist for mathematical and gradient checks.
+- `neural-architecture-design` / `custom-optimizers`: For novel update rules use the specialist for step and state equivalence.
+- `hyperparameter-optimization` / `neural-architecture-search`: For topology search use the specialist; keep training hyperparameter search here.
+- `research-notebooks` / `notebook-quality-audit`: For an explicit review of an existing notebook use the audit specialist.
+- `reusable-research-code` / `research-code-refactoring`: For behavior-preserving consolidation of existing code use the refactoring specialist.
+- Tracking establishes run identities and logs; comparison analyzes completed runs. Checkpoint recovery concerns state equivalence, not generic hardware inspection.
+- Distillation concerns teacher/student objectives; compression concerns size and deployment. Video, audio, graph, temporal, scientific and physics-informed skills specialize general modeling with domain-specific split and validation policies.
+
+When a new skill is proposed, add its boundary here or extend an existing skill.
 
 ## Review checklist
 
