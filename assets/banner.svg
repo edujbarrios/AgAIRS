@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d">
+  <title id="t">AgAIRS — Agentic AI Research Stack</title>
+  <desc id="d">Banner with the AgAIRS mark, the project name, the tagline "Research. Experiment. Discover." and the line "Your agent. Your data. Your research."</desc>
+  <!-- Static banner. No scripts, no external fonts or images. Uses the system font stack. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="18" fill="url(#bg)"/>
+  <!-- faint background graph -->
+  <g stroke="#334155" stroke-width="1.5" fill="none">
+    <path d="M820 60 L930 120 L1040 70 L1130 150 L1010 230 L900 200 L820 60"/>
+    <path d="M930 120 L1010 230 M1040 70 L900 200 M930 120 L1130 150"/>
+  </g>
+  <g fill="#334155">
+    <circle cx="820" cy="60" r="6"/><circle cx="930" cy="120" r="7"/><circle cx="1040" cy="70" r="6"/>
+    <circle cx="1130" cy="150" r="7"/><circle cx="1010" cy="230" r="6"/><circle cx="900" cy="200" r="6"/>
+  </g>
+  <!-- mark (same geometry as logo.svg, scaled) -->
+  <g transform="translate(70 70) scale(2.5)">
+    <g fill="none" stroke="#94A3B8" stroke-width="2.6" stroke-linecap="round">
+      <path d="M32 9 L14 53"/><path d="M32 9 L50 53"/><path d="M22 34 L42 34"/>
+      <path d="M22 34 L50 53" stroke-opacity="0.55"/><path d="M42 34 L14 53" stroke-opacity="0.55"/>
+    </g>
+    <circle cx="32" cy="9" r="6" fill="#818CF8"/>
+    <circle cx="22" cy="34" r="5" fill="#2DD4BF"/><circle cx="42" cy="34" r="5" fill="#2DD4BF"/>
+    <circle cx="14" cy="53" r="5.5" fill="#818CF8"/><circle cx="50" cy="53" r="5.5" fill="#818CF8"/>
+  </g>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="270" y="140" font-size="76" font-weight="700" fill="#F8FAFC">AgAIRS</text>
+    <text x="272" y="182" font-size="26" fill="#CBD5E1">Agentic AI Research Stack</text>
+    <text x="272" y="232" font-size="22" font-weight="600" fill="#2DD4BF">Research. Experiment. Discover.</text>
+    <text x="272" y="262" font-size="18" fill="#94A3B8">Your agent. Your data. Your research.</text>
+  </g>
+</svg>
