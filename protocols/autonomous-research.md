@@ -4,7 +4,7 @@
 
 **Preconditions.** Explicit user authorization; resource budget file; evaluation contract frozen; baseline measured; execution capability present.
 
-**Relevant skills.** autonomous-research, research-orchestration, hyperparameter-optimization, experiment-comparison, training-profiling.
+**Relevant skills.** experiment-prioritization, research-memory-management, autonomous-research, research-orchestration, hyperparameter-optimization, experiment-comparison, training-profiling.
 
 **Required inputs.** Objective metric; allowed changes (files/components); budgets: max experiments, max training time per run, max wall-clock, max GPU usage, max cost, max consecutive failures, target metric, minimum improvement δ over k runs.
 
@@ -15,12 +15,13 @@ Hypothesize → Design → Implement → Validate → Optimize (only if workload
 ## Between iterations
 
 - Check budgets and stopping criteria; check for user cancellation.
+- Rank the next candidate using [experiment-prioritization](../curation/skills/experiment-prioritization/SKILL.md); check prior attempts, dependencies and confirmation budget. Record estimated costs as estimates and stop when no informative feasible candidate remains.
 - Append to `EXPERIMENT_LOG.md` and `STATE.md` journal.
 - Every N iterations, re-run the current best with a new seed to detect noise-driven gains.
 
 ## Decision criteria
 
-Keep a change only if it exceeds the predefined threshold (confirmed with a second seed when affordable). Discard otherwise and revert code.
+Keep a change only if it exceeds the predefined threshold (confirmed with a second seed when affordable). Discard otherwise and revert only authorized agent changes, preserving user work and experimental evidence.
 
 ## Expected outputs
 

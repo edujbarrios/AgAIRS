@@ -1,6 +1,6 @@
 # Context policy
 
-AgAIRS has 60 skills. No agent should load them all. This policy tells agents — including small local models with limited context windows — how much to load, in what order, and what is never dropped.
+AgAIRS has 75 skills. No agent should load them all. This policy tells agents — including small local models with limited context windows — how much to load, in what order, and what is never dropped.
 
 ## Never dropped (every level)
 
@@ -27,6 +27,8 @@ Record the level in `STATE.md` (*Context loading level*). The user can request a
 3. Skill **metadata** only: [catalog/skills.tsv](../catalog/skills.tsv) or the profile's skill list in [profiles/index.yaml](../profiles/index.yaml).
 4. The full `SKILL.md` of a skill only when the current step needs it.
 5. A skill's `references/`, a protocol or a template only when the skill or step calls for that depth.
+
+For long projects, read only relevant entries in the optional [research memory index](research-memory.md). Reopen authoritative evidence before decisions, and reload the current skill if its revision or scope changes.
 
 ## Practices
 

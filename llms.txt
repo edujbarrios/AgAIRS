@@ -20,6 +20,9 @@ Use with Claude Code, Codex, Qwen Code or another file-capable agent. AgAIRS sup
 - [Context policy](https://github.com/edujbarrios/AgAIRS/blob/main/docs/context-policy.md): progressive disclosure.
 - [Agent integrations](https://github.com/edujbarrios/AgAIRS/blob/main/integrations/README.md): Claude Code, Codex, Qwen and generic fallback.
 
+- [Recipes](https://github.com/edujbarrios/AgAIRS/blob/main/recipes/README.md): task routing cards.
+- [Research memory](https://github.com/edujbarrios/AgAIRS/blob/main/docs/research-memory.md): optional evidence index and cross-agent handoff.
+
 ## Optional
 
 - [Examples](https://github.com/edujbarrios/AgAIRS/blob/main/examples/README.md): instructional prompts, not measured results.

@@ -34,4 +34,6 @@ Copy these into the **research project** (not into AgAIRS) and fill them in. Del
 | [LIMITATIONS.md](LIMITATIONS.md) | Known limitations |
 | [FINAL_REPORT.md](FINAL_REPORT.md) | Final research report |
 
+Optional long-running research indexes: [RESEARCH_MEMORY](RESEARCH_MEMORY.md), [FAILED_APPROACHES](FAILED_APPROACHES.md), [BEST_CONFIGURATIONS](BEST_CONFIGURATIONS.md), [NEXT_EXPERIMENTS](NEXT_EXPERIMENTS.md). See [memory policy](../docs/research-memory.md). Create only when useful; do not duplicate authoritative records.
+
 Declarative examples (YAML/JSON, no automation): [declarative/](declarative/).

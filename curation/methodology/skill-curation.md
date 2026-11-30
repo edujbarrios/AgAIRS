@@ -43,6 +43,12 @@ New specialist boundaries (load only when the specific decision or check is requ
 - Tracking establishes run identities and logs; comparison analyzes completed runs. Checkpoint recovery concerns state equivalence, not generic hardware inspection.
 - Distillation concerns teacher/student objectives; compression concerns size and deployment. Video, audio, graph, temporal, scientific and physics-informed skills specialize general modeling with domain-specific split and validation policies.
 
+- Bootstrap = discovery/setup; orchestration = scientific planning. Memory = cross-session evidence index; tracking = raw run records; prioritization = candidate ranking, not permission or execution.
+- Model debugging = implementation correctness; training stability = learning/numerical behavior. Inference optimization = runtime performance; export = artifact portability and equivalence.
+- RAG = retrieval plus generation; embeddings = representation/ranking; synthetic data = new samples, annotation = labels on existing samples.
+- Uncertainty = confidence reliability; OOD = detecting shifted inputs; test-time adaptation = model updates during deployment; generic evaluation remains the broad metric selector.
+- Model merging = weight-space combination; distillation = teacher/student learning; evolutionary computation = search algorithm, NAS = architecture search objective.
+
 When a new skill is proposed, add its boundary here or extend an existing skill.
 
 ## Review checklist

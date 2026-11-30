@@ -55,6 +55,8 @@ Rules:
 3. Treat a profile as a starting point: add or drop skills according to the actual task.
 4. Record the active profile, mode and context level in `STATE.md`; record switches in the journal and confirm switches that need new authorization.
 
+For a concrete task, consult [recipes/](recipes/README.md) if helpful; recipes route skills and protocols, not permissions. For long projects use [research memory](docs/research-memory.md) as an optional index, not a replacement for project STATE.md and evidence logs.
+
 ## 6. Matching task size to procedure
 
 Adapt [METHODOLOGY.md](METHODOLOGY.md) to the task:

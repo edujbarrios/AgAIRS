@@ -104,6 +104,8 @@ within 4 GPU-hours. Ask before running.
 
 [More research examples](examples/README.md) · [Prompt cheatsheet](CHEATSHEET.md)
 
+Use [research recipes](recipes/README.md) for task-specific skill routing, or [research memory](docs/research-memory.md) to continue long experiments across agents.
+
 ## Research profiles and modes
 
 [14 profiles](profiles/README.md) select expertise; [5 modes](modes/README.md) define the approach (plan, experiment, optimization, autonomous, review); [context levels](docs/context-policy.md) control how much is loaded (minimal, standard, deep). User permissions always govern execution.

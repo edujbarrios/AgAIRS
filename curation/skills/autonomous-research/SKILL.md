@@ -25,7 +25,7 @@ The user explicitly asks the agent to iterate on its own (e.g. "improve validati
 
 **Hypothesize → Design → Implement → Validate → Optimize → Execute → Evaluate → Visualize → Compare → Document → Refine**
 
-1. **Hypothesize:** pick the next idea by expected value ÷ cost; write it in `HYPOTHESES.md`.
+1. **Hypothesize:** use [experiment-prioritization](../experiment-prioritization/SKILL.md) to rank ideas by expected information value, cost, uncertainty and prerequisites; check prior failures and reserve confirmation budget. Write the selected idea in `HYPOTHESES.md`; estimates are not measured evidence.
 2. **Design:** what changes, what stays fixed, success threshold.
 3. **Implement:** minimal change, reusing project utilities. Commit or snapshot code revision.
 4. **Validate:** tiny-batch shape/gradient/loss check.
@@ -35,7 +35,7 @@ The user explicitly asks the agent to iterate on its own (e.g. "improve validati
 8. **Visualize:** standard training curves.
 9. **Compare:** against the current best with the agreed decision rule.
 10. **Document:** append to `EXPERIMENT_LOG.md` — including failures and discarded ideas.
-11. **Refine:** keep (new best) or discard (revert); update hypotheses.
+11. **Refine:** keep (new best) or discard (revert only the agent's authorized changes; preserve evidence and user work); update hypotheses and candidate queue. Consolidate durable findings using [research-memory-management](../research-memory-management/SKILL.md) when needed.
 
 ## Comparability
 

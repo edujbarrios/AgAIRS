@@ -82,6 +82,9 @@ See `DECISIONS.md`. Latest: <…>
 ## Artifact locations
 <checkpoints, results, figures, reports>
 
+## Optional research memory
+<Links to RESEARCH_MEMORY.md, FAILED_APPROACHES.md, BEST_CONFIGURATIONS.md and NEXT_EXPERIMENTS.md if useful; retain authoritative logs and existing utility registry.>
+
 ## Pending work
 <…>
 
