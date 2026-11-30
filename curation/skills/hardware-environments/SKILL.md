@@ -52,3 +52,5 @@ Do not provision resources, consume credits or enable cloud services. Ask before
 ## Related skills
 
 training-profiling, pytorch-precision-and-backends, distributed-training, reproducibility.
+
+For a compact environment decision guide, see [knowledge/hardware.md](../../../knowledge/hardware.md). Record free and total memory separately, concurrent local inference, actual backend capability, offline restrictions and allocation limits. Use validated profiles only when workload and environment match; otherwise propose a bounded revalidation. Never terminate another process or allocate paid resources without approval.

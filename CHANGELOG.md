@@ -4,6 +4,13 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Added (research intelligence and discovery)
+
+- Optional `llms.txt` discovery index and canonical `agairs-bootstrap` skill; 14 additional specialist skills (75 canonical skills total).
+- 12 compact research recipes, optional cross-agent memory indexes and evidence-based experiment prioritization.
+- Nine technical decision guides, eight proposed evaluation tasks and a common rubric (no results).
+- Optional bootstrap-only declarative plugin package for documented Claude Code, Codex and Qwen Code formats; no runtime testing, scripts, hooks or MCP servers.
+
 ### Changed (interactive setup)
 
 - Replaced the manual setup prompt with native interactive launch commands for Claude Code, Codex CLI and Qwen Code. Centralized setup behavior in `SETUP.md`, preserved grouped approval for project-local writes, and documented persistent instructions for subsequent sessions.

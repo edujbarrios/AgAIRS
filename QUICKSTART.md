@@ -46,7 +46,7 @@ Use an actual path accessible to the agent. See [Codex Cloud](integrations/codex
 
 ### Optional bootstrap skill
 
-For a persistent native entry point, ask the agent during setup to register [agairs-bootstrap](curation/skills/agairs-bootstrap/SKILL.md) alongside the selected skills, or register that single complete folder using the manual registration method in your [agent guide](integrations/README.md). Keep the canonical checkout accessible. Invoke `$agairs-bootstrap` in Codex or `/agairs-bootstrap` in Claude Code or Qwen Code when registered. It discovers the checkout, follows SETUP.md and routes relevant research requests; it does not itself grant permissions or run code. Native invocation and installation have not been runtime-tested with AgAIRS.
+For a persistent native entry point, ask the agent during setup to register [agairs-bootstrap](curation/skills/agairs-bootstrap/SKILL.md) alongside the selected skills, or register that single complete folder using the manual registration method in your [agent guide](integrations/README.md). Keep the canonical checkout accessible. Invoke `$agairs-bootstrap` in Codex or `/agairs-bootstrap` in Claude Code or Qwen Code when registered. It discovers the checkout, follows SETUP.md and routes relevant research requests; it does not itself grant permissions or run code. Native invocation and installation have not been runtime-tested with AgAIRS. An optional [bootstrap-only declarative package](integrations/packaging.md) is available for supported plugin hosts; it still requires the canonical checkout.
 
 ## 4. Use skills
 

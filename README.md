@@ -116,6 +116,9 @@ Browse [75 skills](curation/skills/) or search [catalog/skills.tsv](catalog/skil
 
 ## Documentation
 
+[Knowledge guides](knowledge/README.md) · [Agent evaluation protocol](evaluations/README.md) (not run) · [Optional bootstrap plugin](integrations/packaging.md)
+
+
 [Architecture](ARCHITECTURE.md) · [Methodology](METHODOLOGY.md) · [Notebook standard](docs/notebook-standard.md) · [Visualization standard](docs/visualization-standard.md) · [Training strategies](profiles/training/README.md) · [Security](SECURITY.md) · [Audits](audits/)
 
 Documentation-only; no executable runtime, sandbox or GitHub Actions. Agent conventions are documented, but end-to-end integration and experimental effectiveness remain untested.

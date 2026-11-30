@@ -1,28 +1,25 @@
-# Declarative agent packaging — assessment
+# Optional declarative bootstrap packaging
 
-**Decision (2026-11-28): AgAIRS ships no plugin or extension manifests.** Skills are registered selectively per project instead. This page records the evidence and the conditions under which the decision could change.
+**Decision (2026-11-30):** retain selective project-local skill registration as the default. Offer an optional experimental bootstrap-only package at [packaging/agairs-bootstrap](../packaging/agairs-bootstrap/README.md). It exposes one adapter that delegates to the canonical skill, rather than adding all 75 skill descriptions or copying the research methodology. No hooks, scripts, MCP servers, marketplace publication or background execution.
 
-## Claude Code plugins (official documentation checked 2026-11-28)
+The package requires a separately readable canonical AgAIRS checkout; a plugin cache is not assumed to contain the library. Use the [one-command setup](../README.md#2-start-your-agent-in-the-research-project) or native skill registration as the fallback. Do not enable both bootstrap entry points if that causes duplicate names.
 
-- A plugin is a directory with a manifest at `.claude-plugin/plugin.json`; components include `skills/<name>/SKILL.md`, agents, hooks and MCP servers.
-- A marketplace is a repository with `.claude-plugin/marketplace.json` requiring `name`, `owner` and a `plugins` array whose entries need `name` and `source`; users add it with `claude plugin marketplace add <owner>/<repo>`.
-- **Context cost:** for an enabled plugin, the name and description of every model-invocable skill are in context on every turn, even when unused.
+## Documented formats
 
-Assessment: a single plugin containing all 60 skills would put 60 descriptions into every session, contradicting the [context policy](../docs/context-policy.md). It would also add a second copy of each skill to maintain. The only defensible form would be **per-profile plugins** (e.g. 5–8 skills each), whose `source` points at the existing skill folders; that requires verifying whether a plugin may reference skill folders outside its own directory, which has not been done.
+| Host | Package manifest | Optional local route |
+|---|---|---|
+| Claude Code | `.claude-plugin/plugin.json` | Load the package directory with `claude --plugin-dir /absolute/path/to/AgAIRS/packaging/agairs-bootstrap`, from the research project. Select its namespaced skill in the menu. |
+| Codex | portable `plugin.json` | Add the local package to an authorized local/repo marketplace according to the official packaging guide, then select it in the plugin directory. No marketplace configuration is installed by AgAIRS. |
+| Qwen Code | portable `plugin.json` | `qwen extensions link /absolute/path/to/AgAIRS/packaging/agairs-bootstrap` if supported by the installed version; select the extension's namespaced skill. |
 
-Sources: [Plugins overview](https://code.claude.com/docs/en/plugins), [Create a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace).
+These are optional user-run commands or configuration instructions, not actions performed by AgAIRS. Review their scope and approve any user-level installation. Native invocation names depend on the harness namespace; use its skill menu or the canonical Markdown fallback.
 
-## Qwen Code extensions
+## Evidence and limits
 
-Official skill documentation states that extensions can provide skills in their `skills/` directory and that the extension's `qwen-extension.json` may contain a `skills` field. The full manifest format was not reviewed. Not implemented. Qwen Code's `skills.directories` setting already allows pointing at a curated subset without packaging (see [qwen-code.md](qwen-code.md)).
+Official documentation read on 2026-11-30:
 
-## Codex
+- [Claude Code plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference): separate Claude manifest and default skills directory; component paths must remain inside the package.
+- [OpenAI plugin packaging](https://developers.openai.com/plugins/build/plugins): portable root manifest and skills directory, optional local marketplaces.
+- [Qwen Code Agent Plugins v1](https://qwenlm.github.io/qwen-code-docs/en/users/extension/agent-plugins/): portable manifest, direct-child skills and local extension link/install commands.
 
-Codex discovers skills from `.agents/skills/` (see [codex.md](codex.md)). Packaging conventions were not re-verified in this review (the documentation URL now redirects). Not implemented.
-
-## Conditions for revisiting
-
-1. Packaging can include a profile-sized subset without duplicating skill files.
-2. The format is verified against current official documentation.
-3. It contains no executable components (no hooks, scripts or servers).
-4. The generic Markdown fallback remains documented as equivalent.
+The manifests follow these documented shapes. No agent has installed, loaded or validated the package at runtime. No claim of marketplace availability or universal version support is made. If an installed version does not recognize the format, use the Markdown/CLI fallback. The adapter is not counted as an additional canonical research skill.

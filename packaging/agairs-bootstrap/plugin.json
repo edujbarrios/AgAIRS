@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "agairs-bootstrap",
+  "version": "0.1.0",
+  "description": "Optional entry point to an existing AgAIRS research knowledge checkout."
+}

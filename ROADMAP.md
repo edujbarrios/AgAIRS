@@ -18,7 +18,8 @@ AgAIRS is a knowledge architecture: agent interoperability, scientific constitut
 
 - Additional `references/` files: detection/segmentation metric details, RL evaluation, distributed checkpoint formats.
 - More worked examples, always without fabricated results.
-- Declarative packaging only where it helps context efficiency (see [integrations/packaging.md](integrations/packaging.md)).
+- Runtime-test the optional bootstrap-only package when authorized; retain selective registration (see [integrations/packaging.md](integrations/packaging.md)).
+- Run the proposed [agent evaluations](evaluations/README.md) only with explicit budgets and authorization; publish actual evidence, not speculative results.
 - Translations, if contributors volunteer and can maintain them.
 
 ## Explicit non-goals

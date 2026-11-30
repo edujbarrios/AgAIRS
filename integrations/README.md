@@ -64,5 +64,5 @@ A locally running CLI does not guarantee local inference. A model without filesy
 
 ## Packaging and Lispyn
 
-- Declarative packaging (plugins, extensions): [packaging.md](packaging.md).
+- Optional bootstrap-only declarative packaging (plugins, extensions; untested): [packaging.md](packaging.md).
 - Optional macro library: [lispyn.md](lispyn.md).

@@ -25,6 +25,10 @@ Use with Claude Code, Codex, Qwen Code or another file-capable agent. AgAIRS sup
 
 ## Optional
 
+- [Knowledge guides](https://github.com/edujbarrios/AgAIRS/blob/main/knowledge/README.md): technical decision references.
+- [Evaluation protocol](https://github.com/edujbarrios/AgAIRS/blob/main/evaluations/README.md): proposed tasks and rubric, no results.
+- [llms.txt format proposal](https://llmstxt.org/): optional discovery format.
+
 - [Examples](https://github.com/edujbarrios/AgAIRS/blob/main/examples/README.md): instructional prompts, not measured results.
 - [Citation](https://github.com/edujbarrios/AgAIRS/blob/main/CITATION.cff): Eduardo J. Barrios, Apache-2.0.
 

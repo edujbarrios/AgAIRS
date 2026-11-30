@@ -16,16 +16,18 @@ Research intelligence upgrade committed (unreleased). Awaiting maintainer review
 |---|---|
 | Root documents | Drafted |
 | Constitution | Drafted |
-| Skills (60) | Drafted; not yet reviewed by a second person |
+| Skills (75) | Drafted; not yet reviewed by a second person |
 | Protocols | Drafted |
 | Templates | Drafted |
 | Catalogs | Drafted; most external entries `pending` verification |
 | Profiles (14) and training strategies (7) | Drafted |
 | Modes (5) | Drafted |
+| Recipes (12), knowledge guides (9), evaluation tasks (8) | Drafted; evaluations not run |
+| Bootstrap packaging | Optional single-entry adapter; manifests documentation-checked, runtime untested |
 | Standards (context, notebook, visualization, experiment records) | Drafted |
 | Lispyn guidance | Source and macro catalog reviewed at `5d19e7a`; not installed or executed |
 | Agent integrations | Claude Code, Codex and Qwen Code conventions checked against official docs (Codex URL now redirects; re-check pending); no end-to-end tests |
-| Audits | Static documentation review 2026-11-28 (`audits/2026-11-28-static-review.md`); no runtime, security or independent review |
+| Audits | Static documentation review of earlier content 2026-11-28 (`audits/2026-11-28-static-review.md`); no runtime, security or independent review |
 
 ## Decisions
 
@@ -60,3 +62,4 @@ Research intelligence upgrade committed (unreleased). Awaiting maintainer review
 - 2026-11-28 — Research intelligence upgrade (Claude, at maintainer's request): static review, profiles, modes, context policy, integrations, training strategies, notebook/visualization/record standards, Lispyn re-verification at `5d19e7a`, examples, skill routing fixes, visual identity, README. Documentation only; nothing installed, downloaded or executed.
 - 2026-11-28 — Refined the README for human and agent discovery, preserved the setup anchors and synchronized the Quickstart prompt. Verified 60 skill files and 14 research profiles in the repository tree. No runtime or experimental validation performed.
 - 2026-11-30 — Added native one-command interactive setup for Claude Code, Codex and Qwen Code; aligned setup, Quickstart and integration guides. Verified launch syntax against official docs, not by executing agent sessions. No scripts, GitHub Actions or training runs introduced.
+- 2026-11-30 — Added llms.txt, 15 canonical skills (75 total), 12 recipes, optional research memory indexes, experiment prioritization, nine knowledge guides, eight proposed evaluation tasks and an optional bootstrap-only package. The prior no-packaging decision is superseded only for this minimal adapter. No runtime tests, experiments, installations or benchmark results.
