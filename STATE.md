@@ -27,7 +27,7 @@ Research intelligence upgrade committed (unreleased). Awaiting maintainer review
 | Standards (context, notebook, visualization, experiment records) | Drafted |
 | Lispyn guidance | Source and macro catalog reviewed at `5d19e7a`; not installed or executed |
 | Agent integrations | Claude Code, Codex and Qwen Code conventions checked against official docs (Codex URL now redirects; re-check pending); no end-to-end tests |
-| Audits | Static documentation review of earlier content 2026-11-28 (`audits/2026-11-28-static-review.md`); no runtime, security or independent review |
+| Audits | Static reviews 2026-11-28 and 2026-11-30 (see `audits/`); no runtime, security or independent review |
 
 ## Decisions
 
@@ -63,3 +63,4 @@ Research intelligence upgrade committed (unreleased). Awaiting maintainer review
 - 2026-11-28 — Refined the README for human and agent discovery, preserved the setup anchors and synchronized the Quickstart prompt. Verified 60 skill files and 14 research profiles in the repository tree. No runtime or experimental validation performed.
 - 2026-11-30 — Added native one-command interactive setup for Claude Code, Codex and Qwen Code; aligned setup, Quickstart and integration guides. Verified launch syntax against official docs, not by executing agent sessions. No scripts, GitHub Actions or training runs introduced.
 - 2026-11-30 — Added llms.txt, 15 canonical skills (75 total), 12 recipes, optional research memory indexes, experiment prioritization, nine knowledge guides, eight proposed evaluation tasks and an optional bootstrap-only package. The prior no-packaging decision is superseded only for this minimal adapter. No runtime tests, experiments, installations or benchmark results.
+- 2026-11-30 — Verified expansion catalog/tree consistency and added-link file targets; recorded scope and limitations in `audits/2026-11-30-expansion-static-review.md`.

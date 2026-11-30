@@ -69,7 +69,7 @@ Load order for an agent: `AGENTS.md` → project `STATE.md` → profile/mode →
 
 ## Skill families → skills
 
-The original 39 skills are mapped below. Several families are covered by a single skill where splitting would create overlapping triggers. The 21 specialist skills added later (60 in total) and their boundaries are listed in [catalog/skills.tsv](catalog/skills.tsv) and [curation/methodology/skill-curation.md](curation/methodology/skill-curation.md); starting selections per research objective are in [profiles/](profiles/README.md).
+The original 39 skills are mapped below. Several families are covered by a single skill where splitting would create overlapping triggers. The later additions (36 skills, 75 canonical skills in total) and their boundaries are listed in [catalog/skills.tsv](catalog/skills.tsv) and [curation/methodology/skill-curation.md](curation/methodology/skill-curation.md); starting selections per research objective are in [profiles/](profiles/README.md).
 
 | Family | Skill(s) |
 |---|---|
@@ -116,3 +116,7 @@ New architectures, domains and tools are added as:
 3. a new skill only when it has a distinct trigger and enough substance (see [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 For architectures not covered at all, [neural-architecture-design](curation/skills/neural-architecture-design/SKILL.md) and [literature-review](curation/skills/literature-review/SKILL.md) teach agents to investigate from primary sources and validate before training.
+
+## Discovery, routing and evaluation additions
+
+[llms.txt](llms.txt) is an optional concise discovery index. [Bootstrap](curation/skills/agairs-bootstrap/SKILL.md) delegates to the canonical setup and instructions. [Recipes](recipes/README.md) route concrete tasks through existing profiles, skills and protocols; [knowledge](knowledge/README.md) offers compact decision guides. [Research memory](docs/research-memory.md) indexes existing evidence without duplicating authoritative logs. [Evaluations](evaluations/README.md) specify future comparisons, not measured results. The [optional bootstrap package](integrations/packaging.md) exposes one thin adapter; it is not a second skill library or executable runtime.

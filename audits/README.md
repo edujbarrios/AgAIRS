@@ -24,3 +24,5 @@ This directory records reviews of AgAIRS. Each entry states what was reviewed, b
 3. Catalog verification: pin revisions and licences for remaining `pending` entries.
 4. Runtime setup tests in Claude Code, Codex and Qwen Code.
 5. Ollama and vLLM memory options for the shared-GPU strategy.
+
+- [2026-11-30 expansion static consistency check](2026-11-30-expansion-static-review.md): catalog/tree, newly added link file targets and packaging structure; not a runtime or independent scientific audit.

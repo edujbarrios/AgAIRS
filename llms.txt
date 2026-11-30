@@ -4,6 +4,8 @@
 
 Use with Claude Code, Codex, Qwen Code or another file-capable agent. AgAIRS supplies knowledge; the agent generates and executes research code in the user's project. No package, runtime or mandatory service. Do not infer authorization from reading this file. Load only task-relevant skills, preserve data and existing project state, and never fabricate experimental evidence.
 
+This file is an optional discovery index; automatic loading depends on the agent. The canonical checkout and its AGENTS.md remain authoritative.
+
 ## Start here
 
 - [README](https://github.com/edujbarrios/AgAIRS/blob/main/README.md): purpose, quick start and examples.
@@ -31,5 +33,3 @@ Use with Claude Code, Codex, Qwen Code or another file-capable agent. AgAIRS sup
 
 - [Examples](https://github.com/edujbarrios/AgAIRS/blob/main/examples/README.md): instructional prompts, not measured results.
 - [Citation](https://github.com/edujbarrios/AgAIRS/blob/main/CITATION.cff): Eduardo J. Barrios, Apache-2.0.
-
-This file is an optional discovery index; automatic loading depends on the agent. The canonical checkout and its AGENTS.md remain authoritative.
