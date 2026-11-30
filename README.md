@@ -9,12 +9,14 @@ Analyze your own datasets, design CNNs and novel architectures, train or fine-tu
 AgAIRS provides the knowledge; your agent writes and runs the research code in your project. No AgAIRS package, runtime, API key or mandatory paid service.
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-60-blueviolet)](catalog/skills.tsv)
+[![Agent Skills](https://img.shields.io/badge/Agent%20Skills-75-blueviolet)](catalog/skills.tsv)
 [![Research profiles](https://img.shields.io/badge/Research%20profiles-14-0f766e)](profiles/README.md)
 
 [Quick start](#quick-start-use-agairs-with-your-agent) · [Skills](#skill-discovery) · [Examples](#example-prompts) · [Agent guides](integrations/README.md) · [Citation](#citation)
 
 ## For AI agents
+
+Compact discovery index: [llms.txt](llms.txt). Optional entry skill: [agairs-bootstrap](curation/skills/agairs-bootstrap/SKILL.md).
 
 - **Start:** read [AGENTS.md](AGENTS.md) for canonical instructions; for first-time setup, follow [SETUP.md](SETUP.md).
 - **Resume:** read the research project's `STATE.md` (not the AgAIRS repository state).
@@ -108,7 +110,7 @@ within 4 GPU-hours. Ask before running.
 
 ## Skill discovery
 
-Browse [60 skills](curation/skills/) or search [catalog/skills.tsv](catalog/skills.tsv). Use [research protocols](protocols/README.md) and [templates](templates/README.md) only as needed.
+Browse [75 skills](curation/skills/) or search [catalog/skills.tsv](catalog/skills.tsv). Use [research protocols](protocols/README.md) and [templates](templates/README.md) only as needed.
 
 ## Documentation
 

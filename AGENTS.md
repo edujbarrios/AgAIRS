@@ -22,6 +22,8 @@ Follow [CONSTITUTION.md](CONSTITUTION.md) at all times. In short: never fabricat
 
 ## 4. Session start
 
+If the user invokes [agairs-bootstrap](curation/skills/agairs-bootstrap/SKILL.md), use it to resolve the canonical checkout and configure or resume the research project. It is an optional entry point, not a second setup procedure or a permission grant.
+
 1. If the project has no `STATE.md`, the project is not initialized: follow [SETUP.md](SETUP.md).
 2. Otherwise read the project's `STATE.md` first. It records the objective, stage, selected skills, hardware, validated training profiles, reusable utilities and next actions.
 3. Read the project's `HARDWARE_PROFILE.md` and existing `configs/` before proposing any training configuration.

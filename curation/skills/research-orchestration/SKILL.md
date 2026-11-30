@@ -57,6 +57,14 @@ User request; project `STATE.md` (if any); authorization and budget; data and ha
 | Internal mechanisms | mechanistic-interpretability |
 | Sequential, unlabeled or teacher-student training | continual-learning, self-supervised-learning or knowledge-distillation |
 | Temporal, graph, scientific, physics, audio or video tasks | time-series-research, graph-neural-networks, scientific-machine-learning, physics-informed-networks, audio-and-speech or video-understanding, respectively |
+| Choose next experiment under a budget | experiment-prioritization |
+| Cross-agent handoff / long-term memory | research-memory-management |
+| First setup or missing AgAIRS registration | agairs-bootstrap |
+| Merge weights / generate synthetic samples | model-merging or synthetic-data-generation |
+| Retrieval and embeddings | retrieval-augmented-generation or embedding-model-research |
+| Implementation/inference bug or inference bottleneck | model-debugging or inference-optimization |
+| Confidence / distribution shift / inference adaptation | model-uncertainty, out-of-distribution-detection or test-time-adaptation |
+| Federated / meta / evolutionary research | federated-learning, meta-learning or evolutionary-computation |
 | Training misbehaves | training-stability-debugging, gpu-memory-optimization |
 | Many runs / search | hyperparameter-optimization, autonomous-research |
 | Results | training-curves, model-evaluation, statistical-analysis, experiment-comparison |

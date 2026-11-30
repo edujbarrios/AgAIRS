@@ -44,6 +44,10 @@ In an IDE, cloud session or generic file-capable agent, open the research projec
 
 Use an actual path accessible to the agent. See [Codex Cloud](integrations/codex.md#codex-cloud) and the [generic fallback](integrations/README.md#generic-fallback-any-agent). Optionally specify your research goal or authorized data paths. Hosted agents cannot automatically read local files or GPUs.
 
+### Optional bootstrap skill
+
+For a persistent native entry point, ask the agent during setup to register [agairs-bootstrap](curation/skills/agairs-bootstrap/SKILL.md) alongside the selected skills, or register that single complete folder using the manual registration method in your [agent guide](integrations/README.md). Keep the canonical checkout accessible. Invoke `$agairs-bootstrap` in Codex or `/agairs-bootstrap` in Claude Code or Qwen Code when registered. It discovers the checkout, follows SETUP.md and routes relevant research requests; it does not itself grant permissions or run code. Native invocation and installation have not been runtime-tested with AgAIRS.
+
 ## 4. Use skills
 
 Ask in natural language, or explicitly select an installed skill: `$dataset-discovery` in Codex CLI/IDE (or `/skills`), `/dataset-discovery` in Claude Code or Qwen Code when registered. For other agents, name the skill and ask it to read its canonical `SKILL.md`.
