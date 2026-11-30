@@ -37,27 +37,40 @@ Use your actual project path. Reuse an existing checkout if available. [Windows 
 
 ### 2. Start your agent in the research project
 
-| Agent | Start | Use a registered skill |
-|---|---|---|
-| [Claude Code](integrations/claude-code.md) | `claude` | `/dataset-discovery` |
-| [Codex CLI / IDE](integrations/codex.md) | `codex` or your IDE | `$dataset-discovery` |
-| [Qwen Code](integrations/qwen-code.md) | `qwen` with a configured provider | `/dataset-discovery` |
-| [Codex Cloud](integrations/codex.md#codex-cloud) | Open research repository | Skill name or path |
-| [Other agents](integrations/README.md#generic-fallback-any-agent) | Open project with file access | Read the relevant `SKILL.md` |
+Run **one** of these commands in your project directory. It launches the agent with the setup request already supplied; no prompt to compose or paste into the chat.
 
-Hosted agents need access to the AgAIRS files in their own environment. For local inference, configure a compatible local provider; running a CLI locally is not sufficient.
-
-### 3. Paste this setup prompt into the agent
-
-```text
-Read AGENTS.md and SETUP.md in ~/tools/AgAIRS.
-Configure AgAIRS for my current research project.
-Select a suitable profile and only the relevant skills.
-Preserve existing files and ask before changes or execution.
-Report the setup and stop.
+**Claude Code**
+```sh
+claude "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."
 ```
 
-Replace the checkout path as needed. Approve the proposed project configuration; restart the agent if new skills are not visible. Setup does not train models. [Full quickstart](QUICKSTART.md).
+**Codex CLI**
+```sh
+codex "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."
+```
+
+**Qwen Code** (with your existing local or hosted provider configured)
+```sh
+qwen -i "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."
+```
+
+These commands work in POSIX shells and PowerShell using the default checkout path. If you cloned elsewhere, replace that path. Use an existing agent installation and its normal permission controls.
+
+### 3. Approve setup and start researching
+
+Your agent follows [SETUP.md](SETUP.md), inspects the environment, proposes a profile and selected skills, and asks for approval before project-local configuration writes. Setup never trains models. Restart the session if new skills are not visible.
+
+| Agent | Invoke a registered skill |
+|---|---|
+| [Claude Code](integrations/claude-code.md) | `/dataset-discovery` |
+| [Codex CLI / IDE](integrations/codex.md) | `$dataset-discovery` |
+| [Qwen Code](integrations/qwen-code.md) | `/dataset-discovery` |
+
+Configure once per research project. In later sessions, launch the agent normally from the project root; its project instructions point to AgAIRS and its research state. No setup prompt is needed again unless the environment or configuration changes.
+
+For an IDE, [Codex Cloud](integrations/codex.md#codex-cloud) or [other agents](integrations/README.md#generic-fallback-any-agent), use the [fallback](QUICKSTART.md#without-a-cli). The checkout must be readable in that agent's environment. A local CLI alone does not guarantee local inference.
+
+[Full quickstart](QUICKSTART.md).
 
 ## What your agent can do with AgAIRS
 

@@ -5,8 +5,8 @@ AgAIRS does not require a Claude Code plugin, MCP server or runtime. It uses doc
 ## Local Claude Code
 
 1. Clone AgAIRS outside the research project (see the [README](../README.md#1-clone-agairs-outside-your-research-project)).
-2. Open the research project in Claude Code (run `claude` from its root).
-3. Paste the [setup prompt](../README.md#3-paste-this-setup-prompt-into-the-agent). Approve the proposed project-local configuration.
+2. From the research project root, run `claude "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."` to start an interactive session with the setup instruction supplied. See the [CLI reference](https://code.claude.com/docs/en/cli-reference) (launch syntax checked 2026-11-30).
+3. Approve the proposed project-local configuration. For a non-terminal interface use the [short fallback request](../QUICKSTART.md#without-a-cli).
 4. The project should have a `CLAUDE.md` entry point importing its `AGENTS.md` (for example `@AGENTS.md`), which points to the canonical AgAIRS checkout. Preserve any existing project instructions. Selected skills live in `.claude/skills/<name>/SKILL.md`.
 5. Type `/` to find registered commands, or explicitly request `/dataset-discovery Inspect /data/images read-only.` Claude may also select a skill based on its description. Start a fresh session if skills are not visible.
 

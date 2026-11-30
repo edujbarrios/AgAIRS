@@ -5,8 +5,8 @@ AgAIRS contains Markdown skills, not a Codex plugin or executable application. U
 ## Local Codex CLI or IDE
 
 1. Clone AgAIRS outside your research project (see the [README](../README.md#1-clone-agairs-outside-your-research-project)).
-2. Open the research project in the Codex IDE integration or launch `codex` in a terminal from the project root.
-3. Paste the [setup prompt](../README.md#3-paste-this-setup-prompt-into-the-agent). Approve the proposed project-local configuration.
+2. From the research project root, run `codex "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."` to start an interactive session with the setup instruction supplied. See the [CLI reference](https://developers.openai.com/codex/cli/reference) (launch syntax checked 2026-11-30).
+3. Approve the proposed project-local configuration. If using the IDE instead, use the [short fallback request](../QUICKSTART.md#without-a-cli).
 4. The project should have an `AGENTS.md` pointing to the canonical AgAIRS checkout and selected skills under `.agents/skills/<name>/SKILL.md`. Keep existing project instructions.
 5. In a fresh session if needed, type `/skills` to browse or type `$` and select a skill. Example: `$dataset-discovery Inspect /data/images read-only.` You can also ask in natural language and let Codex match the skill description.
 
@@ -30,7 +30,7 @@ A hosted Codex task runs in its configured environment. A checkout, GPU or priva
 
 1. Select the **research repository**, not the AgAIRS repository, in Codex Cloud.
 2. Ensure AgAIRS documentation is readable in that environment: use an authorized checkout at a known revision, or a complete documentation snapshot inside the research repository (with attribution and license). If network access is unavailable, the snapshot must already be present. Do not commit local-only absolute symlinks or private datasets.
-3. Point the setup prompt to that actual path. Record the revision and register relevant project-local skills or use the Markdown fallback.
+3. Use the [short fallback request](../QUICKSTART.md#without-a-cli) with that actual path. Record the revision and register relevant project-local skills or use the Markdown fallback.
 4. If the hosted environment lacks a GPU, datasets or execution permissions, ask it to plan or prepare notebooks without claiming execution. Use local Codex or an authorized compute environment for actual private-data training.
 
 No GitHub Actions, scheduled tasks or paid compute are required by AgAIRS. The agent's own usage limits still apply.

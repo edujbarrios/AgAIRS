@@ -34,7 +34,7 @@ A locally running CLI does not guarantee local inference. A model without filesy
 
 | Task | How |
 |---|---|
-| Configure AgAIRS | Paste the setup prompt from the [README](../README.md); the agent follows [SETUP.md](../SETUP.md) |
+| Configure AgAIRS | Run the agent's [one-command setup](../README.md#2-start-your-agent-in-the-research-project), or use the [fallback](../QUICKSTART.md#without-a-cli); the agent follows [SETUP.md](../SETUP.md) |
 | Register selected skills | Link or copy complete skill folders into the agent's project skill location (see guide); never the whole library |
 | Invoke one skill | Native command if registered; otherwise "Read `<AgAIRS>/curation/skills/<name>/SKILL.md` and follow it" |
 | Select a research profile | "Use the `<profile>` research profile" — see [profiles/](../profiles/README.md) |

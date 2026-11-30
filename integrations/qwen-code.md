@@ -5,8 +5,8 @@ Qwen Code is an agent **harness**; Qwen models provide **inference**. They are c
 ## Set up
 
 1. Clone AgAIRS separately from your project ([README](../README.md)).
-2. Run `qwen` from the research project using an existing Qwen Code installation. Configure the model provider according to the official [configuration documentation](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/) and confirm that requests stay within the approved environment.
-3. Paste the setup prompt. Record canonical AgAIRS path/revision, provider, model, tool permissions, context window and hardware in `STATE.md`.
+2. Use an existing Qwen Code installation and configured provider. Confirm that requests stay within the approved environment using the official [configuration documentation](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/).
+3. From the research project root, run `qwen -i "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."`. The `-i` flag starts an interactive session with an initial instruction (checked 2026-11-30). Approve the proposed project-local configuration; record canonical AgAIRS path/revision, provider, model, tool permissions, context window and hardware in `STATE.md`. Current Qwen Code reads `AGENTS.md`; if your installed version requires another context filename, use a project-local pointer as documented in [SETUP.md](../SETUP.md) and [Qwen memory documentation](https://qwenlm.github.io/qwen-code-docs/en/users/features/memory/).
 4. With approval, register selected complete skill folders in `.qwen/skills/<name>/SKILL.md`. Preserve existing skills and instructions; keep the canonical AgAIRS checkout for cross-references.
 5. Ask in natural language or type `/<skill-name>` (for example `/dataset-discovery`); `/skills` opens a panel to browse and toggle skills.
 

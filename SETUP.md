@@ -1,6 +1,14 @@
 # SETUP.md — Configure AgAIRS for a research environment
 
-**Audience:** an AI agent asked by the user to "read SETUP.md, configure AgAIRS for my environment and follow its research methodology".
+**Audience:** an AI agent explicitly asked to configure AgAIRS, including the one-command launch in the [README](README.md#2-start-your-agent-in-the-research-project).
+
+## Bootstrap contract
+
+When the user launches an agent with a request to follow this file, treat it as an interactive setup request, not permission to execute research. Resolve the checkout from the supplied SETUP.md path and the research project from the agent's working directory. Read the canonical [AGENTS.md](AGENTS.md) and follow the [constitution](CONSTITUTION.md) before continuing. If the two locations are identical or the checkout is inaccessible, stop and ask for the correct authorized path.
+
+Inspect only within the permitted scope. Select a suitable profile and the smallest useful skill set. If the objective is unknown, propose the baseline/custom profile rather than blocking setup on a complete research plan. Present a single grouped proposal for project-local configuration and obtain approval before writing. Preserve existing files and research state. Do not install dependencies, download models/data, upload information, start training or change global agent settings. Report capabilities and stop after setup; wait for a separate research request.
+
+Simply reading this file while browsing the repository is not authorization to configure a project.
 
 **Outcome:** the user's research project is initialized with a `STATE.md`, a `HARDWARE_PROFILE.md`, a selected set of linked skills, and a capability report. Nothing is installed, downloaded, uploaded or trained during setup unless the user explicitly asks.
 
@@ -85,7 +93,7 @@ Check for `jupyter`, `ipykernel`, `nbclient` or `papermill`, and available kerne
 
 Propose (and create only with approval) a minimal layout scaled to the task, from [templates/PROJECT_LAYOUT.md](templates/PROJECT_LAYOUT.md). A small project may need only `notebooks/`, `src/` and `STATE.md`.
 
-With approval, create or update a short AgAIRS section in `PROJECT/AGENTS.md` with the actual readable canonical checkout path, its `AGENTS.md`, its skill catalog and the project's `STATE.md`. Preserve all existing instructions. For Claude Code also create or update `PROJECT/CLAUDE.md` to import the project instructions (e.g. `@AGENTS.md`), unless an equivalent entry point already exists. Do not overwrite either file. The pointer must remain usable in the environment where the agent runs.
+With approval, create or update a short AgAIRS section in `PROJECT/AGENTS.md` with the actual readable canonical checkout path, its `AGENTS.md`, its skill catalog and the project's `STATE.md`. Preserve all existing instructions. For Claude Code also create or update `PROJECT/CLAUDE.md` to import the project instructions (e.g. `@AGENTS.md`), unless an equivalent entry point already exists. For Qwen Code, current versions read `AGENTS.md`; if the installed version or configured context filename does not discover it, propose a short pointer in the project-local `QWEN.md` (or configured context file). Preserve existing instructions in every case. Do not overwrite these files or change user-global configuration. Confirm discovery using the harness's supported context inspection if available. The pointer must remain usable in the environment where the agent runs.
 
 ## 13. Initialize persistent research state
 
@@ -118,7 +126,7 @@ AgAIRS setup report
 - Recommended next step: …
 ```
 
-Then update `STATE.md` and wait for the user's research request.
+If configuration writes were approved, update `STATE.md` and record the project-local entry point. If approval was withheld, report the proposed changes without writing any files. Wait for the user's research request. On later launches, the project instructions should lead the agent to the canonical AgAIRS instructions and project state; do not rerun setup automatically unless requested or a configuration issue requires it.
 
 ## Re-running setup
 

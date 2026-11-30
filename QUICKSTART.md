@@ -15,25 +15,34 @@ New-Item -ItemType Directory -Force "$HOME/research/my-experiment" | Out-Null
 Set-Location "$HOME/research/my-experiment"
 ```
 
-Open your existing research directory instead if you already have one. Reuse an existing AgAIRS checkout rather than cloning it again. Replace the example checkout path in the setup prompt with the actual readable Windows path.
+Open your existing research directory instead if you already have one. Reuse an existing AgAIRS checkout rather than cloning it again. Replace the checkout path in the launch command if it differs.
 
 ## 2. Start your agent in the research project
 
-- **Codex CLI / IDE:** [Codex guide](integrations/codex.md). Launch `codex` from the project root or open it in your IDE.
-- **Claude Code:** [Claude Code guide](integrations/claude-code.md). Launch `claude` from the project root.
-- **Qwen Code / local Qwen:** [Qwen guide](integrations/qwen-code.md). Run `qwen` with an existing configured compatible local provider; a local CLI alone does not guarantee local inference.
-- **Hosted agent:** the AgAIRS files must be accessible in its own environment, not just on your computer. See [Codex Cloud](integrations/codex.md#codex-cloud).
-- **Any other agent:** [generic Markdown fallback](integrations/README.md#generic-fallback-any-agent).
+With the agent already installed, run the corresponding command from the research project root:
+
+```sh
+# Choose ONE:
+claude "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."
+codex "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."
+qwen -i "Follow the AgAIRS setup instructions in $HOME/tools/AgAIRS/SETUP.md for this project."
+```
+
+The same commands work in PowerShell. The shell expands `$HOME` before sending the instruction to the agent; replace the path if your checkout is elsewhere. Qwen Code must already have a suitable provider configured. These are ordinary interactive sessions, not unattended jobs. No permission-bypass flags are used.
+
+Official CLI references (checked 2026-11-30): [Claude Code](https://code.claude.com/docs/en/cli-reference), [Codex](https://developers.openai.com/codex/cli/reference), [Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/). The launch syntax is documented; no end-to-end AgAIRS session has been executed.
 
 ## 3. Configure once
 
-Paste this into the agent, adjusting the paths:
+The agent reads the canonical setup and instructions, inspects the environment, proposes a suitable profile and selected skills, and asks for approval before creating project-local links, instruction files or templates. It preserves existing project files. The setup report identifies the canonical checkout path/revision, registered skills, hardware, limitations and changes. No training runs during setup.
 
-> Read `AGENTS.md` and `SETUP.md` in `~/tools/AgAIRS`. Configure AgAIRS for my current research project. Select a suitable profile and only the relevant skills. Preserve existing files and ask before changes or execution. Report the setup and stop.
+### Without a CLI
 
-Optionally add your task and explicit boundaries, e.g. `My dataset is in /data/projects/xray (read-only). Do not use the network, install packages or run training.`
+In an IDE, cloud session or generic file-capable agent, open the research project and send a short request instead:
 
-The agent inspects the environment, proposes project-local skill registration and initializes persistent project state with approval. Preserve existing instructions. The setup report should identify the canonical AgAIRS path and revision, registered skills, hardware, limitations and files created. Restart the session if native skills are not discovered.
+> Follow the AgAIRS setup instructions in /actual/path/to/AgAIRS/SETUP.md for this project.
+
+Use an actual path accessible to the agent. See [Codex Cloud](integrations/codex.md#codex-cloud) and the [generic fallback](integrations/README.md#generic-fallback-any-agent). Optionally specify your research goal or authorized data paths. Hosted agents cannot automatically read local files or GPUs.
 
 ## 4. Use skills
 
@@ -53,7 +62,7 @@ For training or other resource-consuming work, provide explicit scope and a budg
 
 ## 5. Resume later
 
-> Read the project AGENTS.md and STATE.md, then continue using AgAIRS.
+Launch your agent normally from the initialized research project. Project-local instructions lead it to AgAIRS and `STATE.md`. If they are not discovered, ask it to read those files explicitly. No setup prompt needs to be repeated.
 
 Reuse validated profiles, shared modules and visualizations. If the checkout moved, update the project pointer and re-register affected skills. Review updates before changing the pinned revision.
 
