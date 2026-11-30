@@ -4,8 +4,8 @@
 
 | Goal | Say to your agent |
 |---|---|
-| First-time setup | "Read `<AgAIRS>/SETUP.md` and configure AgAIRS for this project." |
-| Resume | "Read `STATE.md` and continue." |
+| First-time setup | [One-command setup](README.md#2-start-your-agent-in-the-research-project); no manual chat prompt required for supported CLIs. |
+| Resume | Start the agent normally in the initialized project; if needed, ask it to read `STATE.md`. |
 | Pick expertise | "Use the `<profile>` research profile." ([profiles](profiles/README.md)) |
 | Pick approach | "Use plan / experiment / optimization / review mode." ([modes](modes/README.md)) — autonomous only when you set limits |
 | Small local model | "Use minimal context; name the skill explicitly." ([context policy](docs/context-policy.md)) |
@@ -25,7 +25,7 @@
 | [Qwen Code](integrations/qwen-code.md) | `qwen` with configured provider | `/dataset-discovery` when registered |
 | Other agents | Open project with file access | Ask to read the canonical `SKILL.md` |
 
-Use the [setup prompt](README.md#3-paste-this-setup-prompt-into-the-agent) first. If a skill is missing, check registration and the canonical path, or use the Markdown fallback.
+Use the [one-command setup](README.md#2-start-your-agent-in-the-research-project) first, or the [short fallback request](QUICKSTART.md#without-a-cli). If a skill is missing, check registration and the canonical path, or use the Markdown fallback.
 
 ## Where things live
 

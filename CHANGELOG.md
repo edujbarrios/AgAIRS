@@ -4,6 +4,11 @@ All notable changes to AgAIRS are documented here. The format follows [Keep a Ch
 
 ## [Unreleased]
 
+### Changed (interactive setup)
+
+- Replaced the manual setup prompt with native interactive launch commands for Claude Code, Codex CLI and Qwen Code. Centralized setup behavior in `SETUP.md`, preserved grouped approval for project-local writes, and documented persistent instructions for subsequent sessions.
+- Kept a short fallback for IDE, hosted and generic agents. Launch syntax checked against official CLI documentation on 2026-11-30; end-to-end integration remains untested.
+
 ### Changed (human and agent onboarding)
 
 - Made the README a compact dual-purpose entry point: plain-text project definition, explicit agent routing, a copyable setup prompt, agent-specific skill invocation and links to the authoritative documentation. Kept visual assets available without placing a large banner before the project definition.
