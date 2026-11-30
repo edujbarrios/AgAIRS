@@ -14,6 +14,9 @@ AgAIRS provides the knowledge; your agent writes and runs the research code in y
 
 [Quick start](#quick-start-use-agairs-with-your-agent) · [Skills](#skill-discovery) · [Examples](#example-prompts) · [Agent guides](integrations/README.md) · [Citation](#citation)
 
+> [!CAUTION]
+> **Use with professional judgment.** AgAIRS is designed for researchers and practitioners with relevant technical knowledge who want to improve their workflows logically and efficiently. It is not a substitute for scientific understanding or a license for unguided automation. Define clear objectives, guide the agent, review its decisions and generated code, and validate results before relying on them. Without informed oversight, you may not understand what the agent is doing or whether its methods and conclusions are sound.
+
 ## For AI agents
 
 Compact discovery index: [llms.txt](llms.txt). Optional entry skill: [agairs-bootstrap](curation/skills/agairs-bootstrap/SKILL.md).
